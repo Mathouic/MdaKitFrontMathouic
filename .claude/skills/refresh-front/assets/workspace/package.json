@@ -1,0 +1,13 @@
+{
+  "name": "__racine__",
+  "private": true,
+  "description": "Dépôt front créé par le skill refresh-front : la plateforme (platform/*, copiée des sources du module MDA, src/platform) et un projet par domaine (streams/*), réunis par les workspaces npm. Un seul npm install, à la racine.",
+  "workspaces": [
+    "platform/*",
+    "streams/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "deps": "npm run deps --workspaces --if-present"
+  }
+}

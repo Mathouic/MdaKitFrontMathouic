@@ -1,18 +1,5 @@
-# Build
+﻿node_modules/
 target/
-build/
-*.class
-*.jar
-*.war
-*.jmdac
-
-# Gradle
-.gradle/
-
-# IDE
-.idea/
-*.iml
-.classpath
-.project
-.settings/
-.vscode/
+dist/
+*.log
+.claude/settings.local.json

@@ -1,0 +1,10 @@
+// GÉNÉRÉ depuis le PIM (XMI/PIM.xmi), domaine {{Domaine}} : démonstration du domaine.
+// NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
+import type { EventChain } from '@platform/core/bus/EventChain'
+
+// Contrat d'ENTRÉE de la navigation : un binding demande d'ouvrir la fiche d'une
+// occurrence de {{Entite}} (/{{entites}}/{{{entite}}Id}). En UML : opération <<InOut>> du
+// contrôleur de la navigation.
+export interface Open{{Entite}}In {
+  open{{Entite}}({{entite}}Id: string, chain: EventChain): void
+}

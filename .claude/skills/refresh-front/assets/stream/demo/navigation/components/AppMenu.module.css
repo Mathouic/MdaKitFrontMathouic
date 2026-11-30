@@ -1,0 +1,68 @@
+/* Menu de l'application. Couleurs et tailles reprises de l'IHM cible. */
+
+/* Les groupes, les uns sous les autres, espacés. */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  padding: 4px 10px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #666666;
+}
+
+/* Une entrée : lien ou texte grisé. */
+.entry {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 4px;
+  font-weight: 500;
+  color: #424242;
+  text-decoration: none;
+}
+
+/* Sous-entrées (étape 17.2) : en retrait sous leur entrée, un peu plus serrées. */
+.children {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 16px;
+}
+
+.children .entry {
+  min-height: 32px;
+  font-weight: 400;
+}
+
+.entry:hover {
+  background: #f5f5f5;
+}
+
+/* Entrée de la page affichée : NavLink pose aria-current="page" (le menu le pose
+   lui-même pour les entrées de la liste des produits, étape 17.2). */
+.entry[aria-current='page'] {
+  background: #e8f1fb;
+  color: #1565c0;
+}
+
+/* Page à venir : ni survol, ni curseur de lien. */
+.entry[aria-disabled='true'] {
+  color: #9e9e9e;
+  font-weight: 400;
+  cursor: default;
+}
+
+.entry[aria-disabled='true']:hover {
+  background: transparent;
+}

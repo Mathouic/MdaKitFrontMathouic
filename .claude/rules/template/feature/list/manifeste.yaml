@@ -1,0 +1,168 @@
+# Gabarits d'une fonctionnalité <<List>> : la liste paginée (05-vue-list).
+# Un fichier produit par entrée, pour chaque classe <<List>> du domaine.
+# - sortie : relative au projet du domaine (streams/<domaine>) ;
+# - regime : genere (réécrit à chaque génération) ou main (créé une seule fois) ;
+# - condition : toujours, ou une variable booléenne de l'écran (02, section 3.1) ;
+# - repetition : aucune (un seul fichier par écran).
+# Conditions (02, section 3.1) : open<Entité> demande une fiche (aDetail), new<Entité> un
+# formulaire (aForm), select<Entité> et refresh l'un des deux (aDetailOuForm). Les
+# fichiers toujours produits portent, à l'intérieur, les mêmes conditions (vue, ligne,
+# contrôleur, index).
+# Recherche (08-vue-search, section 6) : avec une <<Search>> dans la feature (aSearch), la
+# liste reçoit setCriteria et setFilterId, et load passe par POST …/recherche. Variables :
+# aSearch, EcranSearch (le nom de la recherche, pour les commentaires).
+fichiers:
+  # --- Modèle ---------------------------------------------------------------
+  - gabarit: model/{{Entite}}Item.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Entite}}Item.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: model/{{Ecran}}Model.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Ecran}}Model.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: model/{{Ecran}}ModelReader.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Ecran}}ModelReader.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  # Recherche (aSearch, 08-vue-search, section 6) : copie des types de la recherche.
+  - gabarit: model/{{Entite}}Criterion.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Entite}}Criterion.ts
+    regime: genere
+    condition: aSearch
+    repetition: aucune
+  - gabarit: model/{{Entite}}Operator.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Entite}}Operator.ts
+    regime: genere
+    condition: aSearch
+    repetition: aucune
+
+  # --- Contrats d'entrée (<<In>>) -------------------------------------------
+  - gabarit: contracts/in/Select{{Entite}}In.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/in/Select{{Entite}}In.ts
+    regime: genere
+    condition: aDetailOuForm
+    repetition: aucune
+  - gabarit: contracts/in/SetPageIn.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/in/SetPageIn.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: contracts/in/RefreshIn.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/in/RefreshIn.ts
+    regime: genere
+    condition: aDetailOuForm
+    repetition: aucune
+  - gabarit: contracts/in/SetCriteriaIn.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/in/SetCriteriaIn.ts
+    regime: genere
+    condition: aSearch
+    repetition: aucune
+  - gabarit: contracts/in/SetFilterIdIn.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/in/SetFilterIdIn.ts
+    regime: genere
+    condition: aSearch
+    repetition: aucune
+
+  # --- Contrats de sortie (<<Out>> et échec) --------------------------------
+  - gabarit: contracts/out/open{{Entite}}Out.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/open{{Entite}}Out.ts
+    regime: genere
+    condition: aDetail
+    repetition: aucune
+  - gabarit: contracts/out/new{{Entite}}Out.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/new{{Entite}}Out.ts
+    regime: genere
+    condition: aForm
+    repetition: aucune
+  - gabarit: contracts/out/goToPageOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/goToPageOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: contracts/out/changePageSizeOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/changePageSizeOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: contracts/out/loadFailedOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/loadFailedOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  # --- Contrôleur (Generation Gap) ------------------------------------------
+  - gabarit: controller/{{Ecran}}BaseController.ts.tpl
+    sortie: src/features/{{Ecran}}/controller/{{Ecran}}BaseController.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: controller/{{Ecran}}Controller.ts.tpl
+    sortie: src/features/{{Ecran}}/controller/{{Ecran}}Controller.ts
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  # --- Accès aux API et au stockage -----------------------------------------
+  - gabarit: api/{{Entite}}PageDto.ts.tpl
+    sortie: src/features/{{Ecran}}/api/{{Entite}}PageDto.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: api/{{entite}}Api.ts.tpl
+    sortie: src/features/{{Ecran}}/api/{{entite}}Api.ts
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: api/preferenceStorage.ts.tpl
+    sortie: src/features/{{Ecran}}/api/preferenceStorage.ts
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  # --- Vue et sous-composants -----------------------------------------------
+  - gabarit: components/{{Ecran}}View.tsx.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}View.tsx
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: components/{{Ecran}}View.module.css.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}View.module.css
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: components/{{Ecran}}Row.tsx.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}Row.tsx
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: components/{{Ecran}}Row.module.css.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}Row.module.css
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: components/{{Ecran}}Pager.tsx.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}Pager.tsx
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: components/{{Ecran}}Pager.module.css.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}Pager.module.css
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  # --- Points d'entrée --------------------------------------------------------
+  - gabarit: index.ts.tpl
+    sortie: src/features/{{Ecran}}/index.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: composition.tsx.tpl
+    sortie: src/features/{{Ecran}}/composition.tsx
+    regime: genere
+    condition: toujours
+    repetition: aucune

@@ -1,0 +1,93 @@
+# Gabarits d'une fonctionnalité <<Detail>> (fiche) : 06-vue-detail ; 02-pim-vers-code, sections 2, 3.1, 8
+# et 9 ; skill refresh-front, sections 4 et 6. Un fichier par écran <<Detail>> ; `sortie`
+# est relative au projet du domaine (streams/<domaine>).
+# La seule pièce qui dépend d'un autre écran est edit<Entité> (bouton « Modifier ») : son
+# contrat est conditionné par aForm ; son cadre, son corps, son bouton et son export le sont
+# à l'intérieur des gabarits (blocs {{#aForm}}).
+fichiers:
+  # Types et modèle
+  - gabarit: model/{{Entite}}.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Entite}}.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: model/{{Ecran}}Model.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Ecran}}Model.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: model/{{Ecran}}ModelReader.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Ecran}}ModelReader.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  # Contrats
+  - gabarit: contracts/in/Set{{Entite}}IdIn.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/in/Set{{Entite}}IdIn.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: contracts/out/edit{{Entite}}Out.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/edit{{Entite}}Out.ts
+    regime: genere
+    condition: aForm            # « Modifier » demande le formulaire (02, section 3.1)
+    repetition: aucune
+  - gabarit: contracts/out/delete{{Entite}}Out.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/delete{{Entite}}Out.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: contracts/out/delete{{Entite}}FailedOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/delete{{Entite}}FailedOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: contracts/out/loadFailedOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/loadFailedOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  # Contrôleur (Generation Gap)
+  - gabarit: controller/{{Ecran}}BaseController.ts.tpl
+    sortie: src/features/{{Ecran}}/controller/{{Ecran}}BaseController.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: controller/{{Ecran}}Controller.ts.tpl
+    sortie: src/features/{{Ecran}}/controller/{{Ecran}}Controller.ts
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  # Accès à l'API
+  - gabarit: api/{{entite}}Api.ts.tpl
+    sortie: src/features/{{Ecran}}/api/{{entite}}Api.ts
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  # Vue
+  - gabarit: components/{{Ecran}}View.tsx.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}View.tsx
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: components/{{Ecran}}View.module.css.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}View.module.css
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  # Points d'entrée (champ exports du package.json : ./<Écran> et ./<Écran>/composition)
+  - gabarit: index.ts.tpl
+    sortie: src/features/{{Ecran}}/index.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: composition.tsx.tpl
+    sortie: src/features/{{Ecran}}/composition.tsx
+    regime: genere
+    condition: toujours
+    repetition: aucune

@@ -1,0 +1,149 @@
+# Gabarits d'une fonctionnalité <<Search>> : la recherche, filtre de la liste de sa feature
+# (08-vue-search ; skill refresh-front). Un élément par fichier produit ; `sortie` est
+# relative au projet du domaine (streams/<domaine>).
+#
+# Variables utilisées en plus de celles de l'écran (02-pim-vers-code, section 11.3) :
+# - `affiches` : les CRITÈRES (attributs sauf l'identité, qui est celle du filtre
+#   enregistré, `filterId`) ; pour chacun `nom`, `Nom`, `libelle`, `typeUml`, `saisie`
+#   (`text`, `number`, `date`), `texte`, `nombre`, `reel`, `date`, `booleen`,
+#   `intervalle` (nombre ou date : opérateurs de comparaison et « entre ») et
+#   `operateurDefaut` (`'contains'` pour un texte, `'equals'` sinon, AVEC ses apostrophes).
+# - `combobox` (une par agrégation) : `role` (première lettre en minuscule, même si le PIM
+#   écrit `Category`), `Role`, `libelle`, `Reference`, `reference`, `references`,
+#   `libelleReference` ; sans `facultatif` ni `obligatoire` (toujours « (indifférent) »).
+# - `referencesDistinctes` : comme pour le formulaire (07-vue-form, section 3).
+# - `aOperateurs` : vrai si au moins un critère est un texte, un nombre ou une date (il
+#   garde l'import du type <Entité>Operator : noUnusedLocals).
+#
+# Les multiplicités des critères sont ignorées (un critère n'est jamais obligatoire).
+# Les messages de validation sont écrits en place dans le cadre (pas de constante de
+# module, qui serait inutilisée sans critère nombre ou date).
+
+fichiers:
+  # --- Types du modèle ---------------------------------------------------------------
+  - gabarit: model/{{Entite}}Operator.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Entite}}Operator.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: model/{{Entite}}Criterion.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Entite}}Criterion.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: model/{{Entite}}SavedFilter.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Entite}}SavedFilter.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: model/{{Reference}}Option.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Reference}}Option.ts
+    regime: genere
+    condition: toujours
+    repetition: referencesDistinctes
+
+  # --- Modèle --------------------------------------------------------------------------
+  - gabarit: model/{{Ecran}}Model.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Ecran}}Model.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: model/{{Ecran}}ModelReader.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Ecran}}ModelReader.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  # --- Contrats -----------------------------------------------------------------------
+  - gabarit: contracts/in/SetFilterIdIn.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/in/SetFilterIdIn.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: contracts/out/searchOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/searchOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: contracts/out/saveFilterOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/saveFilterOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: contracts/out/saveFilterFailedOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/saveFilterFailedOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: contracts/out/loadFailedOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/loadFailedOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: contracts/out/load{{Reference}}OptionsFailedOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/load{{Reference}}OptionsFailedOut.ts
+    regime: genere
+    condition: toujours
+    repetition: referencesDistinctes
+
+  # --- Contrôleur ---------------------------------------------------------------------
+  - gabarit: controller/{{Ecran}}BaseController.ts.tpl
+    sortie: src/features/{{Ecran}}/controller/{{Ecran}}BaseController.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: controller/{{Ecran}}Controller.ts.tpl
+    sortie: src/features/{{Ecran}}/controller/{{Ecran}}Controller.ts
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  # --- Accès à l'API ------------------------------------------------------------------
+  - gabarit: api/{{entite}}Api.ts.tpl
+    sortie: src/features/{{Ecran}}/api/{{entite}}Api.ts
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  # --- Vue et sous-composants ---------------------------------------------------------
+  - gabarit: components/{{Ecran}}View.tsx.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}View.tsx
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: components/{{Ecran}}View.module.css.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}View.module.css
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  # Combobox de recherche (agrégation) : un champ par rôle ; il utilise le CSS de la vue.
+  - gabarit: components/{{Ecran}}{{Role}}Field.tsx.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}{{Role}}Field.tsx
+    regime: main
+    condition: toujours
+    repetition: combobox
+
+  # --- Points d'entrée ----------------------------------------------------------------
+  - gabarit: index.ts.tpl
+    sortie: src/features/{{Ecran}}/index.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: composition.tsx.tpl
+    sortie: src/features/{{Ecran}}/composition.tsx
+    regime: genere
+    condition: toujours
+    repetition: aucune

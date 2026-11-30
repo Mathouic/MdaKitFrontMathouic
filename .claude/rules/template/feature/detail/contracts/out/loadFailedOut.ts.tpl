@@ -1,0 +1,18 @@
+{{! Gabarit du contrat d'échec de load d'une fiche <<Detail>> (06-vue-detail, section 3) : }}
+{{! toujours produit. }}
+// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/PIM.xmi) :
+// NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
+import type { Channel } from '@platform/core/bus/Channel'
+
+// Contrat de SORTIE de {{Ecran}} pour l'échec de load (opération asynchrone, R1) : les
+// paramètres de l'opération et la raison, lisible par l'utilisateur.
+
+// Le message : ses champs.
+export type LoadFailedEventMessage = {
+  readonly reason: string
+}
+
+// Le canal de l'événement : son nom, et le type de son message.
+export const loadFailedOut: Channel<LoadFailedEventMessage> = {
+  name: '{{Ecran}}.loadFailed',
+}

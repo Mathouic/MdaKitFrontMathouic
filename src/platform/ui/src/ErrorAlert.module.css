@@ -1,0 +1,20 @@
+/* L'apparence d'une erreur, la même dans toutes les vues de toutes les équipes : un
+   encadré rouge pâle, liseré à gauche, texte rouge foncé. */
+.alert {
+  margin: 0;
+  padding: 8px 12px;
+  background: #fdecea;
+  border-left: 4px solid #c62828;
+  border-radius: 4px;
+  color: #8e1c1c;
+  font-size: 13px;
+}
+
+.title {
+  margin: 0 0 2px;
+  font-weight: 700;
+}
+
+.text {
+  margin: 0;
+}

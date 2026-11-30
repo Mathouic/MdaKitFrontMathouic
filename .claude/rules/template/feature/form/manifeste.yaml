@@ -1,0 +1,209 @@
+# Gabarits d'une fonctionnalité <<Form>> (07-vue-form ; skill
+# refresh-front, section 6). Un élément par fichier produit ; `sortie` est relative au
+# projet du domaine (streams/<domaine>).
+#
+# Variables utilisées en plus de celles de la spécification (section 11.3) :
+# - `typeUml` (attribut) : le type UML de l'attribut, pour les commentaires
+#   (`String`, `Integer`, `Real`, `Boolean`).
+# - `dernier` sur les listes du niveau 2 (`referencesDistinctes`), comme sur les listes
+#   d'attributs : `{{#liste}}{{#dernier}}…{{/dernier}}{{/liste}}` écrit un texte une seule
+#   fois, si la liste n'est pas vide.
+#
+# Lectures précisées :
+# - `obligatoires` peut contenir des Boolean : les gabarits ne les valident jamais (une case
+#   à cocher n'est jamais vide, 02 §2.1) ; ils n'ont ni `<attribut>Error` ni message.
+# - `aObligatoires` est vrai si au moins un champ est VALIDÉ : un attribut obligatoire non
+#   booléen du niveau 1, une combobox obligatoire, ou un attribut obligatoire non booléen
+#   d'une partie (liste éditable ou cartouche). Il garde la constante `requiredMessage`
+#   du contrôleur de base (noUnusedLocals).
+# - `typeModele` et `initial` valent aussi pour les attributs d'une partie (la saisie de la
+#   fenêtre modale et du cartouche est dans le modèle du formulaire).
+#
+# Limites : un formulaire a au moins un attribut affiché (imports `useId`, `ChangeEvent`
+# de la vue) ; une même classe n'est composée qu'une fois par formulaire (un fichier par
+# partie, un import par partie).
+
+fichiers:
+  # --- Types du modèle ---------------------------------------------------------------
+  - gabarit: model/{{Entite}}.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Entite}}.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: model/{{Reference}}Option.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Reference}}Option.ts
+    regime: genere
+    condition: toujours
+    repetition: referencesDistinctes
+
+  - gabarit: model/{{Partie}}.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Partie}}.ts
+    regime: genere
+    condition: toujours
+    repetition: listesEditables
+
+  - gabarit: model/{{Partie}}.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Partie}}.ts
+    regime: genere
+    condition: toujours
+    repetition: cartouches
+
+  - gabarit: model/{{Partie}}Input.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Partie}}Input.ts
+    regime: genere
+    condition: toujours
+    repetition: listesEditables
+
+  - gabarit: model/{{Partie}}Input.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Partie}}Input.ts
+    regime: genere
+    condition: toujours
+    repetition: cartouches
+
+  # --- Modèle --------------------------------------------------------------------------
+  - gabarit: model/{{Ecran}}Model.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Ecran}}Model.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: model/{{Ecran}}ModelReader.ts.tpl
+    sortie: src/features/{{Ecran}}/model/{{Ecran}}ModelReader.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  # --- Contrats -----------------------------------------------------------------------
+  - gabarit: contracts/in/Set{{Entite}}IdIn.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/in/Set{{Entite}}IdIn.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: contracts/out/saveOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/saveOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: contracts/out/saveFailedOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/saveFailedOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: contracts/out/cancelOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/cancelOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: contracts/out/loadFailedOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/loadFailedOut.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: contracts/out/load{{Reference}}OptionsFailedOut.ts.tpl
+    sortie: src/features/{{Ecran}}/contracts/out/load{{Reference}}OptionsFailedOut.ts
+    regime: genere
+    condition: toujours
+    repetition: referencesDistinctes
+
+  # --- Contrôleur ---------------------------------------------------------------------
+  - gabarit: controller/{{Ecran}}BaseController.ts.tpl
+    sortie: src/features/{{Ecran}}/controller/{{Ecran}}BaseController.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: controller/{{Ecran}}Controller.ts.tpl
+    sortie: src/features/{{Ecran}}/controller/{{Ecran}}Controller.ts
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  # --- Accès à l'API ------------------------------------------------------------------
+  - gabarit: api/{{entite}}Api.ts.tpl
+    sortie: src/features/{{Ecran}}/api/{{entite}}Api.ts
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  # --- Vue et sous-composants ---------------------------------------------------------
+  - gabarit: components/{{Ecran}}View.tsx.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}View.tsx
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: components/{{Ecran}}View.module.css.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}View.module.css
+    regime: main
+    condition: toujours
+    repetition: aucune
+
+  # Combobox (agrégation) : un champ par rôle ; il utilise le CSS de la vue.
+  - gabarit: components/{{Ecran}}{{Role}}Field.tsx.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}{{Role}}Field.tsx
+    regime: main
+    condition: toujours
+    repetition: combobox
+
+  # Liste éditable (composition 1 → *) : tableau, ligne, fenêtre modale.
+  - gabarit: components/{{Ecran}}{{Role}}Table.tsx.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}{{Role}}Table.tsx
+    regime: main
+    condition: toujours
+    repetition: listesEditables
+
+  - gabarit: components/{{Ecran}}{{Role}}Row.tsx.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}{{Role}}Row.tsx
+    regime: main
+    condition: toujours
+    repetition: listesEditables
+
+  - gabarit: components/{{Ecran}}{{Role}}Table.module.css.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}{{Role}}Table.module.css
+    regime: main
+    condition: toujours
+    repetition: listesEditables
+
+  - gabarit: components/{{Ecran}}{{Role}}Dialog.tsx.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}{{Role}}Dialog.tsx
+    regime: main
+    condition: toujours
+    repetition: listesEditables
+
+  - gabarit: components/{{Ecran}}{{Role}}Dialog.module.css.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}{{Role}}Dialog.module.css
+    regime: main
+    condition: toujours
+    repetition: listesEditables
+
+  # Cartouche (composition 1 → 1).
+  - gabarit: components/{{Ecran}}{{Role}}Panel.tsx.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}{{Role}}Panel.tsx
+    regime: main
+    condition: toujours
+    repetition: cartouches
+
+  - gabarit: components/{{Ecran}}{{Role}}Panel.module.css.tpl
+    sortie: src/features/{{Ecran}}/components/{{Ecran}}{{Role}}Panel.module.css
+    regime: main
+    condition: toujours
+    repetition: cartouches
+
+  # --- Points d'entrée ----------------------------------------------------------------
+  - gabarit: index.ts.tpl
+    sortie: src/features/{{Ecran}}/index.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  - gabarit: composition.tsx.tpl
+    sortie: src/features/{{Ecran}}/composition.tsx
+    regime: genere
+    condition: toujours
+    repetition: aucune

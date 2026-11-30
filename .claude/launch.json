@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend-mock",
+      "runtimeExecutable": "mvn",
+      "runtimeArgs": ["-f", "C:/TrainingOrchestra/00-Architecture/CatalogFrontMda_Lab/mock-api/pom.xml", "spring-boot:run"],
+      "port": 8080
+    },
+    {
+      "name": "catalog-demo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:/TrainingOrchestra/00-Architecture/CatalogFrontMda_Lab/streams/catalog", "run", "dev"],
+      "port": 5176
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+# Gabarits de la démonstration d'un domaine (streams/<domaine>/demo) :
+# 02-pim-vers-code.md, sections 3, 3.1, 3.2, 7 et 9.
+#
+# Variables du domaine : Domaine, domaine, port, entitesDuDomaine, et aEntites
+# (vrai si entitesDuDomaine n'est pas vide : un bloc écrit une seule fois quand le domaine
+# a au moins une entité ; le cas inverse s'écrit {{^entitesDuDomaine}}) ; aRecherches (au
+# moins une entité a une recherche) et recherchesDuDomaine (les entités qui en ont une,
+# mêmes variables que entitesDuDomaine).
+# Variables d'une entité (élément de entitesDuDomaine, entités dans l'ordre alphabétique) :
+# Entite, entite, entites, Libelle, aList, aDetail, aForm, aDetailOuForm, aListEtDetail,
+# aListEtForm, aSearch, dernier ; et les noms des écrans de la feature, tels que dans le PIM
+# (02-pim-vers-code, section 11.3) : EcranList, ecranList, EcranDetail, ecranDetail,
+# EcranForm, ecranForm, EcranSearch, ecranSearch (définis seulement si l'écran existe).
+# Une recherche demande une liste (V15) : aSearch implique aList. Une fonctionnalité, son paquet,
+# ses instances et les bindings qui l'alimentent ou l'écoutent portent le nom de l'écran ;
+# seul le vocabulaire de la navigation (open<Entité>Form, show<Entité>ListOut…) est bâti
+# sur l'entité.
+#
+# Une `condition` d'un fichier répété est évaluée pour chaque entité : le fichier n'est
+# produit que pour les entités qui ont l'écran demandé (section 3.1).
+# Les fichiers qui réunissent toutes les entités (App, menu, modèle, contrôleur, index,
+# composition de la navigation) bouclent dans leur contenu sur entitesDuDomaine ; sans
+# entité, ils donnent la démonstration sans entité (domaine qui n'a encore aucun écran).
+#
+# Lecture des balises : la syntaxe n'a pas de triple accolade. Une accolade du code suivie
+# d'une balise (JSX `path={` puis la balise, gabarit `${` puis la balise) se lit comme
+# l'accolade, puis la balise.
+#
+# Hors gabarits (restent au skill refresh-front) : les .gitkeep des dossiers vides
+# (bindings/, navigation/contracts/in/, navigation/contracts/out/), la suppression des
+# fichiers d'une entité ou d'un écran disparus, la vérification d'absence de cycle dans
+# le graphe des bindings, et les fichiers écrits à la main du projet, copiés des assets du skill refresh-front
+# (main.tsx, index.html, index.css, .env, public/, layout/, pages/HomePage.tsx,
+# pages/NotFoundPage.tsx, navigation/components/AppMenu.module.css).
+fichiers:
+  # --- Application ---------------------------------------------------------------------
+  - gabarit: App.tsx.tpl
+    sortie: demo/App.tsx
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  # --- Navigation : fichiers communs à toutes les entités ------------------------------
+  - gabarit: navigation/menu.ts.tpl
+    sortie: demo/navigation/menu.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: navigation/index.ts.tpl
+    sortie: demo/navigation/index.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: navigation/composition.ts.tpl
+    sortie: demo/navigation/composition.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: navigation/model/NavigationModel.ts.tpl
+    sortie: demo/navigation/model/NavigationModel.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: navigation/model/NavigationModelReader.ts.tpl
+    sortie: demo/navigation/model/NavigationModelReader.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: navigation/controller/NavigationController.ts.tpl
+    sortie: demo/navigation/controller/NavigationController.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: navigation/components/AppMenu.tsx.tpl
+    sortie: demo/navigation/components/AppMenu.tsx
+    regime: genere
+    condition: toujours
+    repetition: aucune
+
+  # --- Navigation : un fichier par entité ----------------------------------------------
+  - gabarit: navigation/model/{{Entite}}Route.ts.tpl
+    sortie: demo/navigation/model/{{Entite}}Route.ts
+    regime: genere
+    condition: toujours
+    repetition: entitesDuDomaine
+  - gabarit: navigation/model/{{Entite}}FormRoute.ts.tpl
+    sortie: demo/navigation/model/{{Entite}}FormRoute.ts
+    regime: genere
+    condition: toujours
+    repetition: entitesDuDomaine
+  - gabarit: navigation/model/{{Entite}}NavigationRequest.ts.tpl
+    sortie: demo/navigation/model/{{Entite}}NavigationRequest.ts
+    regime: genere
+    condition: toujours
+    repetition: entitesDuDomaine
+  - gabarit: navigation/components/{{Entite}}RouteObserver.tsx.tpl
+    sortie: demo/navigation/components/{{Entite}}RouteObserver.tsx
+    regime: genere
+    condition: toujours
+    repetition: entitesDuDomaine
+
+  # --- Navigation : filtres enregistrés, avec une recherche (08-vue-search, section 7) ---
+  - gabarit: navigation/model/{{Entite}}SavedFilterEntry.ts.tpl
+    sortie: demo/navigation/model/{{Entite}}SavedFilterEntry.ts
+    regime: genere
+    condition: aSearch
+    repetition: entitesDuDomaine
+  - gabarit: navigation/api/{{entite}}FilterApi.ts.tpl
+    sortie: demo/navigation/api/{{entite}}FilterApi.ts
+    regime: genere
+    condition: aSearch
+    repetition: entitesDuDomaine
+  - gabarit: navigation/contracts/in/Open{{Entite}}ListFilterIn.ts.tpl
+    sortie: demo/navigation/contracts/in/Open{{Entite}}ListFilterIn.ts
+    regime: genere
+    condition: aSearch
+    repetition: entitesDuDomaine
+  - gabarit: navigation/contracts/in/Add{{Entite}}SavedFilterIn.ts.tpl
+    sortie: demo/navigation/contracts/in/Add{{Entite}}SavedFilterIn.ts
+    regime: genere
+    condition: aSearch
+    repetition: entitesDuDomaine
+  - gabarit: navigation/contracts/out/load{{Entite}}SavedFiltersFailedOut.ts.tpl
+    sortie: demo/navigation/contracts/out/load{{Entite}}SavedFiltersFailedOut.ts
+    regime: genere
+    condition: aSearch
+    repetition: entitesDuDomaine
+
+  # --- Navigation : contrats (02, section 7.1), selon les écrans de l'entité ----------
+  - gabarit: navigation/contracts/in/Open{{Entite}}ListPageIn.ts.tpl
+    sortie: demo/navigation/contracts/in/Open{{Entite}}ListPageIn.ts
+    regime: genere
+    condition: aList
+    repetition: entitesDuDomaine
+  - gabarit: navigation/contracts/in/Open{{Entite}}In.ts.tpl
+    sortie: demo/navigation/contracts/in/Open{{Entite}}In.ts
+    regime: genere
+    condition: aDetail
+    repetition: entitesDuDomaine
+  - gabarit: navigation/contracts/in/Close{{Entite}}In.ts.tpl
+    sortie: demo/navigation/contracts/in/Close{{Entite}}In.ts
+    regime: genere
+    condition: aDetail
+    repetition: entitesDuDomaine
+  - gabarit: navigation/contracts/in/Open{{Entite}}FormIn.ts.tpl
+    sortie: demo/navigation/contracts/in/Open{{Entite}}FormIn.ts
+    regime: genere
+    condition: aForm
+    repetition: entitesDuDomaine
+  - gabarit: navigation/contracts/in/Close{{Entite}}FormIn.ts.tpl
+    sortie: demo/navigation/contracts/in/Close{{Entite}}FormIn.ts
+    regime: genere
+    condition: aForm
+    repetition: entitesDuDomaine
+  - gabarit: navigation/contracts/out/show{{Entite}}ListOut.ts.tpl
+    sortie: demo/navigation/contracts/out/show{{Entite}}ListOut.ts
+    regime: genere
+    condition: aList
+    repetition: entitesDuDomaine
+  - gabarit: navigation/contracts/out/show{{Entite}}Out.ts.tpl
+    sortie: demo/navigation/contracts/out/show{{Entite}}Out.ts
+    regime: genere
+    condition: aDetail
+    repetition: entitesDuDomaine
+  - gabarit: navigation/contracts/out/show{{Entite}}FormOut.ts.tpl
+    sortie: demo/navigation/contracts/out/show{{Entite}}FormOut.ts
+    regime: genere
+    condition: aForm
+    repetition: entitesDuDomaine
+
+  # --- Pages (02, section 3.2) ----------------------------------------------------------
+  - gabarit: pages/{{Entite}}Page.tsx.tpl
+    sortie: demo/pages/{{Entite}}Page.tsx
+    regime: genere
+    condition: toujours
+    repetition: entitesDuDomaine
+  - gabarit: pages/{{Entite}}Page.module.css.tpl
+    sortie: demo/pages/{{Entite}}Page.module.css
+    regime: main
+    condition: toujours
+    repetition: entitesDuDomaine
+  - gabarit: pages/{{Entite}}DetailPage.tsx.tpl
+    sortie: demo/pages/{{Entite}}DetailPage.tsx
+    regime: genere
+    condition: aDetail
+    repetition: entitesDuDomaine
+  - gabarit: pages/{{Entite}}FormPage.tsx.tpl
+    sortie: demo/pages/{{Entite}}FormPage.tsx
+    regime: genere
+    condition: aForm
+    repetition: entitesDuDomaine
+
+  # --- Bindings (02, section 7.2, conditions de la section 3.1) -------------------------
+  - gabarit: bindings/Navigation/{{EcranList}}Binding.ts.tpl
+    sortie: demo/bindings/Navigation/{{EcranList}}Binding.ts
+    regime: genere
+    condition: aList
+    repetition: entitesDuDomaine
+  - gabarit: bindings/Navigation/{{EcranDetail}}Binding.ts.tpl
+    sortie: demo/bindings/Navigation/{{EcranDetail}}Binding.ts
+    regime: genere
+    condition: aDetail
+    repetition: entitesDuDomaine
+  - gabarit: bindings/Navigation/{{EcranForm}}Binding.ts.tpl
+    sortie: demo/bindings/Navigation/{{EcranForm}}Binding.ts
+    regime: genere
+    condition: aForm
+    repetition: entitesDuDomaine
+  - gabarit: bindings/{{EcranList}}/NavigationBinding.ts.tpl
+    sortie: demo/bindings/{{EcranList}}/NavigationBinding.ts
+    regime: genere
+    condition: aList
+    repetition: entitesDuDomaine
+  - gabarit: bindings/{{EcranList}}/{{EcranForm}}Binding.ts.tpl
+    sortie: demo/bindings/{{EcranList}}/{{EcranForm}}Binding.ts
+    regime: genere
+    condition: aListEtForm
+    repetition: entitesDuDomaine
+  - gabarit: bindings/{{EcranList}}/{{EcranDetail}}Binding.ts.tpl
+    sortie: demo/bindings/{{EcranList}}/{{EcranDetail}}Binding.ts
+    regime: genere
+    condition: aListEtDetail
+    repetition: entitesDuDomaine
+  - gabarit: bindings/{{EcranDetail}}/NavigationBinding.ts.tpl
+    sortie: demo/bindings/{{EcranDetail}}/NavigationBinding.ts
+    regime: genere
+    condition: aDetail
+    repetition: entitesDuDomaine
+  - gabarit: bindings/{{EcranForm}}/NavigationBinding.ts.tpl
+    sortie: demo/bindings/{{EcranForm}}/NavigationBinding.ts
+    regime: genere
+    condition: aForm
+    repetition: entitesDuDomaine
+  # Recherche (08-vue-search, section 8).
+  - gabarit: bindings/Navigation/{{EcranSearch}}Binding.ts.tpl
+    sortie: demo/bindings/Navigation/{{EcranSearch}}Binding.ts
+    regime: genere
+    condition: aSearch
+    repetition: entitesDuDomaine
+  - gabarit: bindings/{{EcranList}}/{{EcranSearch}}Binding.ts.tpl
+    sortie: demo/bindings/{{EcranList}}/{{EcranSearch}}Binding.ts
+    regime: genere
+    condition: aSearch
+    repetition: entitesDuDomaine
+  - gabarit: bindings/{{EcranSearch}}/NavigationBinding.ts.tpl
+    sortie: demo/bindings/{{EcranSearch}}/NavigationBinding.ts
+    regime: genere
+    condition: aSearch
+    repetition: entitesDuDomaine

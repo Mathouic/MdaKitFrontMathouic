@@ -1,0 +1,25 @@
+{
+  "name": "@platform/ui",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Le second produit de l'équipe plateforme (étape 19.5) : des composants graphiques présentationnels, sans bus, sans modèle ni contrat, qui reçoivent tout par leurs props. Livré en sources TypeScript et CSS Modules, transformés par le projet qui l'importe (Vite).",
+  "exports": {
+    "./ErrorAlert": "./src/ErrorAlert.tsx",
+    "./ViewErrorBoundary": "./src/ViewErrorBoundary.tsx"
+  },
+  "scripts": {
+    "build": "npm run deps && tsc -b",
+    "deps": "depcruise src"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.16.22",
+    "@types/react": "^19.3.0",
+    "dependency-cruiser": "^18.7.2",
+    "react": "^19.3.1",
+    "typescript": "~7.0.2"
+  }
+}

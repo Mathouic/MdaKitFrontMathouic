@@ -1,0 +1,8 @@
+/* Ce qui remplace une vue en panne : le message d'erreur de la plateforme, puis le bouton
+   « Réessayer » dessous, aligné à gauche. */
+.fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}

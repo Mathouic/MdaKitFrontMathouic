@@ -1,0 +1,35 @@
+/* CSS Module : ces classes ne s'appliquent qu'au composant qui importe ce fichier.
+   Vite les renomme (ex. `layout` devient `_layout_x7k2`) pour éviter tout conflit
+   avec une classe de même nom ailleurs dans l'application. */
+
+/* Une grille de 2 lignes (entête, reste) et 2 colonnes (menu, espace de travail). */
+.layout {
+  display: grid;
+  grid-template-rows: 64px 1fr;
+  grid-template-columns: 240px 1fr;
+  height: 100vh;
+}
+
+/* L'entête occupe les deux colonnes. Copie du layout de l'application d'assemblage de CatalogFront
+   (étape 19.1), dans une autre couleur : on voit d'un coup d'œil qu'on est dans la
+   démonstration de l’équipe __Domaine__. */
+.header {
+  grid-column: 1 / 3;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  background: #6a1b9a;
+  color: white;
+}
+
+.menu {
+  padding: 16px;
+  background: white;
+  border-right: 1px solid #e0e0e0;
+}
+
+/* Seule zone qui défile quand son contenu est trop long. */
+.workspace {
+  padding: 24px;
+  overflow-y: auto;
+}

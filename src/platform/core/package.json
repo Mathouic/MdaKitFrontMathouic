@@ -1,0 +1,30 @@
+{
+  "name": "@platform/core",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Le socle de l'équipe plateforme : Observable, useObservable et le bus d'événements. Livré en sources TypeScript, transformées par le projet qui l'importe (Vite).",
+  "exports": {
+    "./Observable": "./src/Observable.ts",
+    "./useObservable": "./src/useObservable.ts",
+    "./bus/Channel": "./src/bus/Channel.ts",
+    "./bus/EventBus": "./src/bus/EventBus.ts",
+    "./bus/EventChain": "./src/bus/EventChain.ts",
+    "./bus/EventMessage": "./src/bus/EventMessage.ts",
+    "./bus/EventMessageListener": "./src/bus/EventMessageListener.ts"
+  },
+  "scripts": {
+    "build": "npm run deps && tsc -b",
+    "deps": "depcruise src"
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.16.22",
+    "@types/react": "^19.3.0",
+    "dependency-cruiser": "^18.7.2",
+    "react": "^19.3.1",
+    "typescript": "~7.0.2"
+  }
+}
