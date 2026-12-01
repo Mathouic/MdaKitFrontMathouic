@@ -225,13 +225,19 @@ ProductForm.save ──▶ POST /api/products ──▶ ProductService.updatePro
 | `template/feature/*/contracts/out/*FailedOut.ts.tpl`, `load{{Entite}}SavedFiltersFailedOut.ts.tpl` | `kind` dans le message |
 | `template/feature/*/index.ts.tpl`, `template/demo/navigation/index.ts.tpl` | `FailureKind` publié |
 
-**Reste à faire** :
+**Fait dans le skill `refresh-backend-mock`** : corps unique (`MockErrors`, `500` avec
+`errorId`) ; aucun `501`.
 
-| Cible | Ce qui change |
-|---|---|
-| `refresh-backend-mock/SKILL.md` | Corps unique (`MockErrors`) ; aucun `501` |
-| Fronts déjà générés | Les ApiProxy étant écrits à la main, leur `send` existant se reprend une fois à la main (ou fichier supprimé puis régénéré) |
-| Vérification | Régénération, `npm run build`, scénarios `400` (erreur sous un champ), `404`, serveur arrêté sur le mock |
+**Vérifié** (2026-12-01, front et mock du laboratoire régénérés) : build du domaine
+réussi ; `404` d'une fiche → « Cette occurrence n'existe plus. » ; refus `400` (simulé dans
+la page) → l'erreur `name` sous son champ, une clé sans champ près du bouton ; serveur
+arrêté → le relais `/api` de Vite répond `502`, la liste affiche « Le serveur ne répond
+pas. Réessayez plus tard. » (la lecture par famille de statut l'exige). Non vérifié par une
+requête : le `500` du mock.
+
+**Front déjà généré** : les ApiProxy étant écrits à la main, leur `send` se reprend une
+fois à la main (ou le fichier est supprimé puis régénéré). Un proxy antérieur au `POST`
+unique (modification par `PUT`) est à reprendre de même.
 
 La DAL (`12-architecture-dal.md`, gabarits `template/dal/`) ne change pas.
 

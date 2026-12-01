@@ -79,7 +79,7 @@ dans un fichier généré se corrige dans la règle, le gabarit ou le PIM, jamai
 |---|---|---|
 | 0 | Cadrage : `XMI/`, `generation.conf`, ce fichier | Fait |
 | 1 | DAL : profil (`11-profil-dal.md`), architecture (`12-architecture-dal.md`, rapatriement de `ArchitectureLogicielle.md` réécrit pour le simulateur), gabarits `template/dal/`, skill `refresh-dal` | Fait (2026-12-01) : `catalog-dal` généré, `MappingTest` réussi, génération déterministe |
-| 2 | Gestion des exceptions, de la DAL au front | Synthèse (`13-exceptions.md`), règles, gabarits du front et skill `refresh-backend-mock` faits (2026-12-01) ; régénération du front et du mock, et vérification, à faire (section 8) |
+| 2 | Gestion des exceptions, de la DAL au front | Fait (2026-12-01) : `13-exceptions.md`, règles, gabarits du front, skill `refresh-backend-mock` ; front et mock du laboratoire régénérés, build réussi, scénarios 400 (erreur sous un champ), 404 et serveur arrêté (502 du relais) vérifiés. Le 500 et le 501 de production attendent le service (étapes 3 et 4) |
 | 3 | Mapper : `10-mapper.md`, fichiers de correspondance | À faire |
 | 4 | Skill `refresh-bll` | À faire |
 | 4 bis | `refresh-backend-mock` dans `<domaine>-backend` (module `service-mock`) ; `generation.backendMock` retiré | À faire |
