@@ -97,10 +97,10 @@ rechercher ou d'enregistrer.
 | `change<Rôle>Id(<rôle>Id \| null)` | (aucun), synchrone | Critère combobox | — |
 | `changeFilterName(filterName)` | (aucun), synchrone | Range le nom ; le cadre efface `filterNameError` | — |
 | `search()` | `<<Out>>`, synchrone | Bouton « Rechercher » : construit et valide les critères (ci-dessous), puis publie ; refusé (rien de publié) si un critère est en erreur | `searchOut { criteria }` |
-| `saveFilter()` | `<<Out>>`, asynchrone | Bouton « Enregistrer » : valide le nom (obligatoire) et les critères, puis `<entité>Api.save<Entité>Filter(filterName, criteria)` (`POST /api/<entités>/filtres`) ; écriture : sa réponse n'est jamais ignorée | `saveFilterOut { <entité>SavedFilter }` (R3), `saveFilterFailedOut { reason }` |
+| `saveFilter()` | `<<Out>>`, asynchrone | Bouton « Enregistrer » : valide le nom (obligatoire) et les critères, puis `<entité>Api.save<Entité>Filter(filterName, criteria)` (`POST /api/<entités>/filtres`) ; écriture : sa réponse n'est jamais ignorée | `saveFilterOut { <entité>SavedFilter }` (R3), `saveFilterFailedOut { reason, kind }` |
 | `setFilterId(filterId \| null, chain)` | `<<In>>` | Un binding donne le filtre enregistré de l'adresse ; un filtre : chargement « pas commencé » (`markLoadNotStarted`) ; `null` : la saisie en cours est **gardée** | `SetFilterIdIn` |
-| `load()` | (aucun), asynchrone | Charge le filtre enregistré (`<entité>Api.get<Entité>Filter(filterId)`, `GET /api/<entités>/filtres/{id}`, R2) et en remplit la saisie ; sans effet sans filtre ; réponse périmée ignorée | `loadFailedOut { reason }` |
-| `load<Référence>Options()` | (aucun), asynchrone | Options de la combobox (`GET /api/<références>`), une fois par référence distincte | `load<Référence>OptionsFailedOut { reason }` |
+| `load()` | (aucun), asynchrone | Charge le filtre enregistré (`<entité>Api.get<Entité>Filter(filterId)`, `GET /api/<entités>/filtres/{id}`, R2) et en remplit la saisie ; sans effet sans filtre ; réponse périmée ignorée | `loadFailedOut { reason, kind }` |
+| `load<Référence>Options()` | (aucun), asynchrone | Options de la combobox (`GET /api/<références>`), une fois par référence distincte | `load<Référence>OptionsFailedOut { reason, kind }` |
 
 **Construction et validation des critères, générées** (cadre de `search` et de `saveFilter`,
 `<Écran>BaseController`, méthode privée `readCriteria()`), dans l'ordre des attributs puis
@@ -117,6 +117,13 @@ des agrégations :
 Un critère en erreur arrête l'opération (sans appel ni publication) ; une règle plus fine
 s'écrit à la main, en redéfinissant `search` ou `saveFilter` (R4). Aucun critère : `search`
 publie une liste vide (la liste montre tout) ; `saveFilter` enregistre un filtre vide.
+
+**Erreurs du serveur** (`13-exceptions.md`, section 5.3). Un refus de `saveFilter` (`400`)
+range l'erreur de clé `name` dans `filterNameError` ; celles des critères
+(`criteria[<rang>]`, le rang dans la liste construite, pas un nom de champ) et toute autre
+clé sont réunies dans `saveFilterError`, près du bouton. Un refus de la recherche elle-même
+(`POST …/recherche`) est un échec du `load` de la **liste** : il s'affiche dans la liste
+(`loadError`).
 
 ## 5. Vue
 

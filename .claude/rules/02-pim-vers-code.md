@@ -301,6 +301,11 @@ n'en invente pas d'autres.
   distinctes (`?page=&taille=` ou non) : à confirmer avec l'API.
 - Opérateurs et valeurs des critères : `08-vue-search.md`, section 2 (comparaison de
   chaînes sans tenir compte de la casse, bornes de `between` incluses, dates `AAAA-MM-JJ`).
+- **Réponses d'erreur** (`13-exceptions.md`) : un seul corps, `{ message, errors?, errorId? }`,
+  pour toute route. Le front classe chaque réponse en échec **par famille de statut**
+  (`400`/`422`, `401`/`403`, `404`, `409`, `501`, `502`/`503`/`504`, autre `5xx`), y compris
+  les statuts que le serveur ne produit pas encore ; les `400` et `404` de la table
+  ci-dessus en sont deux cas.
 
 ## 9. Fichiers et Generation Gap
 
@@ -308,7 +313,7 @@ Pour chaque fonctionnalité (le manifeste de chaque gabarit la détaille) :
 
 | Généré (réécrit) | Écrit à la main (créé une fois) |
 |---|---|
-| Types du modèle, DTO, `<Écran>Model`, `<Écran>ModelReader`, contrats `in/` et `out/`, `<Écran>BaseController` (avec la validation des champs obligatoires, `markLoadNotStarted` et l'abandon d'une réponse périmée), `index.ts`, `composition.tsx`, bindings | `<Écran>Controller` (corps des opérations, gardes R4), `api/<entité>Api.ts`, `api/preferenceStorage.ts`, la vue `<Écran>View.tsx` et ses sous-composants |
+| Types du modèle (dont `model/FailureKind.ts`), DTO, `api/ApiError.ts` (l'erreur d'API et la classification des réponses en échec, `13-exceptions.md`), `<Écran>Model`, `<Écran>ModelReader`, contrats `in/` et `out/`, `<Écran>BaseController` (avec la validation des champs obligatoires, les erreurs du serveur rangées sous leurs champs, `markLoadNotStarted` et l'abandon d'une réponse périmée), `index.ts`, `composition.tsx`, bindings | `<Écran>Controller` (corps des opérations, gardes R4), `api/<entité>Api.ts`, `api/preferenceStorage.ts`, la vue `<Écran>View.tsx` et ses sous-composants |
 
 Les conventions des règles de vue (`05-vue-list.md`, `06-vue-detail.md`,
 `07-vue-form.md`, `08-vue-search.md`) sont assez précises pour que les corps, les proxys

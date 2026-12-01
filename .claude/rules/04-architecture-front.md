@@ -1,6 +1,6 @@
 # Architecture du code front produit
 
-> Statut : 2026-11-27. Cette règle est **autonome** : elle dit tout ce que le générateur
+> Statut : 2026-11-27 ; erreurs du 2026-12-01 (`13-exceptions.md`). Cette règle est **autonome** : elle dit tout ce que le générateur
 > et le développeur doivent savoir de l'architecture du code React produit depuis le PIM.
 > Elle porte le **pourquoi** et les **invariants**. Elle ne dit ni quels éléments le PIM
 > fait naître (`02-pim-vers-code.md` et les règles de vue `05-vue-list.md`,
@@ -123,7 +123,9 @@ bindings changent.
 | Lecteur du modèle | `model/<Écran>ModelReader.ts` | `interface … extends ObservableReader` : les accesseurs seuls ; ce que la vue voit du modèle |
 | Contrôleur de base | `controller/<Écran>BaseController.ts` | Généré, `abstract` : le modèle reçu par le constructeur (`protected readonly model`), le **cadre** de chaque opération, un corps `protected abstract <opération>Body(…)` par opération |
 | Contrôleur | `controller/<Écran>Controller.ts` | Écrit à la main, `extends <Écran>BaseController` : les corps, les gardes R4 (par redéfinition), ce que le modèle ignore (attribut `private`) |
-| ApiProxy | `api/<entité>Api.ts` | Module de fonctions `async`, importé par espace de noms ; **seul** à parler au serveur ; appelé par le contrôleur seul |
+| ApiProxy | `api/<entité>Api.ts` | Module de fonctions `async`, importé par espace de noms ; **seul** à parler au serveur ; appelé par le contrôleur seul ; un échec est toujours un `ApiError` |
+| Erreur d'API | `api/ApiError.ts` | Généré : la classe `ApiError` (catégorie, statut, erreurs par champ, `errorId`) et la **classification** d'une réponse en échec (section 13) ; vue par l'api et le contrôleur seulement |
+| Catégorie d'échec | `model/FailureKind.ts` | Généré : `type FailureKind = 'invalid' \| …` (`13-exceptions.md`, section 2) ; un type du modèle, parce qu'il est transporté par les canaux d'échec (un contrat n'importe pas `api/`) |
 | StorageProxy | `api/<donnée>Storage.ts` | Module de fonctions **synchrones** ; **seul** à toucher `localStorage` ; jamais en échec visible (valeur illisible ou non permise → `null`, écriture refusée → journalisée) ; clé préfixée et versionnée |
 | DTO | `api/<Nom>Dto.ts` | Objet de **transport** que le modèle ne garde pas (`<Entité>PageDto`) ; vu par l'api et le contrôleur seulement |
 | Contrat d'entrée | `contracts/in/<Opération>In.ts` | Une interface par opération `<<In>>` / `<<InOut>>`, dans le vocabulaire de la fonctionnalité ; dernier paramètre `chain: EventChain`, obligatoire |
@@ -215,9 +217,17 @@ Cadre d'une opération asynchrone, dans cet ordre : sans effet pendant l'attente
 de convention ; lectures R2 ; chaîne ouverte (ou reçue) ; attente levée, erreur effacée ;
 appel du proxy dans un `try` / `catch` / `finally` qui ne contient **que** cet appel ;
 attente levée dans le `finally`. Puis, en cas d'échec : raison rangée
-(`<opération>Error`) et `<opération>FailedOut { <paramètres>, reason }` publié ; sinon
-le corps `<opération>Body(…, result)` et le succès publié (R3). La raison vient d'une
-fonction de module `reasonOf(caught: unknown): string`.
+(`<opération>Error`) et `<opération>FailedOut { <paramètres>, reason, kind }` publié ;
+sinon le corps `<opération>Body(…, result)` et le succès publié (R3). La raison et la
+catégorie viennent de fonctions de module `reasonOf(caught: unknown): string` (le message
+d'un `ApiError` ; toute autre exception : « Erreur inattendue. », journalisée par
+`console.error`) et `kindOf(caught: unknown): FailureKind` (`'server'` pour une
+exception qui n'est pas un `ApiError`). Catégories et messages : `13-exceptions.md`.
+
+**Erreurs par champ venues du serveur** (écritures seulement : `save`, `saveFilter`) :
+pour un `ApiError` de catégorie `invalid`, le cadre range chaque erreur dont la clé désigne
+un champ du modèle dans son `<champ>Error`, comme la validation locale, et réunit les
+autres dans `<opération>Error` (`13-exceptions.md`, section 5.3). La vue ne change pas.
 
 - La Promise est **toujours résolue** : un échec n'est jamais une exception pour
   l'appelant.
@@ -357,9 +367,15 @@ autres (suppression, enregistrement) ; Claude les signale à chaque nouvel évé
   la place** du contenu, un échec de commande **près de son bouton** (saisie et liste
   gardées). Aucune application n'a à les brancher.
 - Une **erreur de validation** reste sous son champ (`aria-invalid`,
-  `aria-describedby`), sans appel ni publication.
-- Les canaux d'échec restent **publiés** : une application peut en faire une politique
-  (journal, fenêtre commune). Les bindings générés n'en écoutent aucun.
+  `aria-describedby`), sans appel ni publication. Une demande **refusée par le serveur**
+  (`400`, règle de convention ou métier) s'affiche de la même façon : chaque erreur sous son
+  champ, le reste près du bouton (section 6).
+- **Un message par catégorie** d'échec (demande refusée, accès refusé, introuvable,
+  conflit, pas encore réalisé, indisponible, panne) : la vue affiche la raison du modèle,
+  déjà en français ; elle ne lit jamais un statut HTTP (`13-exceptions.md`, section 2).
+- Les canaux d'échec restent **publiés**, avec leur catégorie (`kind`) : une application
+  peut en faire une politique (journal, fenêtre commune, retour à la liste après un
+  `notFound`). Les bindings générés n'en écoutent aucun.
 - **Une vue en panne n'emporte pas l'application** : `ViewErrorBoundary`, posée par
   `composition.tsx`, remplace la vue fautive par un `ErrorAlert` et un bouton
   **Réessayer**, et journalise `[ui] la vue « … » a échoué`. Elle n'attrape ni les
@@ -423,9 +439,14 @@ l'initialisation), une règle par ligne du tableau, plus `composition`,
   par le `.env` de l'**application** qui assemble (ou `.env.local`), déclarée dans
   `src/env.d.ts` ; le proxy ne garde que le chemin de sa ressource (`/api/products`). Un
   « / » final est retiré ; une variable absente lève une erreur au premier appel.
-- **Erreurs** : pas de réponse (serveur arrêté, CORS) → `Le serveur ne répond pas.` ;
-  code hors 200-299 → `Le serveur a répondu par une erreur (<code>).` Le corps JSON n'est
-  pas vérifié.
+- **Erreurs** (`13-exceptions.md`, sections 2 et 5) : `send` lève **toujours** un
+  `ApiError`. Pas de réponse (serveur arrêté, CORS) → catégorie `unavailable` ; code hors
+  200-299 → le corps d'erreur `{ message, errors?, errorId? }` est lu s'il est du JSON, et
+  la catégorie vient de la **famille du statut**, jamais d'une liste fermée (`400`/`422`,
+  `401`/`403`, `404`, `409`, `501`, `502`/`503`/`504`, autre `5xx`, autre code). La
+  classification est dans `api/ApiError.ts`, **généré** : `send`, écrit à la main, ne fait
+  que l'appeler, et une catégorie ajoutée plus tard arrive par régénération. Le corps
+  n'est pas vérifié plus avant ; son `message` va au journal, jamais à l'écran.
 - Nouvelles tentatives, rechargement au retour sur l'onglet : non fournis.
 
 ## 14. Méthode et style du code
@@ -480,7 +501,7 @@ features/<Écran>/
   contracts/
     in/          <Opération>In.ts
     out/         <opération>Out.ts, <opération>FailedOut.ts
-  api/           <entité>Api.ts, <donnée>Storage.ts, <Nom>Dto.ts
+  api/           <entité>Api.ts, ApiError.ts, <donnée>Storage.ts, <Nom>Dto.ts
   index.ts       contrat publié (bindings)
   composition.tsx  vue protégée et instances (App, pages)
 ```
@@ -510,7 +531,8 @@ demo/
 | Attributs déduits (R1) | `<opération>Pending`, `<opération>Error`, `loaded` | `isSavePending()`, `getLoadError()` |
 | Contrat d'entrée | `<Opération>In`, une interface par opération | `SetPageIn` |
 | Contrat de sortie | Fichier et constante `<opération>Out`, canal `'<Écran>.<opération>'` | `goToPageOut` |
-| Canal d'échec | `<opération>FailedOut`, canal `'<Écran>.<opération>Failed'` | `loadFailedOut` |
+| Canal d'échec | `<opération>FailedOut`, canal `'<Écran>.<opération>Failed'` ; message `{ …, reason, kind }` | `loadFailedOut` |
+| Erreur d'API | `ApiError`, dans `api/ApiError.ts` ; sa catégorie `FailureKind`, dans `model/FailureKind.ts` (transportée par les canaux d'échec) | `kind: 'notFound'` |
 | Message | `<Opération>EventMessage` ; échec `<Opération>FailedEventMessage` | `ChangePageSizeEventMessage { pageSize }` |
 | Binding | `bindings/<Cible>/<Source>Binding` ; écouteurs `catch<Événement>` ; alias `<Cible><Source>Binding` dans `App` | `bindings/ProductList/ProductFormBinding`, `catchSave` |
 | Bus | `eventBus` ; chaîne `EventChain`, paramètre `chain` | — |

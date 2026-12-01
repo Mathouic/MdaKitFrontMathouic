@@ -102,9 +102,9 @@ V9, V10, V13, V14.
 | Opération | Stéréotype | Effet | Contrat |
 |---|---|---|---|
 | `set<Entité>Id(<entité>Id \| null, chain)` | `<<In>>` | Un binding ouvre le formulaire (création si `null`) ; vide la saisie sauf pour la même occurrence | `Set<Entité>IdIn` |
-| `load()` | (aucun), asynchrone | Charge l'occurrence à modifier (`<entité>Api.get<Entité>`) ; sans effet pour une création (R2) | `loadFailedOut { reason }` |
+| `load()` | (aucun), asynchrone | Charge l'occurrence à modifier (`<entité>Api.get<Entité>`) ; sans effet pour une création (R2) | `loadFailedOut { reason, kind }` |
 | `change<Attribut>(valeur)` | (aucun), synchrone | Une frappe : range la valeur, efface `<attribut>Error` | — |
-| `save()` | `<<Out>>`, asynchrone | Valide, puis enregistre : `<entité>Api.save<Entité>(<entité>Id, <valeurs>…)` (R2 : valeurs lues dans le modèle) ; un seul `POST`, `<entité>Id` dans le corps (`id`, `null` pour une création) | `saveOut { <entité> }` (R3), `saveFailedOut { reason }` |
+| `save()` | `<<Out>>`, asynchrone | Valide, puis enregistre : `<entité>Api.save<Entité>(<entité>Id, <valeurs>…)` (R2 : valeurs lues dans le modèle) ; un seul `POST`, `<entité>Id` dans le corps (`id`, `null` pour une création) | `saveOut { <entité> }` (R3), `saveFailedOut { reason, kind }` |
 | `cancel(<entité>Id)` | `<<Out>>` | Bouton « Annuler » : oublie la saisie | `cancelOut { <entité>Id }` |
 
 **Validation générée.** Un champ de multiplicité `1` est **obligatoire**. Le cadre
@@ -125,6 +125,22 @@ l'agrégation (`<rôle>Id`), jamais d'un attribut.
 La réponse de `save`, une écriture, n'est **jamais** ignorée, même si le modèle a changé
 pendant l'attente (`04-architecture-front.md`, section 6).
 
+**Erreurs du serveur sous leurs champs** (`13-exceptions.md`, section 5.3). Un refus du
+serveur (`400` : contrôle de convention qui aurait échappé au front, ou règle métier comme
+l'unicité) porte une erreur par champ. Le cadre de `save` range chacune dans l'erreur du
+champ qu'elle désigne, comme la validation locale :
+
+| Clé de l'erreur | Erreur du modèle |
+|---|---|
+| `<attribut>` (niveau 1) | `<attribut>Error` |
+| `<rôle>Id` (combobox obligatoire) | `<rôle>IdError` |
+| `<rôle>.<attribut>` (cartouche) | `<rôle><Attribut>Error` (le cartouche se redéplie) |
+
+Les autres (combobox facultative, ligne d'une liste éditable `<rôle>[<rang>].<attribut>`,
+clé inconnue) sont réunies dans `saveError`, près du bouton. Une frappe efface l'erreur du
+champ, qu'elle vienne du front ou du serveur. Un champ facultatif n'a pas d'`Error` : une
+erreur du serveur sur lui va aussi près du bouton.
+
 ## 3. Niveau 2 : agrégation → combobox
 
 Pour une agrégation `<Rôle> : <Référence>` (ex. `category : Category`) :
@@ -134,7 +150,7 @@ Pour une agrégation `<Rôle> : <Référence>` (ex. `category : Category`) :
 | Type | `model/<Référence>Option.ts` : `{ readonly id: string; readonly <libellé>: string }`, copie anti-corruption ; `<libellé>` = premier attribut qui n'est pas `<<Identity>>` (section 8, question 2) |
 | Modèle | `<rôle>Id : string \| null`, `<référence>Options : readonly <Référence>Option[]`, `<référence>OptionsLoaded`, R1 de `load<Référence>Options` |
 | Opérations | `load<Référence>Options()` (aucun stéréotype, asynchrone, `<entité>Api.get<Référence>Options()` : `GET /api/<références>`) ; `change<Rôle>Id(<rôle>Id \| null)` (synchrone) |
-| Contrat | `load<Référence>OptionsFailedOut { reason }` |
+| Contrat | `load<Référence>OptionsFailedOut { reason, kind }` |
 | Vue | `<select>` contrôlé ; option vide `(aucune)` si la multiplicité est `0..1` ; `ErrorAlert` si les options n'ont pu être chargées |
 | Enregistrement | `<rôle>Id` est un paramètre de `save<Entité>` (R2) ; obligatoire si la multiplicité est `1` |
 

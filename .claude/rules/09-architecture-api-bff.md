@@ -197,12 +197,18 @@ Types Java des champs : `String` pour un texte et toute identité ; `Long`, `Dou
 **date** reste une `String` `AAAA-MM-JJ` dans le DTO, convertie par le mapper.
 
 **Exceptions** (module `service`), non contrôlées : `ServiceException` (abstraite), et ses
-deux formes, que l'API traduit en statut (section 12) :
+formes, que l'API traduit en statut (section 12) ; le vocabulaire des erreurs, de la DAL au
+front, est celui de `13-exceptions.md` :
 
 | Exception | Sens |
 |---|---|
-| `InvalidServiceException(message, errors)` | La demande est refusée : `errors` associe un champ à sa raison, en français. Clés : le nom du champ du DTO (ex. `name`, `categoryId`), `criteria[<rang>]`, et pour la page les noms de l'adresse (`page`, `taille`) |
+| `InvalidServiceException(message, errors)` | La demande est refusée : `errors` associe un champ à sa raison, en français. Clés : le nom du champ du DTO (ex. `name`, `categoryId`), `criteria[<rang>]`, et pour la page les noms de l'adresse (`page`, `taille`) ; le front range chaque raison sous le champ de même nom |
 | `NotFoundServiceException(message)` | L'occurrence demandée n'existe pas |
+| `NotImplementedServiceException(message)` | Le service de **production** ne sait pas encore réaliser cette opération du contrat (ex. `save<X>Filter` tant que la DAL n'a pas d'entité pour les filtres enregistrés, section 16, question 2) ; le mock, qui réalise tout le contrat, ne la lève jamais |
+
+**Réservées**, non créées tant que leur cause n'existe pas : un accès refusé (`403`, avec
+l'authentification) et un conflit (`409`, avec le verrouillage optimiste)
+(`13-exceptions.md`, section 4.1).
 
 Invariants du contrat :
 
@@ -560,11 +566,20 @@ devient un statut HTTP :
 | `NotFoundServiceException` | `404 { "message": "… introuvable." }` |
 | Requête illisible : `HttpMessageNotReadableException` (corps), `MethodArgumentTypeMismatchException` (paramètre qui n'est pas un entier), `MissingServletRequestParameterException`, `HttpMediaTypeNotSupportedException` | `400 { "message": … }` |
 | Route ou méthode inconnue : `NoResourceFoundException`, `NoHandlerFoundException`, `HttpRequestMethodNotSupportedException` | `404 { "message": "Route inconnue : <méthode> <chemin>" }` |
-| Toute autre exception (`RepositoryException`, défaut) | `500 { "message": "Erreur interne." }`, journalisée avec sa pile ; la cause n'est jamais envoyée au client |
+| `NotImplementedServiceException` | `501 { "message": … }` |
+| Toute autre exception (`RepositoryException`, défaut) | `500 { "message": "Erreur interne.", "errorId": "<identifiant>" }` : `errorId`, un identifiant court tiré par `ApiErrors`, est écrit dans la ligne de journal avec la pile ; la cause n'est jamais envoyée au client |
 
-Ce sont les réponses du mock (`refresh-backend-mock`, sections 3.2 et 4.2), sauf le `500`,
-propre à la production. Le front n'en lit que le statut (`04-architecture-front.md`,
-section 13) ; le message sert au journal.
+**Un seul corps d'erreur**, `{ message, errors?, errorId? }`, pour le mock et la
+production : `errors` seulement pour un `400` d'une `InvalidServiceException`, `errorId`
+seulement pour un `500` (`13-exceptions.md`, section 4.2). Ce sont les réponses du mock
+(`refresh-backend-mock`, sections 3.2 et 4.2), sauf le `500` et le `501`, propres à la
+production.
+
+Le front lit le **statut** (sa catégorie), `errors` (sous les champs) et `errorId` (dans le
+message d'une panne) ; `message` ne sert qu'au journal (`04-architecture-front.md`,
+section 13). Le front lit aussi des statuts que le serveur ne produit pas encore (`401`,
+`403`, `409`, `503`) : en produire un plus tard ne demande que l'exception et sa ligne dans
+`ApiErrors`.
 
 ## 13. Règle de dépendance
 
@@ -612,7 +627,7 @@ serveur est un skill **à venir** ; ses en-têtes le nomment, comme ceux de
 | DAL | `I<X>Repository`, `<X>Entity`, `<X>RepositoryHibernateImpl` ; `ITransactionRepository`, `TransactionRepositoryHibernateImpl`, `RepositoryException` (`12-architecture-dal.md`, section 9) | `IExempleRepository` |
 | Opérations | Celles de la section 5, mêmes noms dans le contrôleur et le service | `getExemplePage` |
 | DTO | `<X>ItemDto`, `<X>PageDto`, `<X>Dto`, `<X>InputDto`, `<X>OptionDto`, `<X>SearchDto`, `<X>CriterionDto`, `<X>SavedFilterDto`, `<X>FilterInputDto` | `ExemplePageDto` |
-| Exceptions | `ServiceException`, `InvalidServiceException`, `NotFoundServiceException` | — |
+| Exceptions | `ServiceException`, `InvalidServiceException`, `NotFoundServiceException`, `NotImplementedServiceException` | — |
 | Profils Spring | `mock` (par défaut), `production` | — |
 | Attributs du service | `transactions` (le `Supplier`), `rules`, `mapper`, `<x>Repository` (un par repository) | `exempleRepository` |
 | Journal | `[api] <méthode> <chemin> → <statut>` (une ligne par requête) ; `[service] <opération> : <arguments>` | `[api] GET /api/exemples?page=2&taille=50 → 200` |
@@ -623,7 +638,7 @@ serveur est un skill **à venir** ; ses en-têtes le nomment, comme ceux de
 | # | Question | Hypothèse retenue en attendant |
 |---|---|---|
 | 1 | Lecture orientée écran dans la DAL : page, comptage, recherche par critères (`getAll(page, size, tx)`) | Évolution prévue de MdaKitMathouic ; en attendant, lecture complète et découpage en mémoire (section 7.5) |
-| 2 | Où sont enregistrés les **filtres enregistrés** d'une recherche en production ? | Une entité du PIM de la DAL ; sans elle, `save<X>Filter` n'a pas d'implémentation de production |
+| 2 | Où sont enregistrés les **filtres enregistrés** d'une recherche en production ? | Une entité du PIM de la DAL ; sans elle, les opérations de filtre du service de production lèvent `NotImplementedServiceException` (`501`) |
 | 3 | Lien entre le PIM front et le PIM de la DAL (noms, associations absentes ou inversées) | Évolution prévue ; en attendant, la correspondance est écrite à la main dans le mapper et les règles (section 9) |
 | 4 | Une racine d'API par domaine : la variable qui donne la racine de l'API au front (`04-architecture-front.md`, section 13) devient-elle une variable par domaine ? | Oui : une application serveur par domaine, chacune sa racine |
 | 5 | Comment un domaine désigne-t-il sa DAL ? | Une clé de `generation.conf`, à ajouter avec le générateur du serveur |

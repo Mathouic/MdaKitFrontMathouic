@@ -40,7 +40,7 @@ V8, V12, V14.
 
 | Opération | Stéréotype | Effet | Contrat |
 |---|---|---|---|
-| `load()` | (aucun), asynchrone | Charge la page courante (`<entité>Api.get<Entité>Page(page, pageSize)`, R2) ; garde « déjà chargée » (R4) ; une réponse périmée est ignorée (ci-dessous) | `loadFailedOut { reason }` |
+| `load()` | (aucun), asynchrone | Charge la page courante (`<entité>Api.get<Entité>Page(page, pageSize)`, R2) ; garde « déjà chargée » (R4) ; une réponse périmée est ignorée (ci-dessous) | `loadFailedOut { reason, kind }` |
 | `open<Entité>(<entité>Id)` | `<<Out>>` | Clic sur une ligne : la met en évidence (`selectedId`) et demande la fiche | `open<Entité>Out { <entité>Id }` |
 | `new<Entité>()` | `<<Out>>` | Bouton « Nouveau » : demande le formulaire de création | `new<Entité>Out {}` |
 | `goToPage(page)` | `<<Out>>` | « Précédente » / « Suivante » : change la page (la vue recharge), puis publie | `goToPageOut { page }` |

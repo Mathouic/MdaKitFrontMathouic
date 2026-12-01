@@ -3,9 +3,10 @@
 > Statut : 2026-12-01, **synthèse** (étape 2). Cette règle fixe le vocabulaire des erreurs
 > et le rôle de chaque couche, de la DAL (`12-architecture-dal.md`) au front
 > (`04-architecture-front.md`), en passant par le service et l'API
-> (`09-architecture-api-bff.md`). Elle n'est pas encore reportée dans ces règles, ni dans
-> les gabarits et les skills : la section 8 liste ce qui est à reporter. D'ici là, en cas
-> d'écart, **cette règle fait foi** pour le vocabulaire des erreurs. Les points encore
+> (`09-architecture-api-bff.md`). Elle est reportée dans les règles (`02`, `04`, `05` à
+> `09`) ; pas encore dans les gabarits ni dans le skill `refresh-backend-mock` : la
+> section 8 dit ce qui reste. En cas d'écart, **cette règle fait foi** pour le vocabulaire
+> des erreurs. Les points encore
 > ouverts sont marqués « *(à confirmer)* » et repris en section 9.
 
 **Notation.** Celle de `09-architecture-api-bff.md` : `<X>` désigne une ressource,
@@ -114,30 +115,41 @@ exception → statut. Ils rendent le **même** corps :
 
 ### 5.1 `ApiError` : une erreur typée
 
-`api/ApiError.ts`, **généré**, une copie par fonctionnalité (et par navigation qui a un
-proxy), comme `send` :
+Deux fichiers **générés**, une copie par fonctionnalité (et par navigation qui a un
+proxy) :
 
 ```ts
-export type ApiErrorKind =
+// model/FailureKind.ts : un type du modèle, car il est transporté par les canaux d'échec
+// (un contrat n'importe pas api/, 04-architecture-front.md, section 12)
+export type FailureKind =
   'invalid' | 'forbidden' | 'notFound' | 'conflict' | 'notImplemented' | 'unavailable' | 'server'
 
+// api/ApiError.ts
 export class ApiError extends Error {
-  readonly kind: ApiErrorKind
+  readonly kind: FailureKind
   readonly status: number | null                         // null : aucune réponse
   readonly fieldErrors: Readonly<Record<string, string>> // vide sauf pour invalid
   readonly errorId: string | null
 }
+export function unreachableError(): ApiError                            // aucune réponse
+export async function errorOf(response: Response): Promise<ApiError>    // réponse en échec
 ```
 
 Le `message` de l'erreur est **le message de la section 2**, déjà en français, prêt à
 afficher.
 
+**La classification est dans le fichier généré** : `send` vit dans l'ApiProxy, écrit à la
+main ; s'il classait lui-même les statuts, une catégorie ajoutée plus tard demanderait de
+reprendre chaque proxy. Il ne fait qu'appeler `unreachableError()` et `errorOf(response)` ;
+une évolution de la classification arrive par régénération.
+
 ### 5.2 `send` lit le corps
 
-- Aucune réponse : `ApiError` `unavailable`, `status` `null`.
-- Code hors de `200` à `299` : le corps est lu s'il est du JSON ; sinon il est ignoré
-  (catégorie par le seul statut). La catégorie vient du statut (section 2) ;
-  `fieldErrors` de `errors`, `errorId` de `errorId`. Le corps n'est pas vérifié plus avant.
+- Aucune réponse : `throw unreachableError()` (`unavailable`, `status` `null`).
+- Code hors de `200` à `299` : `throw await errorOf(response)`. `errorOf` lit le corps
+  s'il est du JSON, sinon l'ignore (catégorie par le seul statut). La catégorie vient de la
+  famille du statut (section 2) ; `fieldErrors` de `errors`, `errorId` de `errorId`. Le
+  corps n'est pas vérifié plus avant.
 - Le journal garde `[api] réponse : erreur <code>`, suivi de `message` et `errorId` s'ils
   existent.
 
@@ -145,7 +157,8 @@ afficher.
 
 - `reasonOf(caught)` (`04-architecture-front.md`, section 6) rend le `message` d'un
   `ApiError` ; toute autre exception donne « Erreur inattendue. » et est journalisée
-  (`console.error`).
+  (`console.error`). `kindOf(caught)` rend sa catégorie (`'server'` pour une exception qui
+  n'est pas un `ApiError`).
 - **Erreurs par champ, générées.** Dans le cadre d'une **écriture** (`save` du formulaire,
   `saveFilter` de la recherche), pour un `ApiError` `invalid`, chaque clé de `fieldErrors`
   qui désigne un champ du modèle est rangée dans son erreur :
@@ -188,19 +201,28 @@ ProductForm.save ──▶ POST /api/products ──▶ ProductService.updatePro
               └ la vue affiche l'erreur sous « Nom » ; saveFailedOut { reason, kind } publié
 ```
 
-## 8. À reporter (mise en œuvre de l'étape 2)
+## 8. Report de l'étape 2
+
+**Fait dans les règles** (2026-12-01) :
+
+| Règle | Ce qui a changé |
+|---|---|
+| `04-architecture-front.md`, sections 4.2, 6, 11, 13, 15, 16 | `ApiError`, `FailureKind`, `send` par famille de statut, `reasonOf` et `kindOf`, erreurs du serveur sous les champs, `kind` des canaux d'échec |
+| `05-vue-list.md` … `08-vue-search.md` | `kind` dans chaque message d'échec ; `07` et `08` : erreurs du serveur rangées par le cadre de `save` et de `saveFilter` |
+| `09-architecture-api-bff.md`, sections 5, 12, 15, 16 | `NotImplementedServiceException` (`501`), `errorId` du `500`, corps unique, exceptions réservées |
+| `02-pim-vers-code.md`, sections 8 et 9 | Réponses d'erreur ; `api/ApiError.ts` et `model/FailureKind.ts` générés |
+
+**Reste à faire** :
 
 | Cible | Ce qui change |
 |---|---|
-| `04-architecture-front.md`, sections 6, 11, 13 | `ApiError`, `send` par famille de statut, `reasonOf`, erreurs par champ, `kind` des canaux d'échec |
-| `07-vue-form.md`, `08-vue-search.md` | Erreurs par champ venues du serveur, rangées par le cadre de `save` et de `saveFilter` |
-| `09-architecture-api-bff.md`, sections 5, 12, 16 | `NotImplementedServiceException` (`501`), `errorId` du `500`, corps unique ; exceptions réservées |
-| `02-pim-vers-code.md`, sections 9 et 11 | `api/ApiError.ts` dans la répartition Generation Gap et les manifestes |
 | `refresh-backend-mock/SKILL.md` | Corps unique (`MockErrors`) ; aucun `501` |
-| `template/feature/*/api/{{entite}}Api.ts.tpl`, `template/demo/navigation/api/{{entite}}FilterApi.ts.tpl` | `send` lève un `ApiError` |
-| Nouveau gabarit `template/feature/*/api/ApiError.ts.tpl` (et navigation) | `ApiError`, généré |
-| `template/feature/*/controller/{{Ecran}}BaseController.ts.tpl`, `NavigationController.ts.tpl` | `reasonOf`, erreurs par champ, `kind` des messages d'échec |
-| `template/feature/*/contracts/out/*FailedOut.ts.tpl` | `kind` dans le message |
+| Nouveaux gabarits `api/ApiError.ts.tpl` et `model/FailureKind.ts.tpl` (chaque `template/feature/*`, et `template/demo/navigation`), et leurs manifestes | Générés |
+| `template/feature/*/api/{{entite}}Api.ts.tpl`, `template/demo/navigation/api/{{entite}}FilterApi.ts.tpl` | `send` appelle `unreachableError()` et `errorOf(response)` |
+| `template/feature/*/controller/{{Ecran}}BaseController.ts.tpl`, `NavigationController.ts.tpl` | `reasonOf`, `kindOf`, erreurs du serveur sous les champs (`save`, `saveFilter`) |
+| `template/feature/*/contracts/out/*FailedOut.ts.tpl`, `load{{Entite}}SavedFiltersFailedOut.ts.tpl` | `kind` dans le message |
+| Fronts déjà générés | Les ApiProxy étant écrits à la main, leur `send` existant se reprend une fois à la main (ou fichier supprimé puis régénéré) |
+| Vérification | Régénération, `npm run build`, scénarios `400` (erreur sous un champ), `404`, serveur arrêté sur le mock |
 
 La DAL (`12-architecture-dal.md`, gabarits `template/dal/`) ne change pas.
 

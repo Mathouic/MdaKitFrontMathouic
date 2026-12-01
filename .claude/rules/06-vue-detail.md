@@ -36,9 +36,9 @@ V8, V12, V14.
 | Opération | Stéréotype | Effet | Contrat |
 |---|---|---|---|
 | `set<Entité>Id(<entité>Id \| null, chain)` | `<<In>>` | Un binding donne l'occurrence à afficher ; **toujours** « pas commencé » (`markLoadNotStarted`, `05-vue-list.md`, section 3), même pour l'occurrence déjà affichée : la fiche est relue après un enregistrement, quelle que soit l'application (décision du 2026-11-27) | `Set<Entité>IdIn` |
-| `load()` | (aucun), asynchrone | `<entité>Api.get<Entité>(<entité>Id)` (R2) | `loadFailedOut { reason }` |
+| `load()` | (aucun), asynchrone | `<entité>Api.get<Entité>(<entité>Id)` (R2) | `loadFailedOut { reason, kind }` |
 | `edit<Entité>(<entité>Id)` | `<<Out>>` | Bouton « Modifier » | `edit<Entité>Out { <entité>Id }` |
-| `delete<Entité>(<entité>Id)` | `<<Out>>`, asynchrone | Bouton « Supprimer » : `<entité>Api.delete<Entité>(<entité>Id)` | `delete<Entité>Out { <entité>Id }`, `delete<Entité>FailedOut { <entité>Id, reason }` |
+| `delete<Entité>(<entité>Id)` | `<<Out>>`, asynchrone | Bouton « Supprimer » : `<entité>Api.delete<Entité>(<entité>Id)` | `delete<Entité>Out { <entité>Id }`, `delete<Entité>FailedOut { <entité>Id, reason, kind }` |
 
 **La suppression est sur la fiche**, et seulement là. La fiche n'a **pas** de
 `refresh` : après un enregistrement, la navigation rouvre la fiche et
