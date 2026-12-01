@@ -125,7 +125,7 @@ membres est celui des affectations.
 | A1 | `(dto).<champ> -> (entity).<attribut>` | Un champ simple | Un attribut monovalué | La valeur, convertie (section 6) |
 | A2 | `(dto).<rôle>Id -> (entity).-error ine-<extrémité>` | `String` : l'identité de la référence | Une extrémité monovaluée, non composée | L'occurrence lue par `I<Cible>Repository.get(id, transaction)` ; absente : garde-fou (ci-dessous) ; `null` : `null` si l'extrémité est `0..1`, garde-fou si elle est `1` |
 | A3 | `-for each-(dto).<champ> -> (entity).-error ine-<extrémité>` | `List<String>` : des identités | Une extrémité multivaluée, non composée | Chaque occurrence lue de même ; la collection est vidée puis remplie ; `null` : liste vide |
-| A4 | `(dto).<rôle> -> (entity).-new ine-<extrémité>` | Un `<Partie>Dto` | Une extrémité composée monovaluée | La partie existante, ou une neuve, reçoit le DTO de la partie (bloc de partie) ; `null` : `null` si l'extrémité est `0..1`, garde-fou si elle est `1` |
+| A4 | `(dto).<rôle> -> (entity).-new ine-<extrémité>` | Un `<Partie>Dto` | Une extrémité composée monovaluée | La partie existante, ou une neuve, reçoit le DTO de la partie (bloc de partie) ; `null` : `null` si l'extrémité est `0..1` (la partie retirée devient orpheline et la DAL la supprime : `one-to-one` avec `orphan-removal`, `12-architecture-dal.md`, section 6.3), garde-fou si elle est `1` |
 | A5 | `-for each-(dto).<rôle> -> (entity).-new ine-<extrémité>` | `List<<Partie>Dto>` | Une extrémité composée multivaluée | Pour chaque DTO de partie : la partie de **même identité** dans la collection, si la partie en a une (`07-vue-form.md`, section 8, question 4), sinon une neuve, reçoit le DTO ; la collection est vidée puis remplie avec le résultat (**jamais** remplacée : `all-delete-orphan`, `09-architecture-api-bff.md`, section 9) ; les parties absentes deviennent orphelines et sont supprimées |
 
 - **L'identité n'est jamais recopiée** : ni `id` du DTO vers l'entité, ni d'une partie vers
@@ -194,7 +194,7 @@ de `MapperConversions`, généré (section 9.2).
 | Identité, `<rôle>Id` | `String` | Identité | `String` | — | — |
 
 - Un champ `0..1` du front vers un type primitif de l'entité (`int`, `float`, `boolean`) :
-  `null` devient la valeur par défaut *(à confirmer)* ; avertissement M14.
+  `null` devient la valeur par défaut (décision du 2026-12-01) ; avertissement M14.
 - Une date illisible (autre que `AAAA-MM-JJ`) lève `DateTimeParseException` : `500`. Le
   front n'envoie que des dates de `<input type="date">` ; le validateur de convention ne les
   vérifie pas *(à confirmer)*.
@@ -403,8 +403,8 @@ de la cible), `obligatoire` (borne min de l'extrémité à `1`), `DtoPartie`, `p
 
 | # | Question | Hypothèse retenue en attendant |
 |---|---|---|
-| 1 | Un champ `0..1` du front vers un type primitif de la DAL | `null` devient la valeur par défaut (`0`, `false`) ; avertissement M14 |
-| 2 | Composition monovaluée remise à `null` : la DAL la mappe en `many-to-one` (`12-architecture-dal.md`, section 6.3), sans suppression des orphelins | La partie reste en base, sans propriétaire ; à trancher avec le premier PIM qui en a une |
+| 1 | ~~Un champ `0..1` du front vers un type primitif de la DAL~~ | Tranché le 2026-12-01 : `null` devient la valeur par défaut (`0`, `false`) ; avertissement M14 |
+| 2 | ~~Composition monovaluée remise à `null` : une partie en `many-to-one` resterait en base, sans propriétaire~~ | Tranché le 2026-12-01 : la DAL mappe une composition monovaluée en `one-to-one` avec `orphan-removal` (`12-architecture-dal.md`, section 6.3) ; la partie retirée est supprimée, comme une partie retirée d'une collection composée |
 | 3 | `-for each-` de références (A3, B4) : aucun écran du front n'en produit encore (une combobox choisit une occurrence) | Gardé dans la grammaire pour un écran à venir |
 | 4 | Remontée par `getAll` : une lecture de toute la table par ligne rendue | Lecture dédiée dans la DAL, évolution prévue (`09-architecture-api-bff.md`, section 16, question 1) |
 | 5 | Vérifier le format d'une date dans le validateur de convention | Non : `400` à ajouter si un client autre que le front apparaît |

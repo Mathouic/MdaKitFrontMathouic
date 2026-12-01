@@ -79,7 +79,7 @@ dans un fichier généré se corrige dans la règle, le gabarit ou le PIM, jamai
 | 0 | Cadrage : `XMI/`, `generation.conf`, ce fichier | Fait |
 | 1 | DAL : profil (`11-profil-dal.md`), architecture (`12-architecture-dal.md`, rapatriement de `ArchitectureLogicielle.md` réécrit pour le simulateur), gabarits `template/dal/`, skill `refresh-dal` | Fait (2026-12-01) : `catalog-dal` généré, `MappingTest` réussi, génération déterministe |
 | 2 | Gestion des exceptions, de la DAL au front | Fait (2026-12-01) : `13-exceptions.md`, règles, gabarits du front, skill `refresh-backend-mock` ; front et mock du laboratoire régénérés, build réussi, scénarios 400 (erreur sous un champ), 404 et serveur arrêté (502 du relais) vérifiés. Le 500 et le 501 de production attendent le service (étapes 3 et 4) |
-| 3 | Mapper : `10-mapper.md`, fichiers de correspondance, gabarits `template/bll/` | Fait (2026-12-01) : grammaire dans les deux sens (remontée `<-` pour une association portée par l'autre entité), validation M1 à M15, `<X>Mapper` entièrement généré ; correspondances du Catalog ; gabarits appliqués à la main au Catalog et à trois ressources d'essai (toutes les formes sauf la composition monovaluée), compilés contre `catalog-dal` et testés sur H2, génération déterministe |
+| 3 | Mapper : `10-mapper.md`, fichiers de correspondance, gabarits `template/bll/` | Fait (2026-12-01) : grammaire dans les deux sens (remontée `<-` pour une association portée par l'autre entité), validation M1 à M15, `<X>Mapper` entièrement généré ; correspondances du Catalog ; gabarits appliqués à la main au Catalog et à trois ressources d'essai (toutes les formes ; la composition monovaluée sur une DAL d'essai en `one-to-one`), compilés contre `catalog-dal` et testés sur H2, génération déterministe |
 | 4 | Skill `refresh-bll` (dont l'application des gabarits du mapper) | À faire |
 | 4 bis | `refresh-backend-mock` dans `<domaine>-backend` (module `service-mock`) ; `generation.backendMock` retiré | À faire |
 | 5 | Exemple de bout en bout | À faire |
@@ -87,5 +87,6 @@ dans un fichier généré se corrige dans la règle, le gabarit ou le PIM, jamai
 
 Évolutions du simulateur à porter dans MdaKitMathouic à l'étape 6 (`12-architecture-dal.md`,
 section 1) : le mapping `orm.xml` à la place du `hbm.xml` (section 6), les dates en
-`java.time.LocalDate` à la place de `java.util.Date`, et le mapping d'une association n-n
-dont l'extrémité opposée n'est pas navigable (section 6.3).
+`java.time.LocalDate` à la place de `java.util.Date`, le mapping d'une association n-n
+dont l'extrémité opposée n'est pas navigable, et celui d'une composition monovaluée en
+`one-to-one` avec suppression des orphelins (section 6.3).

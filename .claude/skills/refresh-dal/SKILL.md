@@ -7,9 +7,10 @@ description: Crée ou met à jour la Data Access Layer (DAL) du domaine depuis l
 
 Ce skill produit, dans le répertoire `generation.dal` de `generation.conf`, le projet Maven
 **`<domaine>-dal`** : la Data Access Layer du domaine, telle que la produit le module Modelio
-MdaKitMathouic (avec JavaDesigner), sans les annotations de Modelio, et avec deux
-écarts voulus : le n-n à opposée non navigable, et le mapping `orm.xml` au lieu de
-`hbm.xml` (`12-architecture-dal.md`, section 1). Le service de production
+MdaKitMathouic (avec JavaDesigner), sans les annotations de Modelio, et avec les
+écarts voulus de `12-architecture-dal.md`, section 1 (n-n à opposée non navigable,
+composition monovaluée en `one-to-one` avec suppression des orphelins, mapping `orm.xml`
+au lieu de `hbm.xml`, dates en `LocalDate`). Le service de production
 (`<domaine>-backend`, module `service-dal`) en dépend.
 
 | Règle | Rôle ici |
@@ -97,7 +98,8 @@ Montrer, avant d'écrire :
 2. les écarts acceptés et les avertissements de la validation ;
 3. par classe : son paquet, sa table, ses colonnes, et le mapping de chaque association
    (cas, colonnes, cascade, table de jointure) ; les écarts avec le module MdaKitMathouic
-   (n-n à opposée non navigable, `12-architecture-dal.md`, section 6.3) ;
+   (n-n à opposée non navigable, composition monovaluée en `one-to-one`,
+   `12-architecture-dal.md`, section 6.3) ;
 4. l'arborescence prévue, chaque fichier avec son régime et son sort : **créé**,
    **réécrit**, **supprimé**, **laissé tel quel** ;
 5. les points à décider (valeur de configuration proposée, fichier sans en-tête, écart

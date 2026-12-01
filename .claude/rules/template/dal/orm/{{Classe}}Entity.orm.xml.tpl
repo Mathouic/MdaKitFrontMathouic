@@ -1,7 +1,7 @@
 {{! Gabarit du mapping XML d'une entité (12-architecture-dal, section 6) : un par classe. }}
 {{! L'ordre des éléments de <attributes> est imposé par le schéma orm_3_2.xsd : id, basic, }}
-{{! many-to-one, one-to-many, many-to-many, element-collection. D'où les trois passages sur }}
-{{! `associations`, chacun filtré par son booléen (un seul est vrai par association). }}
+{{! many-to-one, one-to-many, one-to-one, many-to-many, element-collection. D'où les quatre }}
+{{! passages sur `associations`, chacun filtré par son booléen (un seul est vrai par association). }}
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- GÉNÉRÉ depuis le PIM de la DAL (XMI/dal/{{fichierPim}}) par le skill refresh-dal :
      NE PAS MODIFIER. Ce fichier est réécrit à chaque génération. -->
@@ -52,6 +52,16 @@
 {{/composition}}
             </one-to-many>
 {{/oneToMany}}
+{{/associations}}
+{{#associations}}
+{{#oneToOne}}
+            <one-to-one name="{{nom}}" target-entity="{{classeCible}}" orphan-removal="true">
+                <join-column name="{{colonne}}"/>
+                <cascade>
+                    <cascade-all/>
+                </cascade>
+            </one-to-one>
+{{/oneToOne}}
 {{/associations}}
 {{#associations}}
 {{#manyToMany}}

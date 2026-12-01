@@ -22,13 +22,14 @@ mapping).
 (commandes `SetupEntityModel`, `SetupIRepositoryModel`, `SetupRepositoryModel`,
 `GenerateHibernateMapping`), dont JavaDesigner écrit le Java. Le simulateur (skill
 `refresh-dal`) en est la **spécification** : il produit le **même** code (mêmes classes,
-même ordre des membres, mêmes corps, mêmes messages d'erreur), avec cinq différences
+même ordre des membres, mêmes corps, mêmes messages d'erreur), avec six différences
 voulues :
 
 | Différence | Pourquoi |
 |---|---|
 | Ni `@objid`, ni `@mdl`, ni dépendance `org.modelio:javadesigner` | Les identifiants `@objid` viennent du modèle Modelio ; le simulateur n'en a pas, et en inventer rendrait la sortie instable. Fins de ligne LF (JavaDesigner : CRLF) |
 | Une association n-n dont l'extrémité opposée n'est pas navigable devient un `many-to-many` (section 6.3) | Le module la mappe en `one-to-many` : une occurrence cible ne peut alors appartenir qu'à une seule source. **Évolution à porter dans MdaKitMathouic** (étape 6) |
+| Une composition monovaluée devient un `one-to-one` avec suppression des orphelins (section 6.3) | Le module la mappe en `many-to-one` en cascade : une partie remise à `null` resterait en base, sans propriétaire (décision du 2026-12-01). **Évolution à porter dans MdaKitMathouic** (étape 6) |
 | Le mapping est un `orm.xml` standard (section 6), et non un `hbm.xml` | Le format `hbm.xml` est déprécié par Hibernate 7 et annoncé retiré en 8.0. **Évolution à porter dans MdaKitMathouic** (étape 6) |
 | Une date (`EDate`) est un `java.time.LocalDate`, et non un `java.util.Date` (section 6.2) | `java.util.Date` demande `<temporal>DATE</temporal>`, déprécié par Jakarta Persistence 3.2 ; `LocalDate` est une date sans heure, mappée en `DATE` sans rien préciser (décision du 2026-12-01). **Évolution à porter dans MdaKitMathouic** (étape 6 : type Java de `EDate` dans `SetupEntityModel`) |
 | Un projet Maven complet (`pom.xml`, `hibernate.cfg.xml`, `hibernate.properties`, un test des mappings) | Le module ne produit que les classes et les `.hbm.xml` ; le reste était écrit à la main dans chaque projet consommateur |
@@ -47,7 +48,7 @@ traçabilité vers le générateur définitif.
 | Un attribut | Une propriété de l'entité (champ privé, getter, setter) ; une colonne |
 | Une extrémité navigable | Une propriété de l'entité vers l'autre entité (`<C>Entity`, ou `List<<C>Entity>` si multivaluée) ; une clé étrangère ou une table de jointure |
 | Une extrémité non navigable | Rien dans l'entité ; sa multiplicité décide du mapping de l'extrémité opposée (section 6.3) |
-| Une composition | La cascade (`all`, `all-delete-orphan`) |
+| Une composition | La cascade et la suppression des orphelins, monovaluée ou multivaluée (section 6.3) |
 
 Ordre des propriétés d'une entité : `id`, puis les attributs, puis les extrémités
 navigables, chacun dans l'ordre du XMI. Les classes communes (`RepositoryException`,
@@ -307,11 +308,12 @@ ci-dessous.
   `getAll` (`"from " + <C>Entity.class.getName()`, nom qualifié) est acceptée par Hibernate,
   ce que vérifie `MappingTest`.
 - Aucune contrainte : ni `nullable`, ni `length`, ni `unique`. Les multiplicités minimales
-  sont la règle du service.
+  sont la règle du service. Seule exception : l'unicité qu'Hibernate pose sur la colonne
+  d'un `one-to-one` (composition monovaluée, section 6.3).
 - Seuls `&`, `<`, `>` et `"` sont échappés ; les accents restent.
 - **Ordre des éléments** de `<attributes>`, imposé par le schéma : `id`, `basic`,
-  `many-to-one`, `one-to-many`, `many-to-many`, `element-collection` ; dans chaque groupe,
-  l'ordre du XMI.
+  `many-to-one`, `one-to-many`, `one-to-one`, `many-to-many`, `element-collection` ; dans
+  chaque groupe, l'ordre du XMI.
 
 ### 6.2 Attributs
 
@@ -333,14 +335,23 @@ Seules les extrémités **navigables** sont mappées, dans l'entité qui les pos
 
 | Extrémité | Extrémité opposée | Mapping (`orm.xml`) |
 |---|---|---|
-| Monovaluée | (quelconque) | `<many-to-one name="r" target-entity="…">`, `<join-column name="<r>_id"/>` |
+| Monovaluée, non composée | (quelconque) | `<many-to-one name="r" target-entity="…">`, `<join-column name="<r>_id"/>` |
+| Monovaluée, **composée** | (quelconque) | `<one-to-one name="r" target-entity="…" orphan-removal="true">`, `<join-column name="<r>_id"/>` : même colonne, mais la partie retirée (propriété remise à `null`) est supprimée ; Hibernate ajoute une contrainte d'unicité sur `<r>_id` (une partie n'a qu'un propriétaire) |
 | Multivaluée | Monovaluée, **non** navigable | `<one-to-many name="r" target-entity="…">`, `<join-column name="<Source>_id"/>` : la clé est dans la table cible |
 | Multivaluée | Monovaluée, navigable (1-n bidirectionnel) | `<one-to-many name="r" target-entity="…" mapped-by="<nom de l'opposée>">` : la colonne est celle du `many-to-one` opposé (`<opposée>_id`) |
 | Multivaluée | **Multivaluée** (n-n), navigable ou non | `<many-to-many name="r" target-entity="…">`, `<join-table name="<A>_<B>">`, `<join-column name="<Source>_id"/>`, `<inverse-join-column name="<Cible>_id"/>` ; `<A>_<B>` : les deux tables dans l'ordre lexicographique. Si l'opposée est navigable **et** que `<Source>` > `<Cible>`, ce côté est le côté inverse : `mapped-by="<nom de l'opposée>"`, sans `join-table` (un seul côté écrit la table) |
 
-**Cascade** : une composition cascade tout (`<cascade><cascade-all/></cascade>`), et une
-collection composée supprime ses orphelins (`orphan-removal="true"`) : c'est l'équivalent de
-`all` et `all-delete-orphan` du module. Toute autre association n'a pas de `<cascade>`.
+**Cascade** : une composition cascade tout (`<cascade><cascade-all/></cascade>`) et supprime
+ses orphelins (`orphan-removal="true"`), qu'elle soit multivaluée (`one-to-many`,
+équivalent de `all-delete-orphan` du module) ou monovaluée (`one-to-one`). Toute autre
+association n'a pas de `<cascade>`.
+
+**Écart avec le module** (décision du 2026-12-01) : MdaKitMathouic mappe une composition
+monovaluée en `many-to-one` avec `cascade="all"`, sans suppression des orphelins : une partie
+remise à `null` resterait en base, sans propriétaire. Le simulateur la mappe en `one-to-one`
+avec `orphan-removal`, pour que la composition ait le même sens, monovaluée ou non (la
+partie vit et meurt avec son tout). Mêmes table et colonne, plus une contrainte d'unicité. À
+porter dans `GenerateHibernateMapping`.
 
 **Écart avec le module** (décision du 2026-12-01) : MdaKitMathouic ne fait un n-n que si
 l'extrémité opposée est **navigable** et multivaluée ; une opposée multivaluée **non
@@ -478,6 +489,7 @@ classDiagram
 | `orm.xml` à la place du `hbm.xml` du module (section 6) | Écart entre le simulateur et le module | À porter dans `GenerateHibernateMapping` |
 | Une date en `java.time.LocalDate` à la place du `java.util.Date` de JavaDesigner (section 1) | Écart entre le simulateur et le module | À porter dans `SetupEntityModel` (type Java de `EDate`) |
 | n-n à opposée non navigable (section 6.3) | Écart entre le simulateur et le module | À porter dans `GenerateHibernateMapping` |
+| Composition monovaluée en `one-to-one` avec suppression des orphelins (section 6.3) | Écart entre le simulateur et le module | À porter dans `GenerateHibernateMapping` |
 | Pas de verrouillage optimiste | La dernière écriture l'emporte | Prévu plus tard |
 
 ## 11. Variables des gabarits
@@ -528,6 +540,7 @@ booléens :
 
 | Booléen | Autres variables |
 |---|---|
-| `manyToOne` | `colonne` (`<r>_id`) |
+| `manyToOne` | `colonne` (`<r>_id`) ; extrémité monovaluée **non** composée |
+| `oneToOne` | `colonne` (`<r>_id`) ; extrémité monovaluée composée (`composition` toujours vrai) |
 | `oneToMany` | `inverse` ; sinon `cle` ; si `inverse`, `mappedBy` (nom de l'extrémité opposée) |
 | `manyToMany` | `inverse` ; sinon `tableJointure`, `cle`, `colonneCible` ; si `inverse`, `mappedBy` |
