@@ -74,8 +74,10 @@ de la classe agrégée (par un `<<Form>>` d'abord, à défaut par un `<<Search>>
 par la même ressource. Une opération n'existe que si l'écran qui l'utilise existe
 (`02-pim-vers-code.md`, section 3.1).
 
-Projet Maven multi-module `<domaine>-backend/` ; paquet Java racine `<paquet>` = `<domaine>`
-sans tiret :
+Projet Maven multi-module `<domaine>-backend/` ; paquet Java racine
+`<paquetBackend>.<paquetDomaine>` (`code.paquetBackend` de `generation.conf`, puis le
+domaine sans tiret : `org.mathouic.labs.serv.catalog`) ; les DTO dans son sous-paquet `dto`,
+les mappers dans `mapper` (`10-mapper.md`, section 2.1) :
 
 | Module | Contenu | Dépend de |
 |---|---|---|
@@ -97,11 +99,13 @@ Un module ne voit que ce qu'il déclare : une dépendance interdite (section 13)
 | `<X>ServiceMock` | `service-mock` | Implémentation **uniquement pour tester le front** : en mémoire, sans base (section 10) |
 | `<X>Service` | `service-dal` | Le **service de production** : ouvre la transaction, appelle repositories, règles et mapper, dans un ordre fixé (section 7) |
 | `<X>ServiceBusinessRule` | `service-dal` | Les **règles métier** : vérifie la demande, ou exécute un traitement, sur l'objet transient (le DTO) et l'objet persistant (l'entité telle qu'en base) ; peut lire la base (reçoit la transaction) (section 8) |
-| `<X>Mapper` | `service-dal` | Les deux transformations : `mapDto2Entity`, d'un DTO (**transient**) vers une `<X>Entity` (**persistant**), et `mapEntity2Dto`, l'inverse, pour la réponse HTTP ; reçoit la transaction (section 9) |
+| `<X>Mapper` | `service-dal` | Les deux transformations : `mapDto2Entity`, d'un DTO (**transient**) vers une `<X>Entity` (**persistant**), et `mapEntity2Dto`, l'inverse, pour la réponse HTTP ; reçoit la transaction ; généré depuis le fichier de correspondance (section 9, `10-mapper.md`) |
 | DAL : `ITransactionRepository`, `I<X>Repository`, `<X>Entity`, `TransactionRepositoryHibernateImpl`, `<X>RepositoryHibernateImpl` | DAL du domaine | Générée depuis le PIM de la DAL (`12-architecture-dal.md`) ; inchangée |
 
-La correspondance entre une ressource `<X>` et sa classe de la DAL est écrite à la main dans
-le service, ses règles et son mapper.
+La correspondance entre une ressource `<X>` et sa classe de la DAL est écrite par l'analyste
+dans un **fichier de correspondance** (`XMI/correspondances/`), d'où naît le mapper
+(`10-mapper.md`) ; ce que le fichier ne peut pas dire est écrit à la main dans le service et
+ses règles (`10-mapper.md`, section 7).
 
 Le schéma ci-dessous résume les sections 4 à 9, sur l'exemple de la ressource `Exemple` :
 
@@ -194,7 +198,18 @@ métier.
 
 Types Java des champs : `String` pour un texte et toute identité ; `Long`, `Double`,
 `Boolean` pour un nombre ou un booléen (types objet : `null` possible pour `0..1`) ; une
-**date** reste une `String` `AAAA-MM-JJ` dans le DTO, convertie par le mapper.
+**date** reste une `String` `AAAA-MM-JJ` dans le DTO, convertie par le mapper
+(`10-mapper.md`, section 6). Une composition du `<<Form>>` est un `<Partie>Dto` (ou une
+`List<<Partie>Dto>`), à l'entrée comme à la sortie : `id` si la partie a une identité, puis
+ses attributs.
+
+**Ordre des composants** d'un `record` (le mapper le construit par son constructeur) :
+`id` d'abord ; puis les attributs de la classe d'écran source dans l'ordre du XMI (pour
+`<X>Dto` : ceux du `<<Detail>>`, puis ceux du `<<Form>>` qui manquent ; pour `<X>InputDto` :
+ceux du `<<Form>>` ; pour `<X>OptionDto` : ceux de la référence) ; puis un `<rôle>Id` par
+agrégation du `<<Form>>` qui manque, puis un `<rôle>` par composition, dans l'ordre du XMI.
+Ex. `ProductItemDto(id, name, category, categoryId)`, `ProductDto(id, name, categoryId,
+category)`, `ProductInputDto(id, name, categoryId)`.
 
 **Exceptions** (module `service`), non contrôlées : `ServiceException` (abstraite), et ses
 formes, que l'API traduit en statut (section 12) ; le vocabulaire des erreurs, de la DAL au
@@ -382,7 +397,7 @@ sequenceDiagram
     opt étape 2 : la demande change de groupe (association portée par Groupe)
         Svc->>RepoG: lire l'ancien groupe et le nouveau (dto.groupeId), tx
         RepoG-->>Svc: ancien, nouveau (objets persistants)
-        Note over Svc,M: règle, puis mapper : retirer l'exemple de ancien.exemples, l'ajouter à nouveau.exemples
+        Note over Svc,R: règle, puis le service (écrit à la main, pas le mapper) : retirer l'exemple de ancien.exemples, l'ajouter à nouveau.exemples
         Svc->>RepoG: update(ancien, tx), update(nouveau, tx)
     end
     Note over Svc,Repo: repository obtenu de IoC (singleton)
@@ -486,11 +501,16 @@ Trois classes, du plus général au plus propre au métier :
 - **Toutes** les erreurs d'une demande sont réunies dans une seule exception (convention et
   métier), pour que le front les montre ensemble. Un `<rôle>Id` qui ne désigne rien est
   relevé par le corps de la règle (`errors[<rôle>Id]` : « … introuvable. ») ; le mapper,
-  appelé ensuite, ne reçoit qu'une demande validée.
+  appelé ensuite, ne reçoit qu'une demande validée. S'il rencontre quand même une référence
+  absente, c'est un défaut de la règle : son garde-fou lève une `IllegalStateException`
+  (`500`, `10-mapper.md`, section 4).
 
 ## 9. Le mapper : `<X>Mapper`
 
-Un seul mapper par ressource, avec les deux sens de transformation :
+Un seul mapper par ressource, avec les deux sens de transformation. Il est **généré** depuis
+le fichier de correspondance de la ressource, qui dit, membre par membre, ce qui passe d'un
+côté à l'autre : grammaire, formes, conversions, validation et code produit sont dans
+`10-mapper.md`.
 
 | Sens | Méthodes | Invariants |
 |---|---|---|
@@ -503,14 +523,15 @@ Un seul mapper par ressource, avec les deux sens de transformation :
   service, aucun DTO n'entre dans la DAL.
 - Les noms et les formes diffèrent entre les deux PIM (ex. `name` ↔ `nom` ; une date
   `AAAA-MM-JJ` ↔ `java.time.LocalDate`, par `LocalDate.parse` et `toString`,
-  `12-architecture-dal.md`, section 1) : la correspondance est écrite à la main, dans le
-  mapper, et nulle part ailleurs.
+  `12-architecture-dal.md`, section 1) : la correspondance est écrite dans le fichier de
+  correspondance, et nulle part ailleurs (`10-mapper.md`, section 6 pour les conversions).
 - **Pas d'interdépendance entre entités.** Une association du PIM front peut être portée,
   dans la DAL, par l'autre entité (ex. le formulaire navigue du produit vers sa catégorie,
   la DAL de la catégorie vers ses produits). Le mapper de `<X>` ne la touche pas : la
-  modifier est une mise à jour préalable de l'autre entité, par sa propre séquence (section
-  7.1, étape 2 ; section 7.3). Pour une lecture, `mapEntity2Dto` calcule le libellé en
-  passant par l'autre extrémité.
+  modifier est une mise à jour préalable de l'autre entité, écrite à la main dans
+  `<X>Service`, par sa propre séquence (section 7.1, étape 2 ; section 7.3). Pour une
+  lecture, `mapEntity2Dto` calcule le libellé en passant par l'autre extrémité (la
+  **remontée** du fichier de correspondance, `10-mapper.md`, section 5).
 
 ## 10. Le mock : `<X>ServiceMock`
 
@@ -588,7 +609,7 @@ section 13). Le front lit aussi des statuts que le serveur ne produit pas encore
 | `service` (contrat, DTO, exceptions, validateur) | JDK seul |
 | `<X>Controller`, `ApiErrors` | `service`, Spring Web ; **jamais** une implémentation, ni la DAL |
 | `<X>ServiceMock` | `service` ; ni la DAL, ni Spring, ni `api` |
-| `<X>Service`, `<X>ServiceBusinessRule(Base)`, `<X>Mapper`, `PageSlice` | `service`, les **contrats** de la DAL (`ITransactionRepository`, `I<X>Repository`, `<X>Entity`, `RepositoryException`) ; ni Spring, ni HTTP, ni `…HibernateImpl` |
+| `<X>Service`, `<X>ServiceBusinessRule(Base)`, `<X>Mapper`, `MapperConversions`, `PageSlice` | `service`, les **contrats** de la DAL (`ITransactionRepository`, `I<X>Repository`, `<X>Entity`, `RepositoryException`) ; ni Spring, ni HTTP, ni `…HibernateImpl` |
 | Configuration Spring (`api`) | Tout : c'est la seule à connaître les implémentations, `…HibernateImpl` et la `SessionFactory` |
 
 - Aucun type Hibernate hors de `…HibernateImpl` (`12-architecture-dal.md`, section 9) et
@@ -605,10 +626,12 @@ serveur est un skill **à venir** ; ses en-têtes le nomment, comme ceux de
 
 | Généré (réécrit) | Écrit à la main (créé une fois) |
 |---|---|
-| `<X>Controller`, `ApiErrors`, `ApiRequestLog`, `I<X>Service`, les DTO, les exceptions, `<X>ConventionValidator`, `<X>ServiceBusinessRuleBase`, `PageSlice` | `pom.xml` (parent et modules), l'application Spring Boot, la configuration Spring, `application.properties`, `<X>Service`, `<X>ServiceBusinessRule`, `<X>Mapper` |
+| `<X>Controller`, `ApiErrors`, `ApiRequestLog`, `I<X>Service`, les DTO, les exceptions, `<X>ConventionValidator`, `<X>ServiceBusinessRuleBase`, `PageSlice`, `<X>Mapper` et `MapperConversions` (depuis le fichier de correspondance, `10-mapper.md`, section 9) | `pom.xml` (parent et modules), l'application Spring Boot, la configuration Spring, `application.properties`, `<X>Service`, `<X>ServiceBusinessRule` |
 
-- Le service de production, ses règles et son mapper sont écrits à la main : la
-  correspondance entre le PIM front et le PIM de la DAL n'est dans aucun modèle.
+- Le service de production et ses règles sont écrits à la main : la séquence de chaque
+  opération, les règles métier et la mise à jour d'une association portée par l'autre
+  entité ne sont dans aucun modèle. Le mapper, lui, est entièrement dit par le fichier de
+  correspondance, écrit par l'analyste.
 - `<X>ServiceMock` et ses données suivent le régime du skill `refresh-backend-mock`.
 - La DAL suit son propre régime (skill `refresh-dal`, `12-architecture-dal.md`, section 8) :
   tout y est généré, elle ne se modifie jamais depuis le serveur.
@@ -639,9 +662,9 @@ serveur est un skill **à venir** ; ses en-têtes le nomment, comme ceux de
 |---|---|---|
 | 1 | Lecture orientée écran dans la DAL : page, comptage, recherche par critères (`getAll(page, size, tx)`) | Évolution prévue de MdaKitMathouic ; en attendant, lecture complète et découpage en mémoire (section 7.5) |
 | 2 | Où sont enregistrés les **filtres enregistrés** d'une recherche en production ? | Une entité du PIM de la DAL ; sans elle, les opérations de filtre du service de production lèvent `NotImplementedServiceException` (`501`) |
-| 3 | Lien entre le PIM front et le PIM de la DAL (noms, associations absentes ou inversées) | Évolution prévue ; en attendant, la correspondance est écrite à la main dans le mapper et les règles (section 9) |
+| 3 | ~~Lien entre le PIM front et le PIM de la DAL (noms, associations absentes ou inversées)~~ | Tranché le 2026-12-01 : un fichier de correspondance par ressource, d'où naît le mapper (`10-mapper.md`) |
 | 4 | Une racine d'API par domaine : la variable qui donne la racine de l'API au front (`04-architecture-front.md`, section 13) devient-elle une variable par domaine ? | Oui : une application serveur par domaine, chacune sa racine |
 | 5 | Comment un domaine désigne-t-il sa DAL ? | Une clé de `generation.conf`, à ajouter avec le générateur du serveur |
 | 6 | Liste et options sur le même chemin (`02-pim-vers-code.md`, section 8) | Un seul handler : avec `page` ou `taille`, la page ; sans, les options (section 6) |
 | 7 | Supprimer une occurrence encore référencée | Refus par la règle métier (`validDelete<X>`) : `400` avec message ; pas de `409` |
-| 8 | Mise à jour préalable d'une entité `<Y>` qui porte l'association (section 7.1, étape 2) : quelles règle et mapper l'appliquent ? Comment retrouver l'ancien `<Y>` quand `<X>Entity` ne le connaît pas ? | Le service de `<X>` l'orchestre, avec `I<Y>Repository`, et des méthodes dédiées de `<X>ServiceBusinessRule` et de `<X>Mapper` ; l'ancien `<Y>` est celui dont la liste contient l'occurrence (lecture de tous les `<Y>` en attendant une lecture dédiée dans la DAL) |
+| 8 | Mise à jour préalable d'une entité `<Y>` qui porte l'association (section 7.1, étape 2) : quelles règle et mapper l'appliquent ? Comment retrouver l'ancien `<Y>` quand `<X>Entity` ne le connaît pas ? | Le service de `<X>` l'orchestre, à la main, avec `I<Y>Repository` et des méthodes dédiées de `<X>ServiceBusinessRule` ; le mapper, généré, n'y prend pas part (`10-mapper.md`, section 7) ; l'ancien `<Y>` est celui dont la liste contient l'occurrence (lecture de tous les `<Y>` en attendant une lecture dédiée dans la DAL, comme la remontée du mapper) |

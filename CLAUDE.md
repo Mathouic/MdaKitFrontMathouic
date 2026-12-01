@@ -43,8 +43,7 @@ Ordre de génération : `refresh-dal`, puis `refresh-bll` et `refresh-backend-mo
 | `generation.conf` | Seule configuration des skills (aucun argument) : où écrire (`generation`), d'où lire (`sources`), paramètres du code (`code`). Ne nomme pas le domaine |
 | `XMI/front/` | `PIM.xmi` et `PIMFront.profile.xmi` : le domaine, ses features, ses écrans |
 | `XMI/dal/` | Le PIM de la DAL (nom libre, ex. `PimCatalog.xmi`) et son profil `Pim.profile.xmi` : la persistance du domaine |
-| `XMI/correspondances/` | Un fichier de correspondance par mapper |
-| `mapperGrammar` | Brouillon de la grammaire des fichiers de correspondance, à reprendre dans `10-mapper.md` |
+| `XMI/correspondances/` | Un fichier de correspondance par ressource, écrit par l'analyste : `<paquet>.<X>Mapper.map` (`10-mapper.md`) |
 | `src/platform/` | Sources de la plateforme front (`@platform/core`, `@platform/ui`), copiées dans chaque front |
 
 Le domaine est l'unique package `<<Domain>>` du PIM front ; les noms des projets s'en
@@ -59,7 +58,7 @@ déduisent (`streams/<domaine>`, `<domaine>-dal`, `<domaine>-backend`).
 | `04-architecture-front.md` | L'architecture du front produit |
 | `05-vue-list.md` … `08-vue-search.md` | Un type d'écran chacune |
 | `09-architecture-api-bff.md` | Le serveur : API exposée, BLL de type BFF, mock |
-| `10-mapper.md` | Le mapper DTO ↔ Entity et ses fichiers de correspondance (à écrire) |
+| `10-mapper.md` | Le mapper DTO ↔ Entity : grammaire et validation des fichiers de correspondance, code produit ; gabarits `template/bll/` |
 | `11-profil-dal.md` | Le profil `Pim`, la lecture et la validation du PIM de la DAL |
 | `12-architecture-dal.md` | L'architecture de la DAL produite : ce que le PIM de la DAL fait naître ; gabarits `template/dal/` |
 | `13-exceptions.md` | La gestion des exceptions, de la DAL au front : catégories, corps d'erreur, `ApiError` (reportée dans les règles et les gabarits) |
@@ -80,8 +79,8 @@ dans un fichier généré se corrige dans la règle, le gabarit ou le PIM, jamai
 | 0 | Cadrage : `XMI/`, `generation.conf`, ce fichier | Fait |
 | 1 | DAL : profil (`11-profil-dal.md`), architecture (`12-architecture-dal.md`, rapatriement de `ArchitectureLogicielle.md` réécrit pour le simulateur), gabarits `template/dal/`, skill `refresh-dal` | Fait (2026-12-01) : `catalog-dal` généré, `MappingTest` réussi, génération déterministe |
 | 2 | Gestion des exceptions, de la DAL au front | Fait (2026-12-01) : `13-exceptions.md`, règles, gabarits du front, skill `refresh-backend-mock` ; front et mock du laboratoire régénérés, build réussi, scénarios 400 (erreur sous un champ), 404 et serveur arrêté (502 du relais) vérifiés. Le 500 et le 501 de production attendent le service (étapes 3 et 4) |
-| 3 | Mapper : `10-mapper.md`, fichiers de correspondance | À faire |
-| 4 | Skill `refresh-bll` | À faire |
+| 3 | Mapper : `10-mapper.md`, fichiers de correspondance, gabarits `template/bll/` | Fait (2026-12-01) : grammaire dans les deux sens (remontée `<-` pour une association portée par l'autre entité), validation M1 à M15, `<X>Mapper` entièrement généré ; correspondances du Catalog ; gabarits appliqués à la main au Catalog et à trois ressources d'essai (toutes les formes sauf la composition monovaluée), compilés contre `catalog-dal` et testés sur H2, génération déterministe |
+| 4 | Skill `refresh-bll` (dont l'application des gabarits du mapper) | À faire |
 | 4 bis | `refresh-backend-mock` dans `<domaine>-backend` (module `service-mock`) ; `generation.backendMock` retiré | À faire |
 | 5 | Exemple de bout en bout | À faire |
 | 6 | Générateur définitif dans MdaKitMathouic | À faire |

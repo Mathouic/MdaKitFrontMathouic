@@ -1,0 +1,16 @@
+# Gabarits du serveur de production d'un domaine (module service-dal) : 09-architecture-api-bff ;
+# 10-mapper (sections 9 et 11 pour les variables) ; skill refresh-bll (étape 4). `sortie` est
+# relative au projet du serveur (<generation.backend>/<domaine>-backend). Pour l'instant : le
+# mapper de chaque ressource et les conversions du domaine (étape 3).
+fichiers:
+  # Mappers DTO ↔ Entity, un par fichier de correspondance (XMI/correspondances/)
+  - gabarit: mapper/{{Ressource}}Mapper.java.tpl
+    sortie: service-dal/src/main/java/{{dossierMapper}}/{{Ressource}}Mapper.java
+    regime: genere
+    condition: toujours
+    repetition: ressourcesMappees
+  - gabarit: mapper/MapperConversions.java.tpl
+    sortie: service-dal/src/main/java/{{dossierMapper}}/MapperConversions.java
+    regime: genere
+    condition: toujours
+    repetition: aucune

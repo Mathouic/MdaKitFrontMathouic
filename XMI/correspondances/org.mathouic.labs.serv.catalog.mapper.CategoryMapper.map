@@ -1,0 +1,5 @@
+# Ressource Category (référence agrégée par ProductForm) ↔ classe Categorie (PIM de la DAL) :
+# 10-mapper.md.
+
+org.mathouic.labs.entity.catalog.gnl.CategorieEntity -> org.mathouic.labs.serv.catalog.dto.CategoryOptionDto
+	(entity).libelle                        -> (dto).name

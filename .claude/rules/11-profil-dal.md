@@ -174,4 +174,4 @@ D11 à D14.
 | 1 | Une classe composée par plusieurs classes (D11) est-elle voulue ? Faut-il une contrainte (une seule clé renseignée) ? | Voulue ; aucune contrainte générée ; à relancer à chaque génération tant qu'elle n'est pas tranchée |
 | 2 | Les opérations du PIM de la DAL (`PimMethodType`) : le module les recopie sur l'entité, et JavaDesigner en fait des méthodes vides. Le simulateur doit-il les produire ? | Non, tant qu'aucun PIM n'en a ; signalées (D12) |
 | 3 | La valeur étiquetée `version` de `PimModelType` a-t-elle un rôle (version du `pom.xml`) ? | Lue par aucune règle |
-| 4 | Le lien entre le PIM de la DAL et le PIM front (noms, associations) | Aucun lien modélisé ; la correspondance est écrite dans les fichiers de correspondance du mapper (`10-mapper.md`) |
+| 4 | ~~Le lien entre le PIM de la DAL et le PIM front (noms, associations)~~ | Tranché le 2026-12-01 : aucun lien dans les PIM ; un fichier de correspondance par ressource, écrit par l'analyste, d'où naît le mapper (`10-mapper.md`) |

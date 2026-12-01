@@ -1,0 +1,16 @@
+# Ressource Product (PIM front) ↔ classe Produit (PIM de la DAL) : 10-mapper.md.
+
+org.mathouic.labs.serv.catalog.dto.ProductInputDto -> org.mathouic.labs.entity.catalog.gnl.ProduitEntity
+	(dto).name                              -> (entity).nom
+	# categoryId : la DAL range les produits dans la catégorie (Categorie.produits) ;
+	# ProductService met d'abord la catégorie à jour (09, section 7.1, étape 2).
+
+org.mathouic.labs.entity.catalog.gnl.ProduitEntity -> org.mathouic.labs.serv.catalog.dto.ProductDto
+	(entity).nom                            -> (dto).name
+	(entity).<-Categorie.produits.id        -> (dto).categoryId
+	(entity).<-Categorie.produits.libelle   -> (dto).category
+
+org.mathouic.labs.entity.catalog.gnl.ProduitEntity -> org.mathouic.labs.serv.catalog.dto.ProductItemDto
+	(entity).nom                            -> (dto).name
+	(entity).<-Categorie.produits.libelle   -> (dto).category
+	(entity).<-Categorie.produits.id        -> (dto).categoryId
