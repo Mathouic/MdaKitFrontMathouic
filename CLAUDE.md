@@ -42,7 +42,7 @@ Ordre de génération : `refresh-dal`, puis `refresh-bll` et `refresh-backend-mo
 |---|---|
 | `generation.conf` | Seule configuration des skills (aucun argument) : où écrire (`generation`), d'où lire (`sources`), paramètres du code (`code`). Ne nomme pas le domaine |
 | `XMI/front/` | `PIM.xmi` et `PIMFront.profile.xmi` : le domaine, ses features, ses écrans |
-| `XMI/dal/` | Le PIM de la DAL et son profil |
+| `XMI/dal/` | Le PIM de la DAL (nom libre, ex. `PimCatalog.xmi`) et son profil `Pim.profile.xmi` : la persistance du domaine |
 | `XMI/correspondances/` | Un fichier de correspondance par mapper |
 | `mapperGrammar` | Brouillon de la grammaire des fichiers de correspondance, à reprendre dans `10-mapper.md` |
 | `src/platform/` | Sources de la plateforme front (`@platform/core`, `@platform/ui`), copiées dans chaque front |
@@ -60,7 +60,9 @@ déduisent (`streams/<domaine>`, `<domaine>-dal`, `<domaine>-backend`).
 | `05-vue-list.md` … `08-vue-search.md` | Un type d'écran chacune |
 | `09-architecture-api-bff.md` | Le serveur : API exposée, BLL de type BFF, mock |
 | `10-mapper.md` | Le mapper DTO ↔ Entity et ses fichiers de correspondance (à écrire) |
-| *à venir* | Le profil et l'architecture de la DAL ; la gestion des exceptions |
+| `11-profil-dal.md` | Le profil `Pim`, la lecture et la validation du PIM de la DAL |
+| `12-architecture-dal.md` | L'architecture de la DAL produite : ce que le PIM de la DAL fait naître ; gabarits `template/dal/` |
+| *à venir* | La gestion des exceptions |
 
 Les exemples des règles (`Product`, `Category`, `Exemple`) **illustrent** un concept : ce ne
 sont pas des fonctionnalités à réaliser.
@@ -76,7 +78,7 @@ dans un fichier généré se corrige dans la règle, le gabarit ou le PIM, jamai
 | Étape | Objet | État |
 |---|---|---|
 | 0 | Cadrage : `XMI/`, `generation.conf`, ce fichier | Fait |
-| 1 | DAL : profil, architecture (rapatriement de `ArchitectureLogicielle.md`, réécrit pour le simulateur), gabarits, skill `refresh-dal` | À faire ; prérequis : un export du PIM de la DAL dans `XMI/dal/` |
+| 1 | DAL : profil (`11-profil-dal.md`), architecture (`12-architecture-dal.md`, rapatriement de `ArchitectureLogicielle.md` réécrit pour le simulateur), gabarits `template/dal/`, skill `refresh-dal` | Fait (2026-12-01) : `catalog-dal` généré, `MappingTest` réussi, génération déterministe |
 | 2 | Gestion des exceptions, de la DAL au front | À faire |
 | 3 | Mapper : `10-mapper.md`, fichiers de correspondance | À faire |
 | 4 | Skill `refresh-bll` | À faire |
@@ -84,7 +86,6 @@ dans un fichier généré se corrige dans la règle, le gabarit ou le PIM, jamai
 | 5 | Exemple de bout en bout | À faire |
 | 6 | Générateur définitif dans MdaKitMathouic | À faire |
 
-Exception connue à « aucun autre projet n'est lu », jusqu'à l'étape 1 :
-`09-architecture-api-bff.md` renvoie encore à `ArchitectureLogicielle.md` de MdaKitMathouic
-pour la DAL. L'étape 1 rapatrie ce fichier, réécrit pour dire quel code naît du PIM de la
-DAL, et remplace ces renvois par la règle de la DAL.
+Évolutions du simulateur à porter dans MdaKitMathouic à l'étape 6 : le mapping d'une
+association n-n dont l'extrémité opposée n'est pas navigable (`12-architecture-dal.md`,
+section 6.3).

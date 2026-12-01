@@ -3,19 +3,18 @@
 > Statut : 2026-12-01. Cette règle explique l'architecture **côté serveur** du passage
 > « requête HTTP du front → traitement » : une **API exposée** (Spring), mince, qui confie
 > le traitement à une **BLL de type BFF** (*Backend For Frontend*), dont les composants
-> s'appellent **Service**, et qui s'appuie sur la **DAL générée par Modelio**. Elle porte
+> s'appellent **Service**, et qui s'appuie sur la **DAL générée** du domaine. Elle porte
 > le **pourquoi** et les **invariants**. Les routes, leurs corps et leurs réponses sont
 > définis par `02-pim-vers-code.md`, section 8 : la section 5 ne fait que les rattacher
-> aux opérations du service. La DAL est décrite par `ArchitectureLogicielle.md` du module
-> MdaKitMathouic (`../MdaKitMathouic/.claude/rules/`) : cette règle s'en sert sans la
-> changer. Les points encore ouverts sont marqués « *(à confirmer)* » et repris en
+> aux opérations du service. La DAL est décrite par `12-architecture-dal.md` : cette
+> règle s'en sert sans la changer. Les points encore ouverts sont marqués « *(à confirmer)* » et repris en
 > section 16.
 
 **Notation.** `<X>` désigne une ressource : le nom générique, utilisé à la place du nom
 réel. Tous les noms de la règle sont bâtis sur lui : `<X>Controller`, `I<X>Service`,
 `<X>Service`, `I<X>Repository`, `<X>Entity`… `<xs>` est son pluriel, segment des chemins
 d'API (`/api/<xs>`). `<Y>` désigne une autre entité, liée à `<X>` par une association. Un nom réel n'apparaît que comme **exemple**, marqué « ex. », ou dans
-les diagrammes, tracés sur la ressource `Exemple` (comme ceux d'`ArchitectureLogicielle.md`).
+les diagrammes, tracés sur la ressource `Exemple` (comme ceux de `12-architecture-dal.md`).
 
 ## 1. Objet et périmètre
 
@@ -57,7 +56,7 @@ ApiProxy du front ──HTTP──▶ <X>Controller ──▶ I<X>Service
 | Langage, build | Java 21, Maven |
 | API exposée | Spring Boot 4.1 (`spring-boot-starter-webmvc`, Jackson 3) |
 | Injection | Spring IoC (le contexte de l'application Spring Boot) |
-| DAL | La DAL du domaine : Hibernate ORM 7, générée par Modelio (Java Designer) depuis le PIM de la DAL (`ArchitectureLogicielle.md`) |
+| DAL | La DAL du domaine : Hibernate ORM 7, générée depuis le PIM de la DAL (skill `refresh-dal`, `12-architecture-dal.md`) |
 | Mock | En mémoire, jeux de données `data/*.json` (skill `refresh-backend-mock`) |
 
 ## 3. Projet d'un domaine
@@ -99,7 +98,7 @@ Un module ne voit que ce qu'il déclare : une dépendance interdite (section 13)
 | `<X>Service` | `service-dal` | Le **service de production** : ouvre la transaction, appelle repositories, règles et mapper, dans un ordre fixé (section 7) |
 | `<X>ServiceBusinessRule` | `service-dal` | Les **règles métier** : vérifie la demande, ou exécute un traitement, sur l'objet transient (le DTO) et l'objet persistant (l'entité telle qu'en base) ; peut lire la base (reçoit la transaction) (section 8) |
 | `<X>Mapper` | `service-dal` | Les deux transformations : `mapDto2Entity`, d'un DTO (**transient**) vers une `<X>Entity` (**persistant**), et `mapEntity2Dto`, l'inverse, pour la réponse HTTP ; reçoit la transaction (section 9) |
-| DAL : `ITransactionRepository`, `I<X>Repository`, `<X>Entity`, `TransactionRepositoryHibernateImpl`, `<X>RepositoryHibernateImpl` | DAL du domaine | Générée par Modelio (`ArchitectureLogicielle.md`) ; inchangée |
+| DAL : `ITransactionRepository`, `I<X>Repository`, `<X>Entity`, `TransactionRepositoryHibernateImpl`, `<X>RepositoryHibernateImpl` | DAL du domaine | Générée depuis le PIM de la DAL (`12-architecture-dal.md`) ; inchangée |
 
 La correspondance entre une ressource `<X>` et sa classe de la DAL est écrite à la main dans
 le service, ses règles et son mapper.
@@ -445,8 +444,8 @@ sequenceDiagram
 
 ### 7.5 Pagination, recherche et comptage
 
-Pour lire une liste, la DAL n'offre que `getAll(transaction)` (`ArchitectureLogicielle.md`,
-section 3.3) : ni page, ni comptage, ni critère. **En attendant son évolution** :
+Pour lire une liste, la DAL n'offre que `getAll(transaction)` (`12-architecture-dal.md`,
+section 3.4) : ni page, ni comptage, ni critère. **En attendant son évolution** :
 
 - `get<X>Page` lit tout (`getAll`), découpe la page en mémoire (`PageSlice`), puis ne
   transforme que la page ;
@@ -576,7 +575,7 @@ section 13) ; le message sert au journal.
 | `<X>Service`, `<X>ServiceBusinessRule(Base)`, `<X>Mapper`, `PageSlice` | `service`, les **contrats** de la DAL (`ITransactionRepository`, `I<X>Repository`, `<X>Entity`, `RepositoryException`) ; ni Spring, ni HTTP, ni `…HibernateImpl` |
 | Configuration Spring (`api`) | Tout : c'est la seule à connaître les implémentations, `…HibernateImpl` et la `SessionFactory` |
 
-- Aucun type Hibernate hors de `…HibernateImpl` (`ArchitectureLogicielle.md`, section 6) et
+- Aucun type Hibernate hors de `…HibernateImpl` (`12-architecture-dal.md`, section 9) et
   de la configuration Spring de la DAL.
 - Aucune `<X>Entity` hors du module `service-dal` (et de la configuration).
 - Jamais un domaine → un autre ; une ressource d'un autre domaine n'est pas servie ici.
@@ -595,7 +594,8 @@ serveur est un skill **à venir** ; ses en-têtes le nomment, comme ceux de
 - Le service de production, ses règles et son mapper sont écrits à la main : la
   correspondance entre le PIM front et le PIM de la DAL n'est dans aucun modèle.
 - `<X>ServiceMock` et ses données suivent le régime du skill `refresh-backend-mock`.
-- La DAL suit son propre régime (Modelio) : elle ne se modifie jamais depuis ce projet.
+- La DAL suit son propre régime (skill `refresh-dal`, `12-architecture-dal.md`, section 8) :
+  tout y est généré, elle ne se modifie jamais depuis le serveur.
 
 ## 15. Conventions de nommage
 
@@ -608,7 +608,7 @@ serveur est un skill **à venir** ; ses en-têtes le nomment, comme ceux de
 | Service de production | `<X>Service` | `ExempleService` |
 | Règles métier | `<X>ServiceBusinessRule`, base `<X>ServiceBusinessRuleBase` ; méthodes `valid<Opération>`, corps `valid<Opération>Body` | `validGetExemplePage` |
 | Mapper | `<X>Mapper` ; méthodes `mapDto2Entity`, `mapEntity2Dto`, `mapEntity2Item`, `mapEntity2Option` | `ExempleMapper` |
-| DAL | `I<X>Repository`, `<X>Entity`, `<X>RepositoryHibernateImpl` ; `ITransactionRepository`, `TransactionRepositoryHibernateImpl`, `RepositoryException` (`ArchitectureLogicielle.md`, section 5) | `IExempleRepository` |
+| DAL | `I<X>Repository`, `<X>Entity`, `<X>RepositoryHibernateImpl` ; `ITransactionRepository`, `TransactionRepositoryHibernateImpl`, `RepositoryException` (`12-architecture-dal.md`, section 9) | `IExempleRepository` |
 | Opérations | Celles de la section 5, mêmes noms dans le contrôleur et le service | `getExemplePage` |
 | DTO | `<X>ItemDto`, `<X>PageDto`, `<X>Dto`, `<X>InputDto`, `<X>OptionDto`, `<X>SearchDto`, `<X>CriterionDto`, `<X>SavedFilterDto`, `<X>FilterInputDto` | `ExemplePageDto` |
 | Exceptions | `ServiceException`, `InvalidServiceException`, `NotFoundServiceException` | — |
