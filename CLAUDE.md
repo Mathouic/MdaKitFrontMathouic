@@ -76,7 +76,7 @@ dans un fichier généré se corrige dans la règle, le gabarit ou le PIM, jamai
 | Étape | Objet | État |
 |---|---|---|
 | 0 | Cadrage : `XMI/`, `generation.conf`, ce fichier | Fait |
-| 1 | DAL : profil, architecture, gabarits, skill `refresh-dal` | À faire ; prérequis : un export du PIM de la DAL dans `XMI/dal/` |
+| 1 | DAL : profil, architecture (rapatriement de `ArchitectureLogicielle.md`, réécrit pour le simulateur), gabarits, skill `refresh-dal` | À faire ; prérequis : un export du PIM de la DAL dans `XMI/dal/` |
 | 2 | Gestion des exceptions, de la DAL au front | À faire |
 | 3 | Mapper : `10-mapper.md`, fichiers de correspondance | À faire |
 | 4 | Skill `refresh-bll` | À faire |
@@ -84,5 +84,7 @@ dans un fichier généré se corrige dans la règle, le gabarit ou le PIM, jamai
 | 5 | Exemple de bout en bout | À faire |
 | 6 | Générateur définitif dans MdaKitMathouic | À faire |
 
+Exception connue à « aucun autre projet n'est lu », jusqu'à l'étape 1 :
 `09-architecture-api-bff.md` renvoie encore à `ArchitectureLogicielle.md` de MdaKitMathouic
-pour la DAL : ces renvois seront remplacés par la règle de la DAL (étape 1).
+pour la DAL. L'étape 1 rapatrie ce fichier, réécrit pour dire quel code naît du PIM de la
+DAL, et remplace ces renvois par la règle de la DAL.
