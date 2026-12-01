@@ -13,7 +13,7 @@
 {{#packages}}
         <!-- {{chemin}} -->
 {{#classes}}
-        <mapping resource="{{dossierEntity}}/{{dossier}}/{{Classe}}Entity.hbm.xml"/>
+        <mapping resource="{{dossierEntity}}/{{dossier}}/{{Classe}}Entity.orm.xml"/>
 {{/classes}}
 {{/packages}}
     </session-factory>

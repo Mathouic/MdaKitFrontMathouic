@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 // Prouve que la DAL produite fonctionne, sur une base H2 en mémoire : la SessionFactory se
-// construit avec tous les mappings (un .hbm.xml refusé, une propriété sans accesseur la font
+// construit avec tous les mappings (un .orm.xml refusé, une propriété sans accesseur la font
 // échouer), chaque repository fait un aller-retour create / get / getAll / drop, et chaque
 // association n-n range une même cible dans deux sources.
 class MappingTest {

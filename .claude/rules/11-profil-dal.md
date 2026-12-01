@@ -118,22 +118,22 @@ aujourd'hui la DAL avec JavaDesigner : le simulateur lit le **même** PIM.
 
 ### 4.4 Types
 
-| Type dans le XMI (`href`) | Lecture | Java | Hibernate |
-|---|---|---|---|
-| `UMLPrimitiveTypes…#String` | Texte | `String` | `string` |
-| `UMLPrimitiveTypes…#Integer` | Entier | `int` | `integer` |
-| `UMLPrimitiveTypes…#Boolean` | Booléen | `boolean` | `boolean` |
-| `EcorePrimitiveTypes…#EDate` | Date | `Date` (`java.util.Date`) | `date` |
-| `EcorePrimitiveTypes…#EFloat` | Réel | `float` | `float` |
-| `type="<id>"` résolu vers une `PimClassType` | Une autre classe : seulement sur une extrémité d'association | `<Classe>Entity` | — |
+| Type dans le XMI (`href`) | Lecture | Java | Mapping `orm.xml` | Module (`hbm.xml`) |
+|---|---|---|---|---|
+| `UMLPrimitiveTypes…#String` | Texte | `String` | — (déduit du Java) | `string` |
+| `UMLPrimitiveTypes…#Integer` | Entier | `int` | — | `integer` |
+| `UMLPrimitiveTypes…#Boolean` | Booléen | `boolean` | — | `boolean` |
+| `EcorePrimitiveTypes…#EDate` | Date | `Date` (`java.util.Date`) | `<temporal>DATE</temporal>` | `date` |
+| `EcorePrimitiveTypes…#EFloat` | Réel | `float` | — | `float` |
+| `type="<id>"` résolu vers une `PimClassType` | Une autre classe : seulement sur une extrémité d'association | `<Classe>Entity` | — | — |
 
 - Le type est reconnu par la fin de son `href` (`#String`, `#EDate`…), quelle que soit la
   bibliothèque. Tout autre type est un écart (D4) : le simulateur n'invente pas de
-  correspondance. Le `DataType` Modelio du type donne le type Hibernate (`char` →
-  `character`, seul cas renommé par le module) : un type nouveau s'ajoute ici avec ses trois
-  colonnes.
-- Un attribut multivalué (borne max > 1) devient une collection d'éléments (`bag` +
-  `element`, `12-architecture-dal.md`, section 6.2).
+  correspondance. Un type nouveau s'ajoute ici avec toutes ses colonnes. Dans le module, le
+  `DataType` Modelio du type donne le type `hbm.xml` (`char` → `character`, seul cas
+  renommé).
+- Un attribut multivalué (borne max > 1) devient une collection d'éléments
+  (`element-collection`, `12-architecture-dal.md`, section 6.2).
 
 ### 4.5 Noms
 

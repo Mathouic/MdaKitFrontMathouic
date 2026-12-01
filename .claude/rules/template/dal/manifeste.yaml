@@ -40,8 +40,8 @@ fichiers:
     repetition: classes
 
   # Mapping et configuration
-  - gabarit: hbm/{{Classe}}Entity.hbm.xml.tpl
-    sortie: src/main/resources/{{dossierEntity}}/{{dossier}}/{{Classe}}Entity.hbm.xml
+  - gabarit: orm/{{Classe}}Entity.orm.xml.tpl
+    sortie: src/main/resources/{{dossierEntity}}/{{dossier}}/{{Classe}}Entity.orm.xml
     regime: genere
     condition: toujours
     repetition: classes

@@ -15,20 +15,21 @@ réel n'apparaît que comme exemple, marqué « ex. ».
 
 La **Data Access Layer** (DAL) d'un domaine persiste ses données. Elle suit le pattern
 **Repository** ; son implémentation utilise **Hibernate ORM 7**, avec un mapping **XML
-externe** (`.hbm.xml`) : les entités ne dépendent pas d'Hibernate (aucune annotation de
+externe** standard (`orm.xml`) : les entités ne dépendent pas d'Hibernate (aucune annotation de
 mapping).
 
 **Le générateur définitif de la DAL existe déjà** : le module Modelio MdaKitMathouic
 (commandes `SetupEntityModel`, `SetupIRepositoryModel`, `SetupRepositoryModel`,
 `GenerateHibernateMapping`), dont JavaDesigner écrit le Java. Le simulateur (skill
 `refresh-dal`) en est la **spécification** : il produit le **même** code (mêmes classes,
-même ordre des membres, mêmes corps, mêmes messages d'erreur), avec trois différences
+même ordre des membres, mêmes corps, mêmes messages d'erreur), avec quatre différences
 voulues :
 
 | Différence | Pourquoi |
 |---|---|
 | Ni `@objid`, ni `@mdl`, ni dépendance `org.modelio:javadesigner` | Les identifiants `@objid` viennent du modèle Modelio ; le simulateur n'en a pas, et en inventer rendrait la sortie instable. Fins de ligne LF (JavaDesigner : CRLF) |
 | Une association n-n dont l'extrémité opposée n'est pas navigable devient un `many-to-many` (section 6.3) | Le module la mappe en `one-to-many` : une occurrence cible ne peut alors appartenir qu'à une seule source. **Évolution à porter dans MdaKitMathouic** (étape 6) |
+| Le mapping est un `orm.xml` standard (section 6), et non un `hbm.xml` | Le format `hbm.xml` est déprécié par Hibernate 7 et annoncé retiré en 8.0. **Évolution à porter dans MdaKitMathouic** (étape 6) |
 | Un projet Maven complet (`pom.xml`, `hibernate.cfg.xml`, `hibernate.properties`, un test des mappings) | Le module ne produit que les classes et les `.hbm.xml` ; le reste était écrit à la main dans chaque projet consommateur |
 
 Chaque section dit, en une ligne « Module : … », ce que fait MdaKitMathouic : c'est la
@@ -40,8 +41,8 @@ traçabilité vers le générateur définitif.
 |---|---|
 | Le package racine (`<domaine>` sans tiret) | Le projet Maven `<domaine>-dal` (section 4) ; le segment racine des paquets Java (`…entity.catalog`) |
 | Un package `p` | Un paquet Java `p` dans chacun des trois arbres (entity, dal, dalimpl) |
-| Une classe `<C>` | `<C>Entity` (section 3.1), `I<C>Repository` (section 3.4), `<C>RepositoryHibernateImpl` (section 5.2), `<C>Entity.hbm.xml` (section 6), une ligne `mapping` de `hibernate.cfg.xml`, un aller-retour de `MappingTest` |
-| — (par convention) | L'identifiant `id : String`, **en tête** des propriétés de chaque entité, généré par `uuid2` |
+| Une classe `<C>` | `<C>Entity` (section 3.1), `I<C>Repository` (section 3.4), `<C>RepositoryHibernateImpl` (section 5.2), `<C>Entity.orm.xml` (section 6), une ligne `mapping` de `hibernate.cfg.xml`, un aller-retour de `MappingTest` |
+| — (par convention) | L'identifiant `id : String`, **en tête** des propriétés de chaque entité, généré (UUID) |
 | Un attribut | Une propriété de l'entité (champ privé, getter, setter) ; une colonne |
 | Une extrémité navigable | Une propriété de l'entité vers l'autre entité (`<C>Entity`, ou `List<<C>Entity>` si multivaluée) ; une clé étrangère ou une table de jointure |
 | Une extrémité non navigable | Rien dans l'entité ; sa multiplicité décide du mapping de l'extrémité opposée (section 6.3) |
@@ -154,7 +155,7 @@ Dans le répertoire `generation.dal` de `generation.conf`, mise en page Maven st
   src/main/java/<dal>/<chemin>/I<C>Repository.java
   src/main/java/<dalimpl>/TransactionRepositoryHibernateImpl.java
   src/main/java/<dalimpl>/<chemin>/<C>RepositoryHibernateImpl.java
-  src/main/resources/<entity>/<chemin>/<C>Entity.hbm.xml    (le paquet de l'entité, en dossiers)
+  src/main/resources/<entity>/<chemin>/<C>Entity.orm.xml    (le paquet de l'entité, en dossiers)
   src/main/resources/hibernate.cfg.xml      généré
   src/main/resources/hibernate.properties   écrit à la main
   src/test/java/<dalimpl>/MappingTest.java  généré
@@ -275,53 +276,73 @@ Ce que le diagramme fait voir :
   cast, session, appel Hibernate, conversion de l'exception. `get` rend `null` pour un
   identifiant inconnu ; c'est le service qui en fait un `404`.
 
-## 6. Le mapping XML
+## 6. Le mapping XML (`orm.xml`)
 
-Un fichier `<C>Entity.hbm.xml` par classe, DTD `hibernate-mapping-3.0`, attribut `package`
-= le paquet Java de l'entité. Les fichiers sont lus par `hibernate.cfg.xml`. Le format
-`hbm.xml` est **déprécié** par Hibernate 7 (avertissement au démarrage) et annoncé retiré
-en 8.0 (section 10).
+Un fichier `<C>Entity.orm.xml` par classe : le mapping **standard** de Jakarta Persistence
+(schéma `orm_3_2.xsd`, racine `<entity-mappings version="3.2">`), lu par Hibernate en mode
+natif (`hibernate.cfg.xml`, section 6.4). Les entités restent sans annotation. Élément
+`<package>` = le paquet Java de l'entité ; `<entity class="<C>Entity" access="PROPERTY">`.
+
+Pourquoi `orm.xml` (décision du 2026-12-01) : le format propre à Hibernate (`hbm.xml`), que
+produit le module, est **déprécié** par Hibernate 7 (avertissement `HHH90000028` pour chaque
+fichier, à chaque démarrage) et annoncé retiré en 8.0. Le simulateur spécifie le format
+standard ; **évolution à porter dans MdaKitMathouic** (étape 6), dans
+`GenerateHibernateMapping`. Le schéma de la base est **le même** qu'avec `hbm.xml` : mêmes
+tables, mêmes colonnes.
 
 Module : `GenerateHibernateMapping` (seule commande qui écrit des fichiers elle-même : UTF-8,
-LF, orphelins supprimés).
+LF, orphelins supprimés) produit aujourd'hui des `<C>Entity.hbm.xml` (DTD
+`hibernate-mapping-3.0`) ; la correspondance des deux formats est donnée cas par cas
+ci-dessous.
 
 ### 6.1 Classe et identifiant
 
-- `<class name="<C>Entity" table="<C>">` : la table porte le nom de la classe du PIM.
-- `<id name="id" type="string" column="id">` avec `<generator class="uuid2"/>`.
-- Aucun attribut `lazy`, `fetch`, `not-null`, `length`, `access` : les défauts d'Hibernate
-  (accès par propriété, chargement paresseux des collections). Les multiplicités minimales
-  ne sont pas traduites en contraintes : elles sont la règle du service.
+- `<table name="<C>"/>` : la table porte le nom de la classe du PIM.
+- `<id name="id">`, `<column name="id"/>`, `<generated-value strategy="UUID"/>` (module :
+  `<generator class="uuid2"/>`).
+- `access="PROPERTY"` est **écrit** : Hibernate passe par les getters et les setters, comme
+  avec `hbm.xml`, où c'était le défaut. Sans lui, l'accès se déduirait de l'identifiant.
+- Le nom d'entité est le défaut, le nom court de la classe (`ExempleEntity`) ; la requête de
+  `getAll` (`"from " + <C>Entity.class.getName()`, nom qualifié) est acceptée par Hibernate,
+  ce que vérifie `MappingTest`.
+- Aucune contrainte : ni `nullable`, ni `length`, ni `unique`. Les multiplicités minimales
+  sont la règle du service.
 - Seuls `&`, `<`, `>` et `"` sont échappés ; les accents restent.
+- **Ordre des éléments** de `<attributes>`, imposé par le schéma : `id`, `basic`,
+  `many-to-one`, `one-to-many`, `many-to-many`, `element-collection` ; dans chaque groupe,
+  l'ordre du XMI.
 
 ### 6.2 Attributs
 
-| Cas | Mapping |
-|---|---|
-| Monovalué | `<property name="a" type="<type Hibernate>" column="a"/>` |
-| Multivalué (D13) | `<bag name="a" table="<Table>_a">`, `<key column="<Table>_id"/>`, `<element type="<type>" column="a"/>` |
+| Cas | Mapping (`orm.xml`) | Module (`hbm.xml`) |
+|---|---|---|
+| Monovalué | `<basic name="a">`, `<column name="a"/>` ; une date ajoute `<temporal>DATE</temporal>` | `<property name="a" type="<type>" column="a"/>` |
+| Multivalué (D13) | `<element-collection name="a">`, `<column name="a"/>`, `<collection-table name="<Table>_a">` et sa `<join-column name="<Table>_id"/>` | `<bag name="a" table="<Table>_a">`, `<key column="<Table>_id"/>`, `<element …/>` |
 
-Type Hibernate : `11-profil-dal.md`, section 4.4.
+Le type SQL se déduit du type Java de la propriété (`11-profil-dal.md`, section 4.4) ; seule
+la date le précise (`DATE` : le jour, sans l'heure, comme `type="date"`). Le cas multivalué
+n'est couvert par aucun PIM livré : `MappingTest` ne l'a pas encore éprouvé.
 
 ### 6.3 Associations
 
 Seules les extrémités **navigables** sont mappées, dans l'entité qui les possède.
 `<Source>` : la table de la classe qui possède l'extrémité ; `<Cible>` : celle de son type ;
-`<r>` : le nom de l'extrémité ; `class` : le nom Java **qualifié** de l'entité cible.
+`<r>` : le nom de l'extrémité ; `target-entity` : le nom Java **qualifié** de l'entité cible.
 
-| Extrémité | Extrémité opposée | Mapping |
+| Extrémité | Extrémité opposée | Mapping (`orm.xml`) |
 |---|---|---|
-| Monovaluée | (quelconque) | `<many-to-one name="r" class="…" column="<r>_id" cascade="…"/>` |
-| Multivaluée | Monovaluée, **non** navigable | `<bag name="r" cascade="…">`, `<key column="<Source>_id"/>`, `<one-to-many class="…"/>` : la clé est dans la table cible |
-| Multivaluée | Monovaluée, navigable (1-n bidirectionnel) | `<bag name="r" inverse="true" cascade="…">`, `<key column="<nom de l'opposée>_id"/>`, `<one-to-many class="…"/>` : la colonne est celle du `many-to-one` opposé |
-| Multivaluée | **Multivaluée** (n-n), navigable ou non | `<bag name="r" table="<A>_<B>" cascade="…">`, `<key column="<Source>_id"/>`, `<many-to-many class="…" column="<Cible>_id"/>` ; `<A>_<B>` : les deux tables dans l'ordre lexicographique ; `inverse="true"` seulement si l'opposée est navigable **et** que `<Source>` > `<Cible>` (un seul côté écrit la table) |
+| Monovaluée | (quelconque) | `<many-to-one name="r" target-entity="…">`, `<join-column name="<r>_id"/>` |
+| Multivaluée | Monovaluée, **non** navigable | `<one-to-many name="r" target-entity="…">`, `<join-column name="<Source>_id"/>` : la clé est dans la table cible |
+| Multivaluée | Monovaluée, navigable (1-n bidirectionnel) | `<one-to-many name="r" target-entity="…" mapped-by="<nom de l'opposée>">` : la colonne est celle du `many-to-one` opposé (`<opposée>_id`) |
+| Multivaluée | **Multivaluée** (n-n), navigable ou non | `<many-to-many name="r" target-entity="…">`, `<join-table name="<A>_<B>">`, `<join-column name="<Source>_id"/>`, `<inverse-join-column name="<Cible>_id"/>` ; `<A>_<B>` : les deux tables dans l'ordre lexicographique. Si l'opposée est navigable **et** que `<Source>` > `<Cible>`, ce côté est le côté inverse : `mapped-by="<nom de l'opposée>"`, sans `join-table` (un seul côté écrit la table) |
 
-**Cascade** : une composition cascade (`all` sur un `many-to-one`, `all-delete-orphan` sur
-une collection) ; toute autre association a `cascade="none"`.
+**Cascade** : une composition cascade tout (`<cascade><cascade-all/></cascade>`), et une
+collection composée supprime ses orphelins (`orphan-removal="true"`) : c'est l'équivalent de
+`all` et `all-delete-orphan` du module. Toute autre association n'a pas de `<cascade>`.
 
-**Écart avec le module** (décision du 2026-12-01) : MdaKitMathouic ne fait un `many-to-many`
-que si l'extrémité opposée est **navigable** et multivaluée ; une opposée multivaluée **non
-navigable** donne chez lui un `one-to-many` (clé `<Source>_id` dans la table cible), qui
+**Écart avec le module** (décision du 2026-12-01) : MdaKitMathouic ne fait un n-n que si
+l'extrémité opposée est **navigable** et multivaluée ; une opposée multivaluée **non
+navigable** donne chez lui un one-to-many (clé `<Source>_id` dans la table cible), qui
 interdit à une occurrence cible d'appartenir à deux sources. Ex. : `Catalogue.reference →
 Produit [*]`, opposée `category [*]` non navigable : un produit appartient à plusieurs
 catalogues ; le simulateur produit la table de jointure `Catalogue_Produit`
@@ -336,7 +357,7 @@ seraient `<C>_id`) sont refusées par la validation (D9, `11-profil-dal.md`).
 
 | Fichier | Régime | Contenu |
 |---|---|---|
-| `hibernate.cfg.xml` | Généré | DTD `hibernate-configuration-3.0` ; une `session-factory` qui ne contient **que** les `<mapping resource="<entity en dossiers>/<chemin en dossiers>/<C>Entity.hbm.xml"/>`, regroupés par package (commentaire `<!-- <chemin> -->`) |
+| `hibernate.cfg.xml` | Généré | DTD `hibernate-configuration-3.0` ; une `session-factory` qui ne contient **que** les `<mapping resource="<entity en dossiers>/<chemin en dossiers>/<C>Entity.orm.xml"/>` (Hibernate reconnaît un `orm.xml` à sa racine `entity-mappings`), regroupés par package (commentaire `<!-- <chemin> -->`) |
 | `hibernate.properties` | Écrit à la main | La connexion (`hibernate.connection.driver_class`, `url`, `username`, `password` : PostgreSQL, base `<domaine>` sans tiret, sur `localhost:5432`), `hibernate.hbm2ddl.auto=update`, `show_sql`, `format_sql` |
 
 Hibernate lit `hibernate.properties` à la racine du classpath ; `new
@@ -350,7 +371,7 @@ n'est pas construite par la DAL : c'est la configuration Spring du serveur qui l
 Généré, JUnit, sur une base **H2 en mémoire** : il prouve que la DAL produite fonctionne,
 sans PostgreSQL.
 
-- Avant tout : `new Configuration().configure()` (tous les `.hbm.xml`), puis la connexion H2
+- Avant tout : `new Configuration().configure()` (tous les `.orm.xml`), puis la connexion H2
   (`jdbc:h2:mem:<domaine>;DB_CLOSE_DELAY=-1`) et `hbm2ddl.auto=create-drop`, posées par
   `setProperty` ; la `SessionFactory` est construite. Son échec (un mapping refusé, une
   propriété sans accesseur) fait échouer le test.
@@ -367,7 +388,7 @@ Mêmes régimes que le front (`04-architecture-front.md`, section 4.4) :
 
 | Généré (réécrit) | Écrit à la main (créé une fois) |
 |---|---|
-| `<C>Entity`, `RepositoryException`, `ITransactionRepository`, `I<C>Repository`, `TransactionRepositoryHibernateImpl`, `<C>RepositoryHibernateImpl`, `<C>Entity.hbm.xml`, `hibernate.cfg.xml`, `MappingTest` | `pom.xml`, `hibernate.properties`, `README.md` |
+| `<C>Entity`, `RepositoryException`, `ITransactionRepository`, `I<C>Repository`, `TransactionRepositoryHibernateImpl`, `<C>RepositoryHibernateImpl`, `<C>Entity.orm.xml`, `hibernate.cfg.xml`, `MappingTest` | `pom.xml`, `hibernate.properties`, `README.md` |
 
 - En-tête d'un fichier généré : `// GÉNÉRÉ depuis le PIM de la DAL (XMI/dal/<fichier>) par le
   skill refresh-dal :` puis `// NE PAS MODIFIER. Ce fichier est réécrit à chaque
@@ -387,7 +408,7 @@ Mêmes régimes que le front (`04-architecture-front.md`, section 4.4) :
 | Entité | `<C>Entity` | `ExempleEntity` |
 | Interface de repository | `I<C>Repository` | `IExempleRepository` |
 | Implémentation | `<C>RepositoryHibernateImpl` | `ExempleRepositoryHibernateImpl` |
-| Mapping | `<C>Entity.hbm.xml`, table `<C>` | `ExempleEntity.hbm.xml` |
+| Mapping | `<C>Entity.orm.xml`, table `<C>` | `ExempleEntity.orm.xml` |
 | Communs | `RepositoryException`, `ITransactionRepository`, `TransactionRepositoryHibernateImpl` | — |
 
 | Composant | Dépend de |
@@ -452,7 +473,8 @@ classDiagram
 |---|---|---|
 | Lecture par `getAll` seulement | Le service lit tout et découpe en mémoire (`09-architecture-api-bff.md`, section 7.5) | Lecture paginée, comptage, critères dans la DAL (`09`, section 16, question 1) |
 | Aucune contrainte de multiplicité en base | Une colonne obligatoire dans le PIM accepte `null` | La règle du service la vérifie |
-| `hbm.xml` déprécié par Hibernate 7 | Avertissement au démarrage ; retiré en 8.0 | Mapping `orm.xml` (XML standard, toujours sans annotation) |
+| `orm.xml` à la place du `hbm.xml` du module (section 6) | Écart entre le simulateur et le module | À porter dans `GenerateHibernateMapping` |
+| Une date est un `java.util.Date` avec `<temporal>DATE</temporal>` (section 6.2) | `<temporal>` est déprécié par Jakarta Persistence 3.2 : avertissement `HHH90000033` pour chaque date, au démarrage. Sans lui, la colonne deviendrait un horodatage | Une date en `java.time.LocalDate` (sans `<temporal>`) : change le type Java des entités et la conversion du mapper (`09-architecture-api-bff.md`, section 9) ; à décider |
 | n-n à opposée non navigable (section 6.3) | Écart entre le simulateur et le module | À porter dans `GenerateHibernateMapping` |
 | Pas de verrouillage optimiste | La dernière écriture l'emporte | Prévu plus tard |
 
@@ -495,14 +517,16 @@ est un défaut du gabarit.
 `List<VarianteEntity>`…), `initialisation` (vide, ou ` = new ArrayList<VarianteEntity> ()`),
 `prefixeGetter` (`get` ou `is`).
 
-**Attribut** (élément de `attributs`) : `nom`, `typeHibernate`, `monovalue` ou `multivalue` ;
-pour un attribut multivalué : `tableElements` (`<Table>_<attribut>`), `cle` (`<Table>_id`).
+**Attribut** (élément de `attributs`) : `nom`, `date` (vrai pour une date : `<temporal>`),
+`monovalue` ou `multivalue` ; pour un attribut multivalué : `tableElements`
+(`<Table>_<attribut>`), `cle` (`<Table>_id`).
 
 **Association** (élément de `associations`) : `nom`, `classeCible` (nom qualifié de
-l'entité cible), `cascade`, et **un** des booléens :
+l'entité cible), `composition` (cascade et suppression des orphelins), et **un** des
+booléens :
 
 | Booléen | Autres variables |
 |---|---|
 | `manyToOne` | `colonne` (`<r>_id`) |
-| `oneToMany` | `cle`, `inverse` |
-| `manyToMany` | `tableJointure`, `cle`, `colonneCible`, `inverse` |
+| `oneToMany` | `inverse` ; sinon `cle` ; si `inverse`, `mappedBy` (nom de l'extrémité opposée) |
+| `manyToMany` | `inverse` ; sinon `tableJointure`, `cle`, `colonneCible` ; si `inverse`, `mappedBy` |

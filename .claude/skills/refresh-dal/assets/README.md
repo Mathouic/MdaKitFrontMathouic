@@ -10,7 +10,7 @@ La Data Access Layer du domaine `__domaine__`, produite depuis le PIM de la DAL 
 | `…entity` | Les entités `<C>Entity` (sans annotation : mapping XML externe) |
 | `…dal` | Les contrats : `RepositoryException`, `ITransactionRepository`, `I<C>Repository` |
 | `…dalimpl` | L'implémentation Hibernate : `TransactionRepositoryHibernateImpl`, `<C>RepositoryHibernateImpl` |
-| `src/main/resources` | Les mappings `<C>Entity.hbm.xml`, `hibernate.cfg.xml` (générés), `hibernate.properties` (connexion, à la main) |
+| `src/main/resources` | Les mappings `<C>Entity.orm.xml` (Jakarta Persistence), `hibernate.cfg.xml` (générés), `hibernate.properties` (connexion, à la main) |
 
 Les fichiers qui commencent par `GÉNÉRÉ` sont réécrits à chaque génération : une erreur s'y
 corrige dans le PIM, la règle ou le gabarit, jamais dans le fichier.

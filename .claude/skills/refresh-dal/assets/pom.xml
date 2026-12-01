@@ -12,7 +12,7 @@
     <packaging>jar</packaging>
 
     <name>__domaine__-dal</name>
-    <description>Data Access Layer du domaine __domaine__ : pattern Repository, implémentation Hibernate, mapping hbm.xml (skill refresh-dal)</description>
+    <description>Data Access Layer du domaine __domaine__ : pattern Repository, implémentation Hibernate, mapping orm.xml (skill refresh-dal)</description>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>

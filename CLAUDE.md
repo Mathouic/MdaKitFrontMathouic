@@ -86,6 +86,6 @@ dans un fichier généré se corrige dans la règle, le gabarit ou le PIM, jamai
 | 5 | Exemple de bout en bout | À faire |
 | 6 | Générateur définitif dans MdaKitMathouic | À faire |
 
-Évolutions du simulateur à porter dans MdaKitMathouic à l'étape 6 : le mapping d'une
-association n-n dont l'extrémité opposée n'est pas navigable (`12-architecture-dal.md`,
-section 6.3).
+Évolutions du simulateur à porter dans MdaKitMathouic à l'étape 6 (`12-architecture-dal.md`,
+section 1) : le mapping `orm.xml` à la place du `hbm.xml` (section 6), et le mapping d'une
+association n-n dont l'extrémité opposée n'est pas navigable (section 6.3).

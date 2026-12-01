@@ -1,14 +1,15 @@
 ---
 name: refresh-dal
-description: Crée ou met à jour la Data Access Layer (DAL) du domaine depuis le PIM de la DAL, sans argument — le domaine est l'unique package <<Domain>> du PIM front ; tout le reste vient de generation.conf (répertoire de la DAL, dossier du PIM de la DAL, racines des paquets Java, groupId) : un projet Maven <domaine>-dal (Java 21, Hibernate ORM 7) avec une entité, une interface de repository, son implémentation Hibernate et un mapping .hbm.xml par classe persistante, la transaction, la configuration Hibernate et un test des mappings sur H2, en Generation Gap (fichiers générés réécrits, fichiers écrits à la main préservés). À utiliser quand l'utilisateur demande de générer, régénérer, rafraîchir ou mettre à jour la DAL, la couche d'accès aux données, les entités, les repositories ou le mapping Hibernate, ou après un nouvel export XMI du PIM de la DAL depuis Modelio.
+description: Crée ou met à jour la Data Access Layer (DAL) du domaine depuis le PIM de la DAL, sans argument — le domaine est l'unique package <<Domain>> du PIM front ; tout le reste vient de generation.conf (répertoire de la DAL, dossier du PIM de la DAL, racines des paquets Java, groupId) : un projet Maven <domaine>-dal (Java 21, Hibernate ORM 7) avec une entité, une interface de repository, son implémentation Hibernate et un mapping orm.xml (Jakarta Persistence) par classe persistante, la transaction, la configuration Hibernate et un test des mappings sur H2, en Generation Gap (fichiers générés réécrits, fichiers écrits à la main préservés). À utiliser quand l'utilisateur demande de générer, régénérer, rafraîchir ou mettre à jour la DAL, la couche d'accès aux données, les entités, les repositories ou le mapping Hibernate, ou après un nouvel export XMI du PIM de la DAL depuis Modelio.
 ---
 
 # Rafraîchir la DAL depuis le PIM de la DAL
 
 Ce skill produit, dans le répertoire `generation.dal` de `generation.conf`, le projet Maven
 **`<domaine>-dal`** : la Data Access Layer du domaine, telle que la produit le module Modelio
-MdaKitMathouic (avec JavaDesigner), sans les annotations de Modelio, et avec une seule
-correction (le n-n à opposée non navigable). Le service de production
+MdaKitMathouic (avec JavaDesigner), sans les annotations de Modelio, et avec deux
+écarts voulus : le n-n à opposée non navigable, et le mapping `orm.xml` au lieu de
+`hbm.xml` (`12-architecture-dal.md`, section 1). Le service de production
 (`<domaine>-backend`, module `service-dal`) en dépend.
 
 | Règle | Rôle ici |
