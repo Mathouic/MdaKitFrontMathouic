@@ -496,7 +496,8 @@ Un seul mapper par ressource, avec les deux sens de transformation :
   **persistante** (gérée par la session de la transaction). Aucune entité ne sort du
   service, aucun DTO n'entre dans la DAL.
 - Les noms et les formes diffèrent entre les deux PIM (ex. `name` ↔ `nom` ; une date
-  `AAAA-MM-JJ` ↔ `java.util.Date`) : la correspondance est écrite à la main, dans le
+  `AAAA-MM-JJ` ↔ `java.time.LocalDate`, par `LocalDate.parse` et `toString`,
+  `12-architecture-dal.md`, section 1) : la correspondance est écrite à la main, dans le
   mapper, et nulle part ailleurs.
 - **Pas d'interdépendance entre entités.** Une association du PIM front peut être portée,
   dans la DAL, par l'autre entité (ex. le formulaire navigue du produit vers sa catégorie,

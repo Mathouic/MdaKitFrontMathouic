@@ -123,7 +123,7 @@ aujourd'hui la DAL avec JavaDesigner : le simulateur lit le **même** PIM.
 | `UMLPrimitiveTypes…#String` | Texte | `String` | — (déduit du Java) | `string` |
 | `UMLPrimitiveTypes…#Integer` | Entier | `int` | — | `integer` |
 | `UMLPrimitiveTypes…#Boolean` | Booléen | `boolean` | — | `boolean` |
-| `EcorePrimitiveTypes…#EDate` | Date | `Date` (`java.util.Date`) | `<temporal>DATE</temporal>` | `date` |
+| `EcorePrimitiveTypes…#EDate` | Date | `LocalDate` (`java.time.LocalDate`) ; module : `java.util.Date` | — (colonne `DATE`) | `date` |
 | `EcorePrimitiveTypes…#EFloat` | Réel | `float` | — | `float` |
 | `type="<id>"` résolu vers une `PimClassType` | Une autre classe : seulement sur une extrémité d'association | `<Classe>Entity` | — | — |
 

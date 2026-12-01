@@ -21,9 +21,6 @@
 {{#monovalue}}
             <basic name="{{nom}}">
                 <column name="{{nom}}"/>
-{{#date}}
-                <temporal>DATE</temporal>
-{{/date}}
             </basic>
 {{/monovalue}}
 {{/attributs}}
@@ -80,9 +77,6 @@
 {{#multivalue}}
             <element-collection name="{{nom}}">
                 <column name="{{nom}}"/>
-{{#date}}
-                <temporal>DATE</temporal>
-{{/date}}
                 <collection-table name="{{tableElements}}">
                     <join-column name="{{cle}}"/>
                 </collection-table>

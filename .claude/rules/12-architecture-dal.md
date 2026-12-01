@@ -22,7 +22,7 @@ mapping).
 (commandes `SetupEntityModel`, `SetupIRepositoryModel`, `SetupRepositoryModel`,
 `GenerateHibernateMapping`), dont JavaDesigner écrit le Java. Le simulateur (skill
 `refresh-dal`) en est la **spécification** : il produit le **même** code (mêmes classes,
-même ordre des membres, mêmes corps, mêmes messages d'erreur), avec quatre différences
+même ordre des membres, mêmes corps, mêmes messages d'erreur), avec cinq différences
 voulues :
 
 | Différence | Pourquoi |
@@ -30,6 +30,7 @@ voulues :
 | Ni `@objid`, ni `@mdl`, ni dépendance `org.modelio:javadesigner` | Les identifiants `@objid` viennent du modèle Modelio ; le simulateur n'en a pas, et en inventer rendrait la sortie instable. Fins de ligne LF (JavaDesigner : CRLF) |
 | Une association n-n dont l'extrémité opposée n'est pas navigable devient un `many-to-many` (section 6.3) | Le module la mappe en `one-to-many` : une occurrence cible ne peut alors appartenir qu'à une seule source. **Évolution à porter dans MdaKitMathouic** (étape 6) |
 | Le mapping est un `orm.xml` standard (section 6), et non un `hbm.xml` | Le format `hbm.xml` est déprécié par Hibernate 7 et annoncé retiré en 8.0. **Évolution à porter dans MdaKitMathouic** (étape 6) |
+| Une date (`EDate`) est un `java.time.LocalDate`, et non un `java.util.Date` (section 6.2) | `java.util.Date` demande `<temporal>DATE</temporal>`, déprécié par Jakarta Persistence 3.2 ; `LocalDate` est une date sans heure, mappée en `DATE` sans rien préciser (décision du 2026-12-01). **Évolution à porter dans MdaKitMathouic** (étape 6 : type Java de `EDate` dans `SetupEntityModel`) |
 | Un projet Maven complet (`pom.xml`, `hibernate.cfg.xml`, `hibernate.properties`, un test des mappings) | Le module ne produit que les classes et les `.hbm.xml` ; le reste était écrit à la main dans chaque projet consommateur |
 
 Chaque section dit, en une ligne « Module : … », ce que fait MdaKitMathouic : c'est la
@@ -316,12 +317,13 @@ ci-dessous.
 
 | Cas | Mapping (`orm.xml`) | Module (`hbm.xml`) |
 |---|---|---|
-| Monovalué | `<basic name="a">`, `<column name="a"/>` ; une date ajoute `<temporal>DATE</temporal>` | `<property name="a" type="<type>" column="a"/>` |
+| Monovalué | `<basic name="a">`, `<column name="a"/>` | `<property name="a" type="<type>" column="a"/>` |
 | Multivalué (D13) | `<element-collection name="a">`, `<column name="a"/>`, `<collection-table name="<Table>_a">` et sa `<join-column name="<Table>_id"/>` | `<bag name="a" table="<Table>_a">`, `<key column="<Table>_id"/>`, `<element …/>` |
 
-Le type SQL se déduit du type Java de la propriété (`11-profil-dal.md`, section 4.4) ; seule
-la date le précise (`DATE` : le jour, sans l'heure, comme `type="date"`). Le cas multivalué
-n'est couvert par aucun PIM livré : `MappingTest` ne l'a pas encore éprouvé.
+Le type SQL se déduit du type Java de la propriété (`11-profil-dal.md`, section 4.4), sans
+rien préciser : un `LocalDate` donne une colonne `DATE` (le jour, sans l'heure), comme
+`type="date"` dans le module. Le cas multivalué n'est couvert par aucun PIM livré :
+`MappingTest` ne l'a pas encore éprouvé.
 
 ### 6.3 Associations
 
@@ -474,7 +476,7 @@ classDiagram
 | Lecture par `getAll` seulement | Le service lit tout et découpe en mémoire (`09-architecture-api-bff.md`, section 7.5) | Lecture paginée, comptage, critères dans la DAL (`09`, section 16, question 1) |
 | Aucune contrainte de multiplicité en base | Une colonne obligatoire dans le PIM accepte `null` | La règle du service la vérifie |
 | `orm.xml` à la place du `hbm.xml` du module (section 6) | Écart entre le simulateur et le module | À porter dans `GenerateHibernateMapping` |
-| Une date est un `java.util.Date` avec `<temporal>DATE</temporal>` (section 6.2) | `<temporal>` est déprécié par Jakarta Persistence 3.2 : avertissement `HHH90000033` pour chaque date, au démarrage. Sans lui, la colonne deviendrait un horodatage | Une date en `java.time.LocalDate` (sans `<temporal>`) : change le type Java des entités et la conversion du mapper (`09-architecture-api-bff.md`, section 9) ; à décider |
+| Une date en `java.time.LocalDate` à la place du `java.util.Date` de JavaDesigner (section 1) | Écart entre le simulateur et le module | À porter dans `SetupEntityModel` (type Java de `EDate`) |
 | n-n à opposée non navigable (section 6.3) | Écart entre le simulateur et le module | À porter dans `GenerateHibernateMapping` |
 | Pas de verrouillage optimiste | La dernière écriture l'emporte | Prévu plus tard |
 
@@ -507,7 +509,7 @@ est un défaut du gabarit.
 | `chemin`, `dossier` | Chemin dans le PIM ; en dossiers | `catalog.gnl`, `catalog/gnl` |
 | `table` | `Classe` | `Produit` |
 | `paquetEntity`, `paquetDal`, `paquetDalimpl` | `<racine>.<chemin>` | `org.mathouic.labs.entity.catalog.gnl` |
-| `importsEntity`, `importsInterface`, `importsImpl` | Listes triées (section 9), chaque élément `{ importe }` ; `importsEntity` : `java.util.ArrayList` et `java.util.List` (une collection), `java.util.Date` (une date), les entités cibles d'un autre paquet ; `importsInterface` : `java.util.List`, `ITransactionRepository`, `<C>Entity` ; `importsImpl` : `java.util.List`, `org.hibernate.HibernateException`, `org.hibernate.Session`, `ITransactionRepository`, `RepositoryException`, `I<C>Repository`, `TransactionRepositoryHibernateImpl`, `<C>Entity` | `java.util.List` |
+| `importsEntity`, `importsInterface`, `importsImpl` | Listes triées (section 9), chaque élément `{ importe }` ; `importsEntity` : `java.util.ArrayList` et `java.util.List` (une collection), `java.time.LocalDate` (une date), les entités cibles d'un autre paquet ; `importsInterface` : `java.util.List`, `ITransactionRepository`, `<C>Entity` ; `importsImpl` : `java.util.List`, `org.hibernate.HibernateException`, `org.hibernate.Session`, `ITransactionRepository`, `RepositoryException`, `I<C>Repository`, `TransactionRepositoryHibernateImpl`, `<C>Entity` | `java.util.List` |
 | `aImportsEntity` | `importsEntity` n'est pas vide | vrai / faux |
 | `proprietes` | `id`, puis les attributs, puis les extrémités navigables (Java) | |
 | `attributs` | Les attributs, sans `id` (mapping) | |
@@ -517,8 +519,7 @@ est un défaut du gabarit.
 `List<VarianteEntity>`…), `initialisation` (vide, ou ` = new ArrayList<VarianteEntity> ()`),
 `prefixeGetter` (`get` ou `is`).
 
-**Attribut** (élément de `attributs`) : `nom`, `date` (vrai pour une date : `<temporal>`),
-`monovalue` ou `multivalue` ; pour un attribut multivalué : `tableElements`
+**Attribut** (élément de `attributs`) : `nom`, `monovalue` ou `multivalue` ; pour un attribut multivalué : `tableElements`
 (`<Table>_<attribut>`), `cle` (`<Table>_id`).
 
 **Association** (élément de `associations`) : `nom`, `classeCible` (nom qualifié de
