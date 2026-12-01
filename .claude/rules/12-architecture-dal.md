@@ -206,6 +206,75 @@ en obtient la session, et convertit toute `HibernateException` en `RepositoryExc
 Module : `SetupRepositoryModel` écrit ces corps dans les notes `JavaCode` / `JavaReturned`
 (`HibernateRepositoryCode.java`) ; les gabarits les recopient **verbatim**.
 
+### 5.3 Séquence : la vie d'une session
+
+Le diagramme ci-dessous montre ce que la DAL fait **derrière** les appels du service, sur
+l'exemple de la classe `Exemple`. Il suit une modification. L'enchaînement côté service
+(lecture, règle, mapper, réponse) est celui de `09-architecture-api-bff.md`, section 7.3 ; il
+n'est pas répété ici, seulement nommé dans des notes.
+
+```mermaid
+sequenceDiagram
+    participant Svc as ExempleService
+    participant Tx as tx (TransactionRepositoryHibernateImpl)
+    participant Repo as ExempleRepositoryHibernateImpl
+    participant SF as SessionFactory
+    participant S as Session
+    Svc->>Tx: begin()
+    Tx->>SF: openSession()
+    SF-->>Tx: session neuve
+    Tx->>S: beginTransaction()
+    Svc->>Repo: get(id, tx)
+    Note over Repo: cast de tx en TransactionRepositoryHibernateImpl
+    Repo->>Tx: getHibernateSession()
+    Tx-->>Repo: session
+    Repo->>S: get(ExempleEntity.class, id)
+    S-->>Repo: entity (objet persistant), ou null
+    Repo-->>Svc: entity
+    Note over Svc: règle puis mapper (09, section 7.3) : l'entité est modifiée en mémoire
+    Svc->>Repo: update(entity, tx)
+    Repo->>Tx: getHibernateSession()
+    Tx-->>Repo: session
+    Repo->>S: merge(entity)
+    alt succès
+        S-->>Repo: result
+        Repo-->>Svc: result.getId()
+        Note over Svc,S: mapEntity2Dto : la session est encore ouverte, les associations se chargent à la demande
+        Svc->>Tx: commit()
+        Tx->>S: flush(), getTransaction().commit()
+        alt échec du commit (HibernateException)
+            Tx->>S: getTransaction().rollback(), si la transaction est active
+            Tx-->>Svc: RepositoryException("commit : échec …", cause)
+        end
+        Tx->>S: close(), toujours (finally)
+    else HibernateException
+        S-->>Repo: HibernateException
+        Repo-->>Svc: RepositoryException("update : échec …", cause)
+        Svc->>Tx: rollback()
+        Tx->>S: getTransaction().rollback(), si la transaction est active
+        Tx->>S: close(), toujours (finally)
+    end
+    Note over Tx: session à null : tx peut servir une autre transaction, après un nouveau begin()
+```
+
+Ce que le diagramme fait voir :
+
+- **Une transaction, une session.** `begin()` ouvre une session neuve ; `commit()` et
+  `rollback()` la **ferment toujours**, même en échec. Une entité lue reste donc lisible
+  (associations chargées à la demande) **jusqu'au** `commit` : c'est pourquoi le service
+  transforme ses entités en DTO avant de valider (`09-architecture-api-bff.md`, section 7.1,
+  étape 7).
+- **Le repository ne garde rien.** Il obtient la session de la transaction à chaque appel ;
+  deux repositories appelés avec la même transaction travaillent dans la même session, donc
+  dans la même unité de travail.
+- **Aucune exception d'Hibernate ne sort de la DAL.** Une `HibernateException` devient une
+  `RepositoryException` qui porte le nom de l'opération et la cause. Un échec du `commit`
+  annule lui-même la transaction ; un échec d'une opération CRUD laisse le service appeler
+  `rollback()` (`09-architecture-api-bff.md`, section 7.1, étape 8).
+- **`get`, `create`, `getAll` et les deux `drop`** suivent le même schéma que `update` :
+  cast, session, appel Hibernate, conversion de l'exception. `get` rend `null` pour un
+  identifiant inconnu ; c'est le service qui en fait un `404`.
+
 ## 6. Le mapping XML
 
 Un fichier `<C>Entity.hbm.xml` par classe, DTD `hibernate-mapping-3.0`, attribut `package`
