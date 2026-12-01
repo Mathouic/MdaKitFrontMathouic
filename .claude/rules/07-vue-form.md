@@ -104,7 +104,7 @@ V9, V10, V13, V14.
 | `set<Entité>Id(<entité>Id \| null, chain)` | `<<In>>` | Un binding ouvre le formulaire (création si `null`) ; vide la saisie sauf pour la même occurrence | `Set<Entité>IdIn` |
 | `load()` | (aucun), asynchrone | Charge l'occurrence à modifier (`<entité>Api.get<Entité>`) ; sans effet pour une création (R2) | `loadFailedOut { reason }` |
 | `change<Attribut>(valeur)` | (aucun), synchrone | Une frappe : range la valeur, efface `<attribut>Error` | — |
-| `save()` | `<<Out>>`, asynchrone | Valide, puis enregistre : `<entité>Api.save<Entité>(<entité>Id, <valeurs>…)` (R2 : valeurs lues dans le modèle) ; `POST` si `<entité>Id` est `null`, sinon `PUT` | `saveOut { <entité> }` (R3), `saveFailedOut { reason }` |
+| `save()` | `<<Out>>`, asynchrone | Valide, puis enregistre : `<entité>Api.save<Entité>(<entité>Id, <valeurs>…)` (R2 : valeurs lues dans le modèle) ; un seul `POST`, `<entité>Id` dans le corps (`id`, `null` pour une création) | `saveOut { <entité> }` (R3), `saveFailedOut { reason }` |
 | `cancel(<entité>Id)` | `<<Out>>` | Bouton « Annuler » : oublie la saisie | `cancelOut { <entité>Id }` |
 
 **Validation générée.** Un champ de multiplicité `1` est **obligatoire**. Le cadre
@@ -119,7 +119,7 @@ redéfinissant `save` (R4).
 (`02-pim-vers-code.md`, section 2.1). Un `Boolean` n'est jamais validé (V13).
 
 L'identité n'est pas un champ (`02-pim-vers-code.md`, section 2.2) : `<entité>Id` vient
-de `set<Entité>Id`. Dans un formulaire, l'identifiant d'une référence vient de
+de `set<Entité>Id`, et part dans le corps de `save<Entité>` (`id`). Dans un formulaire, l'identifiant d'une référence vient de
 l'agrégation (`<rôle>Id`), jamais d'un attribut.
 
 La réponse de `save`, une écriture, n'est **jamais** ignorée, même si le modèle a changé
@@ -190,8 +190,8 @@ section 4).
   (`set<Entité>Id` après `show<Entité>FormOut`) ; la liste écoute `saveOut`
   (`<ÉcranListe>/<ÉcranFormulaire>Binding`).
 - **API** (`02-pim-vers-code.md`, section 8) : `get<Entité>` → `GET /api/<entités>/{id}` ;
-  `save<Entité>` → `POST /api/<entités>` (création) ou `PUT /api/<entités>/{id}`
-  (modification), corps : un champ par attribut du niveau 1, `<rôle>Id` par agrégation,
+  `save<Entité>` → `POST /api/<entités>` (création et modification), corps : `id`
+  (`null` pour une création), un champ par attribut du niveau 1, `<rôle>Id` par agrégation,
   `<rôle>` (tableau ou objet) par composition ; `get<Référence>Options` →
   `GET /api/<références>` (liste complète, non paginée).
 

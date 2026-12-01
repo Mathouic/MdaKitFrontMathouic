@@ -1,4 +1,4 @@
-// GÉNÉRÉ depuis le PIM (XMI/PIM.xmi), domaine {{Domaine}} : démonstration du domaine.
+// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi), domaine {{Domaine}} : démonstration du domaine.
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 // Les adresses (chemins) des pages de la démonstration, et les entrées du menu. Chaque
 // chemin n'est écrit qu'ici : App les donne à ses routes, la navigation à ses liens.

@@ -1,4 +1,4 @@
-// GÉNÉRÉ depuis la classe <<Search>> {{Ecran}} du domaine {{Domaine}} (XMI/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<Search>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 import type { Channel } from '@platform/core/bus/Channel'
 import type { {{Entite}}Criterion } from '../../model/{{Entite}}Criterion'

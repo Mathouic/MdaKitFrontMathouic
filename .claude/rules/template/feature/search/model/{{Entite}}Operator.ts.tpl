@@ -1,4 +1,4 @@
-// GÉNÉRÉ depuis la classe <<Search>> {{Ecran}} du domaine {{Domaine}} (XMI/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<Search>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 
 // L'opérateur d'un critère de recherche (08-vue-search, section 2) : le code envoyé au

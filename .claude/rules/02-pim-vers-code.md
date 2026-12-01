@@ -267,6 +267,9 @@ graphe (`04-architecture-front.md`, section 8).
 
 ## 8. Accès aux API
 
+Côté serveur, chaque besoin est servi par le contrôleur de sa ressource et une opération
+de son service (BLL de type BFF) : `09-architecture-api-bff.md`.
+
 Le générateur suit la convention REST ci-dessous. **Chaque chemin produit est un
 besoin d'API** listé en fin de génération (`04-architecture-front.md`, section 13) : il
 n'en invente pas d'autres.
@@ -275,8 +278,8 @@ n'en invente pas d'autres.
 |---|---|---|
 | `get<Entité>Page` (liste) | `GET /api/<entités>?page={n}&taille={t}` (page à partir de 1) | `{ items: [{ <attributs de la classe <<List>>> }], page, size, totalItems, totalPages }` ; `400` si page ou taille < 1 |
 | `get<Entité>` (fiche, formulaire) | `GET /api/<entités>/{id}` | `{ <attributs de la classe> }` ; `404` |
-| `save<Entité>`, création | `POST /api/<entités>`, corps : attributs du formulaire et niveau 2 | `201` et l'occurrence ; `400` |
-| `save<Entité>`, modification | `PUT /api/<entités>/{id}`, même corps | `200` et l'occurrence ; `400` ; `404` |
+| `save<Entité>`, création | `POST /api/<entités>`, corps : `id` à `null`, attributs du formulaire et niveau 2 | `201` et l'occurrence ; `400` |
+| `save<Entité>`, modification | `POST /api/<entités>`, même corps, `id` de l'occurrence à modifier | `200` et l'occurrence ; `400` ; `404` |
 | `delete<Entité>` | `DELETE /api/<entités>/{id}` | `204` ; `404` |
 | `get<Référence>Options` | `GET /api/<références>` | `[{ id, <libellé>, … }]` (liste complète, non paginée) |
 | `get<Entité>Page` (liste **avec recherche**) | `POST /api/<entités>/recherche?page={n}&taille={t}`, corps `{ filterId, criteria: [{ attribute, operator, values }] }` | La page, comme ci-dessus ; `filterId` non nul : critères du filtre enregistré ; `400` ; `404` (filtre inconnu) |
@@ -286,8 +289,10 @@ n'en invente pas d'autres.
 
 - Chaque fonctionnalité a son propre `api/<entité>Api.ts` (copie par fonctionnalité,
   `04-architecture-front.md`, section 13).
-- Corps de `save<Entité>` : un champ par attribut du niveau 1 ; `<rôle>Id` par
-  agrégation ; `<rôle>` (tableau ou objet) par composition.
+- Corps de `save<Entité>` : l'identité `id` (`null` pour une création) ; un champ par
+  attribut du niveau 1 ; `<rôle>Id` par agrégation ; `<rôle>` (tableau ou objet) par
+  composition. Création et modification sont **une seule requête** (`POST`) : c'est l'`id`
+  du corps qui les distingue (décision du 2026-12-01).
 - **Une donnée d'une autre entité** affichée par une liste ou une fiche (`category`,
   libellé de la catégorie d'un produit) est **calculée par le serveur** : elle arrive
   dans la réponse, comme tout attribut. Le front ne fait aucune jointure ; le besoin est

@@ -1,0 +1,88 @@
+# MdaKitFrontMathouic : simulateur du générateur MDA
+
+Ce projet **simule** le générateur MDA : à partir des PIM exportés de Modelio, Claude produit
+le code d'un domaine (DAL, serveur, mock, front), en suivant des **règles**
+(`.claude/rules/`), des **gabarits** (`.claude/rules/template/`) et des **skills**
+(`.claude/skills/`). Les règles et les gabarits du module se suffisent : aucun autre projet
+n'est lu.
+
+Toute la prose est en français.
+
+## Pourquoi un simulateur
+
+Claude est un algorithme statistique : deux générations du même PIM peuvent différer. Le
+simulateur sert à **mettre au point** l'architecture produite et à en écrire la
+**spécification** (règles et gabarits). Le générateur définitif, qui produit toujours le
+même code, sera programmé dans le module Modelio MdaKitMathouic (`../MdaKitMathouic`).
+Règles et gabarits s'écrivent donc assez précis pour se traduire en code de générateur.
+
+## La chaîne
+
+```text
+XMI/dal/PIM.xmi ──refresh-dal──▶ <domaine>-dal          (Entity, IRepository, HibernateImpl, mapping XML)
+                                       ▲
+XMI/correspondances/ ─┐                │ dépend de
+                      ├─refresh-bll──▶ <domaine>-backend : service-dal, service, api
+XMI/front/PIM.xmi ────┤
+                      ├─refresh-backend-mock─▶ <domaine>-backend : service-mock, service, api
+                      └─refresh-front─▶ front : platform/, streams/<domaine>/ (fonctionnalités, démonstration)
+```
+
+Les deux PIM ne sont **pas reliés** : le PIM front décrit les écrans, le PIM de la DAL la
+persistance. Les fichiers de correspondance (`XMI/correspondances/`) font le pont : ils
+décrivent, ressource par ressource, le mapper DTO ↔ Entity du service de production.
+
+Ordre de génération : `refresh-dal`, puis `refresh-bll` et `refresh-backend-mock`, puis
+`refresh-front`. Le mock et le service de production réalisent le **même** contrat
+(`I<X>Service`) : le front ne sait pas lequel lui répond.
+
+## Les entrées
+
+| Entrée | Contenu |
+|---|---|
+| `generation.conf` | Seule configuration des skills (aucun argument) : où écrire (`generation`), d'où lire (`sources`), paramètres du code (`code`). Ne nomme pas le domaine |
+| `XMI/front/` | `PIM.xmi` et `PIMFront.profile.xmi` : le domaine, ses features, ses écrans |
+| `XMI/dal/` | Le PIM de la DAL et son profil |
+| `XMI/correspondances/` | Un fichier de correspondance par mapper |
+| `mapperGrammar` | Brouillon de la grammaire des fichiers de correspondance, à reprendre dans `10-mapper.md` |
+| `src/platform/` | Sources de la plateforme front (`@platform/core`, `@platform/ui`), copiées dans chaque front |
+
+Le domaine est l'unique package `<<Domain>>` du PIM front ; les noms des projets s'en
+déduisent (`streams/<domaine>`, `<domaine>-dal`, `<domaine>-backend`).
+
+## Les règles
+
+| Règle | Objet |
+|---|---|
+| `01-profil.md` | Le profil `PIMFront`, la lecture et la validation du PIM front |
+| `02-pim-vers-code.md` | Ce que chaque élément du PIM front fait naître ; gabarits |
+| `04-architecture-front.md` | L'architecture du front produit |
+| `05-vue-list.md` … `08-vue-search.md` | Un type d'écran chacune |
+| `09-architecture-api-bff.md` | Le serveur : API exposée, BLL de type BFF, mock |
+| `10-mapper.md` | Le mapper DTO ↔ Entity et ses fichiers de correspondance (à écrire) |
+| *à venir* | Le profil et l'architecture de la DAL ; la gestion des exceptions |
+
+Les exemples des règles (`Product`, `Category`, `Exemple`) **illustrent** un concept : ce ne
+sont pas des fonctionnalités à réaliser.
+
+## Generation Gap
+
+Chaque fichier produit est soit **généré** (réécrit à chaque génération, `// GÉNÉRÉ …`),
+soit **écrit à la main** (créé une fois, jamais réécrit, `// ÉCRIT À LA MAIN …`). Une erreur
+dans un fichier généré se corrige dans la règle, le gabarit ou le PIM, jamais dans le fichier.
+
+## Avancement
+
+| Étape | Objet | État |
+|---|---|---|
+| 0 | Cadrage : `XMI/`, `generation.conf`, ce fichier | Fait |
+| 1 | DAL : profil, architecture, gabarits, skill `refresh-dal` | À faire ; prérequis : un export du PIM de la DAL dans `XMI/dal/` |
+| 2 | Gestion des exceptions, de la DAL au front | À faire |
+| 3 | Mapper : `10-mapper.md`, fichiers de correspondance | À faire |
+| 4 | Skill `refresh-bll` | À faire |
+| 4 bis | `refresh-backend-mock` dans `<domaine>-backend` (module `service-mock`) ; `generation.backendMock` retiré | À faire |
+| 5 | Exemple de bout en bout | À faire |
+| 6 | Générateur définitif dans MdaKitMathouic | À faire |
+
+`09-architecture-api-bff.md` renvoie encore à `ArchitectureLogicielle.md` de MdaKitMathouic
+pour la DAL : ces renvois seront remplacés par la règle de la DAL (étape 1).

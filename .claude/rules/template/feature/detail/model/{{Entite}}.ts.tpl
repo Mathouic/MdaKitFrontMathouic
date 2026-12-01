@@ -2,7 +2,7 @@
 {{! 06-vue-detail, section 2) : un champ readonly par attribut, dans l'ordre du XMI. L'identité s'appelle toujours }}
 {{! id, de type string, dans les types (02, section 2) ; son nom UML reste dans le }}
 {{! commentaire. Type UML et multiplicité du commentaire : d'après les booléens de l'attribut. }}
-// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 
 // Une occurrence de {{Entite}} telle que la fiche {{Ecran}} la comprend : un champ par

@@ -1,0 +1,11 @@
+org.mathouic.labs.serv.catalog.gnl.dto.<A>Dto -> org.mathouic.labs.entity.catalog.gnl.entity.<A>Entity
+	(dto).<y> 			-> (entity).y 						#attribute
+	(dto).Z 			-> (entity).-error ine-Z 				#aggregation ou association * -> 0..1
+	(dto).Z 			-> (entity).-error ine-Z 				#aggregation ou association 0..1 -> 0..1
+	(dto).B 			-> (entity).-new ine-B 				#composition 1 -> 0..1
+	-for each-(dto).Z 	-> (entity).-error ine-Z 			#agregation ou asociation * -> *
+	-for each-(dto).Z 	-> (entity).-error ine-Z 			#agregation ou asociation 0..1 -> *
+	-for each-(dto).B 	-> (entity).-new ine-B 				#composition 1 -> * (Delete Orphan)
+	
+org.mathouic.labs.serv.catalog.gnl.dto.<B>Dto -> org.mathouic.labs.entity.catalog.gnl.entity.<B>Entity
+(etc)

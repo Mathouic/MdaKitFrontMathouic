@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Le projet de l'équipe __Domaine__ : ses fonctionnalités (src/features), générées depuis le PIM (XMI/PIM.xmi, profil PIMFront) par le skill refresh-front, et sa démonstration (demo). Livré en sources TypeScript, transformées par l'application qui l'assemble (Vite).",
+  "description": "Le projet de l'équipe __Domaine__ : ses fonctionnalités (src/features), générées depuis le PIM (XMI/front/PIM.xmi, profil PIMFront) par le skill refresh-front, et sa démonstration (demo). Livré en sources TypeScript, transformées par l'application qui l'assemble (Vite).",
   "exports": {},
   "scripts": {
     "dev": "vite",

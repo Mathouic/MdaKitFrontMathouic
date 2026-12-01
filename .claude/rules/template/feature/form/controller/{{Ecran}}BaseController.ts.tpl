@@ -1,4 +1,4 @@
-// GÉNÉRÉ depuis la classe <<Form>> {{Ecran}} du domaine {{Domaine}} (XMI/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<Form>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération ; le code écrit à la main
 // va dans {{Ecran}}Controller.ts, qui en hérite (Generation Gap, skill refresh-front).
 {{! Une accolade ouvrante suivie d'une balise en est séparée par une espace : collées, elles feraient une triple moustache. }}
@@ -172,7 +172,8 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
   // save (<<Out>>) : soumission du formulaire. Validation générée d'abord : un champ
   // obligatoire vide reçoit son erreur, et save s'arrête sans appel ni publication.
   // Asynchrone : dépend de {{entite}}Api.save{{Entite}}({{entite}}Id{{#affiches}}, {{nom}}{{/affiches}}{{#combobox}}, {{role}}Id{{/combobox}}{{#listesEditables}}, {{role}}{{/listesEditables}}{{#cartouches}}, {{role}}{{/cartouches}}), les
-  // valeurs étant lues dans le modèle (R2) ; POST pour une création, PUT sinon. Succès :
+  // valeurs étant lues dans le modèle (R2) ; un seul POST, l'identité dans le corps (null :
+  // création). Succès :
   // saveOut { {{entite}} } (R3) ; échec : saveFailedOut { reason }. Une écriture : sa réponse
   // n'est jamais ignorée.
   /**@stereotype Out */

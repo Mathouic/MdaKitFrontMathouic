@@ -29,11 +29,11 @@ const {{entites}}Path = '/api/{{entites}}'
 const {{references}}Path = '/api/{{references}}'
 
 {{/referencesDistinctes}}
-// Ce que le formulaire envoie pour créer ou modifier une occurrence : un champ par
-// attribut du niveau 1, `<rôle>Id` par agrégation, `<rôle>` par composition. Sans
-// identité : à la création, le serveur la donne ; à la modification, elle est dans
-// l'adresse de la requête.
+// Ce que le formulaire envoie pour créer ou modifier une occurrence : l'identité `id`
+// (null pour une création : le serveur la donne ; sinon l'occurrence à modifier), un champ
+// par attribut du niveau 1, `<rôle>Id` par agrégation, `<rôle>` par composition.
 type {{Entite}}InputDto = {
+  readonly id: string | null
 {{#affiches}}
   readonly {{nom}}: {{type}}
 {{/affiches}}
@@ -106,10 +106,11 @@ export async function get{{Entite}}({{entite}}Id: string): Promise<{{Entite}}> {
   return {{entite}}
 }
 
-// Enregistre une occurrence (une seule opération du proxy pour save, R4) :
-// - {{entite}}Id null : POST /api/{{entites}} (création, 201 et l'occurrence) ;
-// - sinon : PUT /api/{{entites}}/{id} (modification, 200 et l'occurrence ; 404 si inconnue).
-// Corps : { {{#affiches}}{{nom}}{{^dernier}}, {{/dernier}}{{/affiches}}{{#combobox}}, {{role}}Id{{/combobox}}{{#listesEditables}}, {{role}}{{/listesEditables}}{{#cartouches}}, {{role}}{{/cartouches}} } ; 400 si une valeur est refusée.
+// Enregistre une occurrence (une seule opération du proxy pour save, R4) : POST /api/{{entites}},
+// l'identité dans le corps :
+// - id null : création, 201 et l'occurrence ;
+// - sinon : modification, 200 et l'occurrence ; 404 si elle est inconnue.
+// Corps : { id, {{#affiches}}{{nom}}{{^dernier}}, {{/dernier}}{{/affiches}}{{#combobox}}, {{role}}Id{{/combobox}}{{#listesEditables}}, {{role}}{{/listesEditables}}{{#cartouches}}, {{role}}{{/cartouches}} } ; 400 si une valeur est refusée.
 export async function save{{Entite}}(
   {{entite}}Id: string | null,
 {{#affiches}}
@@ -126,6 +127,7 @@ export async function save{{Entite}}(
 {{/cartouches}}
 ): Promise<{{Entite}}> {
   const input: {{Entite}}InputDto = {
+    id: {{entite}}Id,
 {{#affiches}}
     {{nom}}: {{nom}},
 {{/affiches}}
@@ -139,12 +141,7 @@ export async function save{{Entite}}(
     {{role}}: {{role}},
 {{/cartouches}}
   }
-  let response: Response
-  if ({{entite}}Id === null) {
-    response = await send(apiEndpoint({{entites}}Path), 'POST', input)
-  } else {
-    response = await send({{entite}}Endpoint({{entite}}Id), 'PUT', input)
-  }
+  const response = await send(apiEndpoint({{entites}}Path), 'POST', input)
   const {{entite}}: {{Entite}} = await response.json()
   console.log(`[api] réponse : occurrence ${ {{entite}}.id } enregistrée`)
   return {{entite}}

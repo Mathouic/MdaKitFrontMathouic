@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:PIMFront="http:///schemas/PIMFront/_GNyd4OzFEfGZQd_iPVjg2w/0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/3.0.0/UML" xsi:schemaLocation="http:///schemas/PIMFront/_GNyd4OzFEfGZQd_iPVjg2w/0 PIMFront.profile.xmi#_GNzsB-zFEfGZQd_iPVjg2w">
+  <uml:Model xmi:id="_GNwBoOzFEfGZQd_iPVjg2w" name="PIM">
+    <eAnnotations xmi:id="_GNxPwOzFEfGZQd_iPVjg2w" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_GNxPwezFEfGZQd_iPVjg2w" name="exporterVersion">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_GNxPwuzFEfGZQd_iPVjg2w" value="3.0.0"/>
+      </contents>
+    </eAnnotations>
+    <packagedElement xmi:type="uml:Package" xmi:id="_GNxPw-zFEfGZQd_iPVjg2w" name="Catalog">
+      <packagedElement xmi:type="uml:Package" xmi:id="_GNxPxOzFEfGZQd_iPVjg2w" name="Product">
+        <packagedElement xmi:type="uml:Class" xmi:id="_GNxPxezFEfGZQd_iPVjg2w" name="ProductList">
+          <ownedAttribute xmi:id="_GNxPxuzFEfGZQd_iPVjg2w" name="id" visibility="public" isUnique="false">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_GNxPx-zFEfGZQd_iPVjg2w" name="name" visibility="public" isUnique="false">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_GNxPyOzFEfGZQd_iPVjg2w" name="category" visibility="public" isUnique="false">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_GNxPyezFEfGZQd_iPVjg2w" name="categoryId" visibility="public" isUnique="false">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="_GNxPyuzFEfGZQd_iPVjg2w" name="ProductDetail">
+          <ownedAttribute xmi:id="_GNxPy-zFEfGZQd_iPVjg2w" name="id" visibility="public" isUnique="false">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_GNxPzOzFEfGZQd_iPVjg2w" name="name" visibility="public" isUnique="false">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_GNxPzezFEfGZQd_iPVjg2w" name="categoryId" visibility="public" isUnique="false">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_GNxPzuzFEfGZQd_iPVjg2w" name="category" visibility="public" isUnique="false">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="_GNxPz-zFEfGZQd_iPVjg2w" name="ProductForm">
+          <ownedAttribute xmi:id="_GNxP0OzFEfGZQd_iPVjg2w" name="category" visibility="public" type="_GNxP2OzFEfGZQd_iPVjg2w" isUnique="false" aggregation="shared" association="_GNxP1OzFEfGZQd_iPVjg2w">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_GNxP0ezFEfGZQd_iPVjg2w"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_GNxP0uzFEfGZQd_iPVjg2w" name="id" visibility="public" isUnique="false">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_GNxP0-zFEfGZQd_iPVjg2w" name="name" visibility="public" isUnique="false">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="_GNxP1OzFEfGZQd_iPVjg2w" memberEnd="_GNxP0OzFEfGZQd_iPVjg2w _GNxP1ezFEfGZQd_iPVjg2w">
+          <ownedEnd xmi:id="_GNxP1ezFEfGZQd_iPVjg2w" visibility="public" type="_GNxPz-zFEfGZQd_iPVjg2w" isUnique="false" association="_GNxP1OzFEfGZQd_iPVjg2w">
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_GNxP1uzFEfGZQd_iPVjg2w" value="*"/>
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_GNxP1-zFEfGZQd_iPVjg2w"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="_GNxP2OzFEfGZQd_iPVjg2w" name="Category">
+          <ownedAttribute xmi:id="_GNxP2ezFEfGZQd_iPVjg2w" name="id" visibility="public" isUnique="false">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="_GNxP2uzFEfGZQd_iPVjg2w" name="name" visibility="public" isUnique="false">
+            <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+          </ownedAttribute>
+        </packagedElement>
+      </packagedElement>
+    </packagedElement>
+    <profileApplication xmi:id="_GN4kgOzFEfGZQd_iPVjg2w">
+      <eAnnotations xmi:id="_GN5LkOzFEfGZQd_iPVjg2w" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="PIMFront.profile.xmi#_GNzsB-zFEfGZQd_iPVjg2w"/>
+      </eAnnotations>
+      <appliedProfile href="PIMFront.profile.xmi#_GNzsAOzFEfGZQd_iPVjg2w"/>
+    </profileApplication>
+  </uml:Model>
+  <PIMFront:pimfrontDomain xmi:id="_GN5yoOzFEfGZQd_iPVjg2w" base_Package="_GNxPw-zFEfGZQd_iPVjg2w"/>
+  <PIMFront:pimfrontFeature xmi:id="_GN6ZsOzFEfGZQd_iPVjg2w" base_Package="_GNxPxOzFEfGZQd_iPVjg2w"/>
+  <PIMFront:pimfrontList xmi:id="_GN6ZsezFEfGZQd_iPVjg2w" base_Class="_GNxPxezFEfGZQd_iPVjg2w"/>
+  <PIMFront:pimfrontIdentity xmi:id="_GN6ZsuzFEfGZQd_iPVjg2w" base_Property="_GNxPxuzFEfGZQd_iPVjg2w"/>
+  <PIMFront:pimfrontDetail xmi:id="_GN6Zs-zFEfGZQd_iPVjg2w" base_Class="_GNxPyuzFEfGZQd_iPVjg2w"/>
+  <PIMFront:pimfrontIdentity xmi:id="_GN7AwOzFEfGZQd_iPVjg2w" base_Property="_GNxPy-zFEfGZQd_iPVjg2w"/>
+  <PIMFront:pimfrontForm xmi:id="_GN7AwezFEfGZQd_iPVjg2w" base_Class="_GNxPz-zFEfGZQd_iPVjg2w"/>
+  <PIMFront:pimfrontIdentity xmi:id="_GN7AwuzFEfGZQd_iPVjg2w" base_Property="_GNxP0uzFEfGZQd_iPVjg2w"/>
+  <PIMFront:pimfrontIdentity xmi:id="_GN7Aw-zFEfGZQd_iPVjg2w" base_Property="_GNxP2ezFEfGZQd_iPVjg2w"/>
+</xmi:XMI>

@@ -22,8 +22,6 @@ projet n'est lu.
 
 ```text
 PIM (profil PIMFront)  ──02-pim-vers-code──▶  code React (04-architecture-front, gabarits)
-                                               │
-                                               └─03-code-vers-psm-xmi─▶  PSM (LocalProfile)
 ```
 
 Les deux profils ne se mélangent pas :
@@ -226,7 +224,9 @@ Claude la signale.
 
 - Le PIM déclare le profil par `xmlns:PIMFront="…"` et `xsi:schemaLocation` vers
   `PIMFront.profile.xmi`, puis par un `profileApplication` dans le `uml:Model`. Les deux
-  fichiers sont livrés **ensemble**, dans le même dossier.
+  fichiers sont livrés **ensemble**, dans le même dossier : `XMI/front/`
+  (`sources.xmiFront` de `generation.conf`), à côté de `XMI/dal/` (le PIM de la DAL) et de
+  `XMI/correspondances/` (les fichiers du mapper).
 - Les stéréotypes appliqués sont déclarés **en fin de fichier**, hors du `uml:Model` :
 
   ```xml
@@ -278,7 +278,7 @@ il ne génère rien tant qu'un écart n'est pas corrigé ou explicitement accept
 ## 8. Ré-export depuis Modelio
 
 Le PIM et le profil livrés avant la hiérarchie Domain › Feature ont été retirés de
-`XMI/` (2026-11-27). Le prochain export doit :
+`XMI/` (2026-11-27). Le prochain export, rangé dans `XMI/front/`, doit :
 
 | Élément | À faire dans Modelio |
 |---|---|

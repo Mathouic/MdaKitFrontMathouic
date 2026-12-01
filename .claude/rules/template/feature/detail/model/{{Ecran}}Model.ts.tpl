@@ -1,6 +1,6 @@
 {{! Gabarit du modèle d'une fiche <<Detail>> (06-vue-detail, section 2, « Données ») : }}
 {{! <entité>Id, <entité>, loaded, et les attributs déduits (R1) de load et de delete<Entité>. }}
-// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 import { Observable } from '@platform/core/Observable'
 import type { {{Entite}} } from './{{Entite}}'

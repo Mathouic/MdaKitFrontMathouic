@@ -8,7 +8,7 @@
 {{! accolades de suite, illisibles pour la syntaxe des gabarits. }}
 {{! Avec une recherche (aSearch, 08-vue-search, section 6) : setCriteria, setFilterId, et }}
 {{! load qui lit aussi filterId et criteria (R2) et les compare au retour. }}
-// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération ; le code écrit à la main
 // va dans {{Ecran}}Controller.ts, qui en hérite (Generation Gap, skill refresh-front).
 import { eventBus } from '@platform/core/bus/EventBus'

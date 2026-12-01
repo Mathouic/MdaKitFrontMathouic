@@ -1,1 +1,0 @@
-# Correspondance code → PSM (XMI)

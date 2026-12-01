@@ -54,10 +54,14 @@ forme ci-dessous, proposer de le créer et attendre.
 ```yaml
 generation:
   front: <répertoire du front>             # workspace npm (platform/, streams/<domaine>/)
+  dal: <répertoire>                        # lu par refresh-dal seulement
+  backend: <répertoire>                    # lu par refresh-bll et refresh-backend-mock
   backendMock: <répertoire du backend mock> # lu par refresh-backend-mock seulement
 sources:
   module: <racine du module MDA>           # src/platform ; par défaut <racine>
-  xmi: XMI                                 # dossier du PIM ; par défaut <racine>/XMI
+  xmiFront: XMI/front                      # dossier du PIM front ; par défaut <racine>/XMI/front
+  xmiDal: XMI/dal                          # lu par refresh-dal seulement
+  correspondances: XMI/correspondances     # lu par refresh-bll seulement
 code:                                      # paramètres du domaine du PIM
   portDemo: 5176                           # port de la démonstration ; par défaut 5176
   api: http://localhost:8080               # cible du relais /api ; par défaut celle-ci
@@ -71,7 +75,9 @@ code:                                      # paramètres du domaine du PIM
   est `<front>`.
 - **`<module>`** = `sources.module`, sinon `<racine>`. Il doit contenir
   `src/platform/core` et `src/platform/ui` ; sinon, le signaler et s'arrêter.
-- **`<XMI>`** = `sources.xmi`, sinon `<racine>/XMI`.
+- **`<XMI>`** = `sources.xmiFront`, sinon `<racine>/XMI/front`. Une ancienne clé
+  `sources.xmi` : le signaler ; proposer de la renommer `xmiFront` (et de déplacer le PIM
+  front dans un sous-dossier `front/` s'il est à la racine de `XMI/`), et attendre.
 - **`code`** : les paramètres du code du domaine, **à plat** : aucune clé ne porte le nom
   d'un domaine. Les noms des paquets npm ne s'y règlent pas : ils sont fixés
   (`02-pim-vers-code.md`, section 2). Une ancienne clé `portee` est signalée et ignorée.
@@ -220,6 +226,12 @@ Rien de cette section n'est réécrit : un élément présent est gardé tel que
 plateforme, comparée à sa source).
 
 ### 6.1 Le dépôt `<front>`
+
+Le « dépôt » est ici le **workspace npm** : le répertoire `<front>` et son
+`package.json`. Ce skill crée l'arborescence et les fichiers nécessaires, mais **ne crée
+jamais de dépôt git** : ni `git init`, ni `git add`, ni commit, dans `<front>` comme
+ailleurs. Le `.gitignore` copié n'est qu'un fichier, prêt pour un dépôt git que
+l'utilisateur créera s'il le souhaite.
 
 | Cas | Traitement |
 |---|---|
@@ -382,8 +394,8 @@ l'utilisateur le demande.
      corriger seulement sur demande.
    - L'avertissement `missing-tsc-transpiler` de dependency-cruiser est rapporté comme une
      limite du garde-fou (`04-architecture-front.md`, section 12), sans être corrigé.
-4. Ne pas lancer la démonstration sans demande ; ne pas faire `git init` ni de commit
-   sans demande.
+4. Ne pas lancer la démonstration sans demande. Ne **jamais** créer de dépôt git
+   (`git init`, section 6.1) ; ne faire ni `git add` ni commit sans demande.
 
 ## 11. Rendre compte
 

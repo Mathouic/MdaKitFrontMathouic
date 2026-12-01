@@ -156,7 +156,7 @@ Chaque fichier appartient à **un seul** régime, annoncé par son en-tête :
 
 | Régime | En-tête | À la génération |
 |---|---|---|
-| **Généré** | `// GÉNÉRÉ depuis … (XMI/PIM.xmi) :` puis `// NE PAS MODIFIER. Ce fichier est réécrit à chaque génération …` | Réécrit en entier ; supprimé (après annonce) s'il ne correspond plus au PIM |
+| **Généré** | `// GÉNÉRÉ depuis … (XMI/front/PIM.xmi) :` puis `// NE PAS MODIFIER. Ce fichier est réécrit à chaque génération …` | Réécrit en entier ; supprimé (après annonce) s'il ne correspond plus au PIM |
 | **Écrit à la main** | `// ÉCRIT À LA MAIN. Créé une seule fois par le générateur, jamais réécrit : …` (suivi de ce qu'on y met) | Créé complet s'il n'existe pas ; sinon **jamais touché**, même s'il ne compile plus |
 
 - La répartition des fichiers est celle de `02-pim-vers-code.md`, section 9.
@@ -411,7 +411,8 @@ l'initialisation), une règle par ligne du tableau, plus `composition`,
 
 - Le front consomme des **API REST**. Le générateur n'invente pas d'adresse : chaque
   chemin de la convention (`02-pim-vers-code.md`, section 8) est un **besoin d'API**,
-  listé en fin de génération.
+  listé en fin de génération. Côté serveur, ces besoins sont servis par l'API exposée et
+  la BLL de type BFF de `09-architecture-api-bff.md`.
 - Une vue ne parle jamais HTTP : elle demande au contrôleur, qui appelle son ApiProxy et
   range la réponse dans le modèle.
 - **Un ApiProxy par fonctionnalité**, nommé d'après la ressource (`productApi`), même si

@@ -35,12 +35,15 @@ qui contient ce skill), et le PIM qu'il désigne :
 |---|---|---|
 | `generation.conf` lui-même | Tout ce qui suit | Le signaler, proposer de le créer (forme de `refresh-front`, section 1) et attendre |
 | `generation.backendMock` | **`<mock>`** : où écrire le mock | Demander le répertoire (proposer `<front>/mock-api`, `<front>` étant `generation.front`) et le ranger dans le fichier |
-| `sources.xmi` (défaut `<racine>/XMI`) | **`<XMI>`** : `PIM.xmi` (le domaine, ses écrans, attributs, relations) et son profil (désigné par `xsi:schemaLocation`) | `PIM.xmi` absent : demander de l'exporter dans `<XMI>` et s'arrêter ; profil absent : signaler et s'arrêter |
+| `sources.xmiFront` (défaut `<racine>/XMI/front`) | **`<XMI>`** : `PIM.xmi` (le domaine, ses écrans, attributs, relations) et son profil (désigné par `xsi:schemaLocation`) | `PIM.xmi` absent : demander de l'exporter dans `<XMI>` et s'arrêter ; profil absent : signaler et s'arrêter. Une ancienne clé `sources.xmi` se traite comme dans `refresh-front`, section 1 |
 | `code.pluriels` | Les chemins d'API (`/api/<entités>`) | Demandés comme dans `refresh-front`, section 3.1, et rangés dans `generation.conf` |
 | `code.api` | Le port d'écoute du mock | `http://localhost:8080`, rangé dans le fichier et annoncé dans le plan |
 
-- Un chemin relatif se lit depuis `<racine>`. Les autres clés (`sources.module`,
-  `code.portDemo`, `code.libelles`) servent à `refresh-front`. Aucune clé
+- Un chemin relatif se lit depuis `<racine>`. Les autres clés servent aux autres skills
+  (`sources.module`, `code.portDemo`, `code.libelles` : `refresh-front` ;
+  `generation.dal`, `sources.xmiDal` : `refresh-dal` ; `generation.backend`,
+  `sources.correspondances` : `refresh-bll`, puis ce skill après la migration du mock
+  dans `<domaine>-backend`). Aucune clé
   ne porte le nom d'un domaine ; un ancien `code.domaines` se traite comme dans
   `refresh-front`, section 1.
 - Écrire dans `generation.conf` en modifiant son texte à l'endroit voulu, sans le
@@ -105,8 +108,7 @@ que si l'écran qui l'utilise existe (`02-pim-vers-code.md`, §3.1) :
 |---|---|---|
 | `GET /api/<entités>?page={n}&taille={t}` | l'entité a un `<<List>>` | `200` `{ items, page, size, totalItems, totalPages }` ; `items` ne porte que les attributs du `<<List>>` (calculés compris) ; `totalPages` ≥ 1 ; `400` si `page` ou `taille` n'est pas un entier ≥ 1 ; une page au-delà de la dernière rend `items: []` |
 | `GET /api/<entités>/{id}` | l'entité a un `<<Detail>>` ou un `<<Form>>` | `200` : union des champs du `<<Detail>>` et du `<<Form>>` (calculés compris) ; `404` |
-| `POST /api/<entités>` | l'entité a un `<<Form>>` | Corps : attributs du `<<Form>>`, `<rôle>Id`, compositions, **sans** `id`. Validation (ci-dessous) ; `201` et l'occurrence (champs du `<<Form>>` et `id`) ; `400` |
-| `PUT /api/<entités>/{id}` | l'entité a un `<<Form>>` | Même corps et même validation ; `200` et l'occurrence ; `400` ; `404` |
+| `POST /api/<entités>` | l'entité a un `<<Form>>` | Création **et** modification. Corps : `id`, attributs du `<<Form>>`, `<rôle>Id`, compositions. Validation (ci-dessous). `id` absent ou `null` : création, `201` et l'occurrence (champs du `<<Form>>` et `id` donné par le mock) ; sinon : modification de l'occurrence `id`, `200` et l'occurrence, `404` si elle est inconnue ; `400` |
 | `DELETE /api/<entités>/{id}` | l'entité a un `<<Detail>>` | `204` ; `404` |
 | `GET /api/<références>` (sans `page`) | la classe est agrégée par un `<<Form>>` ou un `<<Search>>` | `200` `[{ id, <attributs de la référence> }]`, liste complète, triée par libellé |
 | `POST /api/<entités>/recherche?page={n}&taille={t}` | l'entité a un `<<Search>>` | Corps `{ filterId, criteria }`. `filterId` non nul : les critères du filtre enregistré (`404` s'il est inconnu) ; sinon `criteria`. Les lignes de la liste (champs **calculés compris**) qui satisfont **tous** les critères, puis la page, comme le `GET` paginé ; `400` : page ou taille invalides, attribut inconnu (ni champ du `<Ressource>Record`, ni champ calculé), opérateur inconnu ou interdit pour le type, nombre de valeurs faux (deux pour `between`, une sinon), valeur du mauvais type |
@@ -118,7 +120,7 @@ que si l'écran qui l'utilise existe (`02-pim-vers-code.md`, §3.1) :
   `GET` avec `page` ou `taille` rend la page, sans les deux rend les options
   (`02-pim-vers-code.md`, §8, point « à confirmer ») ; le rappeler dans le compte rendu.
   Une entité qui n'est **pas** une référence : `GET` sans paramètres = page 1, taille 5.
-- **Validation** d'un `POST` / `PUT` : chaque attribut de multiplicité `1` du `<<Form>>`
+- **Validation** d'un `POST` d'enregistrement (`id` : absent, `null` ou une chaîne) : chaque attribut de multiplicité `1` du `<<Form>>`
   est présent, du bon type (`02-pim-vers-code.md`, §2.1), et non vide (chaîne vide après
   `trim()`) ; un attribut `0..1` est absent, `null` ou du bon type ; un `<rôle>Id`
   obligatoire (agrégation `1`) est présent ; un `<rôle>Id` non `null` désigne une
@@ -178,7 +180,7 @@ modifie pas ; il ajoute ses propres classes (contrôleurs, services) à côté.
 
 | Régime | En-tête | À la génération |
 |---|---|---|
-| **Généré** | `// GÉNÉRÉ depuis le PIM (XMI/PIM.xmi) par le skill refresh-backend-mock :`<br>`// NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.` (`<!-- … -->` pour le README) | Toujours réécrit en entier |
+| **Généré** | `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-backend-mock :`<br>`// NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.` (`<!-- … -->` pour le README) | Toujours réécrit en entier |
 | **Écrit à la main** | `// ÉCRIT À LA MAIN. Créé une seule fois par le générateur (skill refresh-backend-mock), jamais réécrit : …` (`<!-- … -->` pour le `pom.xml`, `# …` pour `application.properties`) | Créé s'il n'existe pas ; sinon **jamais touché** |
 
 `data/*.json` (pas de commentaire en JSON) sont écrits à la main par leur emplacement. Un
@@ -314,7 +316,8 @@ signalée. Corriger seulement si l'utilisateur le demande.
    - `GET` de la page 1 et d'une page au-delà de la dernière, `taille=0` → `400` ;
    - `GET /{id}` d'une occurrence existante → `200`, d'un identifiant inconnu → `404` ;
    - `POST` d'un corps vide → `400` avec `errors`, d'un corps illisible → `400`, d'un
-     corps valide → `201`, puis `PUT` → `200`, puis `DELETE` → `204`, puis `GET /{id}`
+     corps valide sans `id` → `201`, puis `POST` du même corps avec l'`id` reçu → `200`,
+     puis `POST` avec un `id` inconnu → `404`, puis `DELETE` → `204`, puis `GET /{id}`
      → `404` ;
    - les options d'une référence → `200`, triées ;
    - avec une recherche : `POST …/recherche` avec chaque opérateur d'un critère de chaque

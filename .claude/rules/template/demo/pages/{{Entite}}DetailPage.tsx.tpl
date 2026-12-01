@@ -1,4 +1,4 @@
-// GÉNÉRÉ depuis le PIM (XMI/PIM.xmi), domaine {{Domaine}} : démonstration du domaine.
+// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi), domaine {{Domaine}} : démonstration du domaine.
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 import {
   {{EcranDetail}}View,
