@@ -62,7 +62,7 @@ déduisent (`streams/<domaine>`, `<domaine>-dal`, `<domaine>-backend`).
 | `10-mapper.md` | Le mapper DTO ↔ Entity et ses fichiers de correspondance (à écrire) |
 | `11-profil-dal.md` | Le profil `Pim`, la lecture et la validation du PIM de la DAL |
 | `12-architecture-dal.md` | L'architecture de la DAL produite : ce que le PIM de la DAL fait naître ; gabarits `template/dal/` |
-| *à venir* | La gestion des exceptions |
+| `13-exceptions.md` | La gestion des exceptions, de la DAL au front : catégories, corps d'erreur, `ApiError` (synthèse, à reporter) |
 
 Les exemples des règles (`Product`, `Category`, `Exemple`) **illustrent** un concept : ce ne
 sont pas des fonctionnalités à réaliser.
@@ -79,7 +79,7 @@ dans un fichier généré se corrige dans la règle, le gabarit ou le PIM, jamai
 |---|---|---|
 | 0 | Cadrage : `XMI/`, `generation.conf`, ce fichier | Fait |
 | 1 | DAL : profil (`11-profil-dal.md`), architecture (`12-architecture-dal.md`, rapatriement de `ArchitectureLogicielle.md` réécrit pour le simulateur), gabarits `template/dal/`, skill `refresh-dal` | Fait (2026-12-01) : `catalog-dal` généré, `MappingTest` réussi, génération déterministe |
-| 2 | Gestion des exceptions, de la DAL au front | À faire |
+| 2 | Gestion des exceptions, de la DAL au front | Synthèse faite (2026-12-01, `13-exceptions.md`) ; report dans les règles, gabarits et skills à faire (section 8) |
 | 3 | Mapper : `10-mapper.md`, fichiers de correspondance | À faire |
 | 4 | Skill `refresh-bll` | À faire |
 | 4 bis | `refresh-backend-mock` dans `<domaine>-backend` (module `service-mock`) ; `generation.backendMock` retiré | À faire |
