@@ -1,0 +1,134 @@
+# Gabarits des modules partagés du serveur d'un domaine, `service` (le contrat) et `api`
+# (l'API exposée) : 09-architecture-api-bff (sections 3 à 6, 11, 12, et section 17 pour les
+# variables). Appliqués TELS QUELS par le skill refresh-bll et par le skill
+# refresh-backend-mock (étape 4 bis) : même PIM front, mêmes fichiers. `sortie` est relative au
+# projet du serveur (<generation.backend>/<domaine>-backend).
+#
+# Une `condition` d'un fichier répété est évaluée pour chaque élément de la répétition : le
+# fichier n'est produit que pour les ressources qui ont l'écran voulu.
+fichiers:
+  # Module service : le contrat (JDK seul)
+  - gabarit: service/pom.xml.tpl
+    sortie: service/pom.xml
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: service/ServiceException.java.tpl
+    sortie: service/src/main/java/{{dossierRacine}}/ServiceException.java
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: service/InvalidServiceException.java.tpl
+    sortie: service/src/main/java/{{dossierRacine}}/InvalidServiceException.java
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: service/NotFoundServiceException.java.tpl
+    sortie: service/src/main/java/{{dossierRacine}}/NotFoundServiceException.java
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: service/NotImplementedServiceException.java.tpl
+    sortie: service/src/main/java/{{dossierRacine}}/NotImplementedServiceException.java
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: service/I{{Ressource}}Service.java.tpl
+    sortie: service/src/main/java/{{dossierRacine}}/I{{Ressource}}Service.java
+    regime: genere
+    condition: toujours
+    repetition: ressources
+  - gabarit: service/{{Ressource}}ConventionValidator.java.tpl
+    sortie: service/src/main/java/{{dossierRacine}}/{{Ressource}}ConventionValidator.java
+    regime: genere
+    condition: toujours
+    repetition: ressources
+
+  # Module service : les DTO (09, section 5)
+  - gabarit: service/dto/{{Ressource}}ItemDto.java.tpl
+    sortie: service/src/main/java/{{dossierDto}}/{{Ressource}}ItemDto.java
+    regime: genere
+    condition: aList
+    repetition: ressources
+  - gabarit: service/dto/{{Ressource}}PageDto.java.tpl
+    sortie: service/src/main/java/{{dossierDto}}/{{Ressource}}PageDto.java
+    regime: genere
+    condition: aList
+    repetition: ressources
+  - gabarit: service/dto/{{Ressource}}Dto.java.tpl
+    sortie: service/src/main/java/{{dossierDto}}/{{Ressource}}Dto.java
+    regime: genere
+    condition: aDetailOuForm
+    repetition: ressources
+  - gabarit: service/dto/{{Ressource}}InputDto.java.tpl
+    sortie: service/src/main/java/{{dossierDto}}/{{Ressource}}InputDto.java
+    regime: genere
+    condition: aForm
+    repetition: ressources
+  - gabarit: service/dto/{{Ressource}}OptionDto.java.tpl
+    sortie: service/src/main/java/{{dossierDto}}/{{Ressource}}OptionDto.java
+    regime: genere
+    condition: estReference
+    repetition: ressources
+  - gabarit: service/dto/{{Ressource}}SearchDto.java.tpl
+    sortie: service/src/main/java/{{dossierDto}}/{{Ressource}}SearchDto.java
+    regime: genere
+    condition: aSearch
+    repetition: ressources
+  - gabarit: service/dto/{{Ressource}}CriterionDto.java.tpl
+    sortie: service/src/main/java/{{dossierDto}}/{{Ressource}}CriterionDto.java
+    regime: genere
+    condition: aSearch
+    repetition: ressources
+  - gabarit: service/dto/{{Ressource}}SavedFilterDto.java.tpl
+    sortie: service/src/main/java/{{dossierDto}}/{{Ressource}}SavedFilterDto.java
+    regime: genere
+    condition: aSearch
+    repetition: ressources
+  - gabarit: service/dto/{{Ressource}}FilterInputDto.java.tpl
+    sortie: service/src/main/java/{{dossierDto}}/{{Ressource}}FilterInputDto.java
+    regime: genere
+    condition: aSearch
+    repetition: ressources
+  - gabarit: service/dto/{{Partie}}Dto.java.tpl
+    sortie: service/src/main/java/{{dossierDto}}/{{Partie}}Dto.java
+    regime: genere
+    condition: toujours
+    repetition: parties
+
+  # Module api : l'API exposée (Spring Boot)
+  - gabarit: api/pom.xml.tpl
+    sortie: api/pom.xml
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: api/application.properties.tpl
+    sortie: api/src/main/resources/application.properties
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: api/BackendApplication.java.tpl
+    sortie: api/src/main/java/{{dossierApi}}/BackendApplication.java
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: api/MockConfiguration.java.tpl
+    sortie: api/src/main/java/{{dossierApi}}/config/MockConfiguration.java
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: api/{{Ressource}}Controller.java.tpl
+    sortie: api/src/main/java/{{dossierApi}}/{{Ressource}}Controller.java
+    regime: genere
+    condition: toujours
+    repetition: ressources
+  - gabarit: api/ApiErrors.java.tpl
+    sortie: api/src/main/java/{{dossierApi}}/ApiErrors.java
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: api/ApiRequestLog.java.tpl
+    sortie: api/src/main/java/{{dossierApi}}/ApiRequestLog.java
+    regime: genere
+    condition: toujours
+    repetition: aucune

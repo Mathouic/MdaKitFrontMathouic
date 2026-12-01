@@ -1,6 +1,6 @@
 # Le mapper DTO ↔ Entity et ses fichiers de correspondance
 
-> Statut : 2026-12-01 (étape 3). Cette règle dit comment l'analyste décrit, dans un **fichier
+> Statut : 2026-12-01 (étape 3 ; appliquée par le skill `refresh-bll`, étape 4). Cette règle dit comment l'analyste décrit, dans un **fichier
 > de correspondance**, le passage entre les DTO d'une ressource (langage du front, PIM front)
 > et l'entité de la DAL qui la persiste (PIM de la DAL), et quel `<X>Mapper` en naît. Le rôle
 > du mapper dans le service est dans `09-architecture-api-bff.md`, section 9 ; la DAL dans
@@ -204,7 +204,7 @@ de `MapperConversions`, généré (section 9.2).
 
 | Besoin | Où il s'écrit |
 |---|---|
-| **Écrire** une association portée par l'autre entité (changer la catégorie d'un produit, quand la DAL range les produits dans la catégorie) | À la main, dans `<X>Service` : mise à jour **préalable** de l'autre entité, dans la même transaction (`09-architecture-api-bff.md`, section 7.1, étape 2, et section 7.3). Le fichier ne peut pas l'exprimer : une remontée n'existe qu'en lecture (M9) |
+| **Écrire** une association portée par l'autre entité (changer la catégorie d'un produit, quand la DAL range les produits dans la catégorie) | À la main, dans `<X>Service` : mise à jour **préalable** de l'autre entité, dans la même transaction (`09-architecture-api-bff.md`, section 7.1, étape 2, et section 7.3). Le fichier ne peut pas l'exprimer : une remontée n'existe qu'en lecture (M9). Mais une remontée `.id` vers un `<rôle>Id` de `<X>InputDto` sans ligne (M13) la **repère** : le skill `refresh-bll` en tire l'étape 2 à la première création de `<X>Service` (`09-architecture-api-bff.md`, section 7.6) |
 | Existence d'une référence désignée, règles métier, unicité | À la main, dans le corps de `<X>ServiceBusinessRule` (`09-architecture-api-bff.md`, section 8) |
 | Champs obligatoires, critères de recherche | `<X>ConventionValidator`, généré depuis le PIM front |
 | Recherche, pagination, filtres enregistrés | `<X>Service` (`09-architecture-api-bff.md`, section 7.5), sur les `<X>ItemDto` rendus par le mapper |
@@ -361,6 +361,8 @@ font que les placer. Une variable qui manque est un défaut du gabarit.
 
 **Domaine** : `dossierMapper` (le paquet des mappers, en dossiers), `paquetMapper`,
 `ressourcesMappees` (une par fichier de correspondance, dans l'ordre des noms de ressource).
+Les éléments de `ressourcesMappees` portent aussi les variables du service de production
+(`09-architecture-api-bff.md`, section 17), pour les gabarits de `template/bll/service/`.
 
 **Ressource** (élément de `ressourcesMappees`)
 

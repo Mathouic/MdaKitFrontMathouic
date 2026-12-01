@@ -8,6 +8,12 @@
       "port": 8080
     },
     {
+      "name": "backend-production-h2",
+      "runtimeExecutable": "mvn",
+      "runtimeArgs": ["-f", "C:/TrainingOrchestra/00-Architecture/CatalogFrontMda_Lab-1/catalog-backend/pom.xml", "-pl", "api", "spring-boot:run", "-Dspring-boot.run.profiles=production", "-Dspring-boot.run.useTestClasspath=true", "-Dbackend.jvmArguments=-Dhibernate.connection.driver_class=org.h2.Driver -Dhibernate.connection.url=jdbc:h2:mem:catalog;DB_CLOSE_DELAY=-1 -Dhibernate.connection.username=sa -Dhibernate.connection.password= -Dhibernate.hbm2ddl.auto=create-drop -Djakarta.persistence.sql-load-script-source=src/test/resources/import.sql"],
+      "port": 8080
+    },
+    {
       "name": "catalog-demo",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "C:/TrainingOrchestra/00-Architecture/CatalogFrontMda_Lab-1/streams/catalog", "run", "dev"],

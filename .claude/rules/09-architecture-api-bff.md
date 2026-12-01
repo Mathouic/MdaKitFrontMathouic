@@ -1,6 +1,6 @@
 # Architecture du serveur : API exposée et BLL de type BFF
 
-> Statut : 2026-12-01. Cette règle explique l'architecture **côté serveur** du passage
+> Statut : 2026-12-01 (étape 4 : skill `refresh-bll`, variables en section 17). Cette règle explique l'architecture **côté serveur** du passage
 > « requête HTTP du front → traitement » : une **API exposée** (Spring), mince, qui confie
 > le traitement à une **BLL de type BFF** (*Backend For Frontend*), dont les composants
 > s'appellent **Service**, et qui s'appuie sur la **DAL générée** du domaine. Elle porte
@@ -88,6 +88,25 @@ les mappers dans `mapper` (`10-mapper.md`, section 2.1) :
 
 Un module ne voit que ce qu'il déclare : une dépendance interdite (section 13) est refusée
 **par le build**, comme `npm run deps` côté front.
+
+**Paquets Java** (`<racine>` = `<paquetBackend>.<paquetDomaine>`) :
+
+| Paquet | Module | Contenu |
+|---|---|---|
+| `<racine>` | `service` | `I<X>Service`, les exceptions, `<X>ConventionValidator` |
+| `<racine>.dto` | `service` | Les DTO (section 5) |
+| `<racine>.mapper` | `service-dal` | `<X>Mapper`, `MapperConversions` (`10-mapper.md`) |
+| `<racine>.service` | `service-dal` | `<X>Service`, `<X>ServiceBusinessRule(Base)`, `<X>SearchFilter`, `PageSlice` |
+| `<racine>.api` | `api` | `<X>Controller`, `ApiErrors`, `ApiRequestLog`, `BackendApplication` |
+| `<racine>.api.config` | `api` | `ProductionConfiguration`, `MockConfiguration` (section 11) |
+
+**Coordonnées Maven** : `groupId` = `code.groupIdBackend` de `generation.conf` ; le projet
+parent `<domaine>-backend` (parent `spring-boot-starter-parent`) et ses modules
+`<domaine>-service`, `<domaine>-service-mock`, `<domaine>-service-dal`, `<domaine>-api`, en
+`0.1.0-SNAPSHOT`. **La DAL du domaine** est `code.groupIdDal:<domaine>-dal:0.1.0-SNAPSHOT`
+(`12-architecture-dal.md`, section 4.2), installée dans le dépôt Maven local par `mvn install`
+dans `<domaine>-dal` ; le parent fixe `hibernate.version` sur celle de la DAL, à la place de
+celle que gère Spring Boot.
 
 ## 4. Les classes et leur rôle
 
@@ -265,7 +284,7 @@ toujours au même endroit.
 | # | Étape | Pourquoi |
 |---|---|---|
 | 1 | Demander au contexte Spring IoC une transaction **neuve** (`ITransactionRepository`, prototype), puis `begin()` | Une opération = une unité de travail ; une transaction porte sa session Hibernate, elle n'est jamais partagée |
-| 2 | Si la demande change une association **portée par une autre entité** `<Y>` dans la DAL : mettre à jour **d'abord** `<Y>`, par la même séquence (étapes 3 à 6 : lire, valider, appliquer, enregistrer) | Pas d'interdépendance entre entités : le mapper de `<X>` ne touche pas `<Y>` (section 7.3) |
+| 2 | Si la demande change une association **portée par une autre entité** `<Y>` dans la DAL : mettre à jour **d'abord** `<Y>`, par la même séquence (étapes 3 à 6 : lire, valider, appliquer, enregistrer) ; pour une **création**, après la création de `<X>` (étape 6), qui doit être persistante pour entrer dans `<Y>` (section 7.6) | Pas d'interdépendance entre entités : le mapper de `<X>` ne touche pas `<Y>` (section 7.3) |
 | 3 | Si l'opération porte sur une occurrence existante (modification, suppression, lecture d'une fiche) : obtenir l'**objet persistant** par le repository (`I<X>Repository.get(id, tx)`) | La règle doit voir l'occurrence telle qu'elle est en base ; une absence est un `404` |
 | 4 | `<X>ServiceBusinessRule.valid<Opération>(…, tx)` : contrôles de convention, puis règles métier, sur l'**objet transient** (le DTO, ou les paramètres) **et** l'objet persistant ; ou exécution du traitement | Une règle peut lire la base (ex. le montant d'une ristourne dépend d'une chaîne délégataire paramétrée en base), d'où la transaction ; un refus lève **une** `InvalidServiceException` qui réunit toutes les erreurs |
 | 5 | Si la requête porte un DTO : `<X>Mapper.mapDto2Entity(dto, entity, tx)` l'applique à l'objet persistant (une entité neuve pour une création) | Le DTO n'est appliqué qu'une fois la demande validée ; seuls les champs et les associations **portés par `<X>Entity`** sont touchés |
@@ -479,6 +498,38 @@ section 3.4) : ni page, ni comptage, ni critère. **En attendant son évolution*
 Une lecture paginée, un comptage et une recherche par critères dans la DAL
 (`getAll(page, size, tx)`) sont une **évolution prévue** de MdaKitMathouic *(section 16)*.
 
+Les critères sont appliqués aux `<X>ItemDto` par `<X>SearchFilter` (module `service-dal`,
+généré) : mêmes comparaisons que le mock (`08-vue-search.md`, section 2), un critère qui n'est
+pas un champ de la ligne (avertissement V16) ne retient que `notEquals`. Un `filterId` non nul
+lève `NotImplementedServiceException` (section 16, question 2).
+
+### 7.6 L'étape 2 déduite du fichier de correspondance
+
+L'étape 2 (section 7.1) est écrite à la main dans `<X>Service`, mais le skill `refresh-bll` la
+produit à la **première création** du fichier, quand le fichier de correspondance la dit sans
+la nommer (décision du 2026-12-01) :
+
+- **Repère** : dans le bloc `<C>Entity -> <X>Dto`, une remontée
+  `(entity).<-<Y>.<rôle>.id -> (dto).<champ>` (`10-mapper.md`, section 5, B3), dont `<champ>`
+  est un champ de `<X>InputDto` qu'aucune ligne du bloc `<X>InputDto -> <C>Entity` n'alimente
+  (avertissement M13). Le champ désigne alors l'occurrence de `<Y>` qui porte l'association.
+- **Création** : l'entité est d'abord **créée** (`create`), puis rangée dans le `<Y>` désigné
+  (`get<Rôle>().add(entity)`, ou `set<Rôle>(entity)` si `<rôle>` est monovalué), qui est mis à
+  jour (`update`). Une entité transiente ne peut pas entrer dans une collection sans cascade :
+  c'est la seule opération où l'étape 2 vient **après** la commande de la DAL (vérifié sur H2,
+  2026-12-01).
+- **Modification** : l'ancien `<Y>` est retrouvé comme le fait la remontée du mapper (lecture de
+  tous les `<Y>`, `find<Y>By<Rôle>`, section 16, question 8), le nouveau par
+  `I<Y>Repository.get(<champ>)` ; s'ils diffèrent, l'entité quitte l'ancien et rejoint le
+  nouveau, chacun mis à jour, avant que le mapper n'applique le DTO.
+- **Suppression** : l'entité quitte l'ancien `<Y>` avant le `drop`.
+- La règle (`validReferences`, section 8) a vérifié que `<champ>` désigne un `<Y>` existant ; si
+  ce n'est pas le cas, le service lève un garde-fou `IllegalStateException` (`500`), comme le
+  mapper.
+
+Une association portée par l'autre entité que le fichier ne laisse pas repérer ainsi (aucune
+remontée `.id`) n'a pas d'étape 2 produite : elle s'écrit à la main dans `<X>Service`.
+
 ## 8. Les contrôles et les règles métier
 
 Trois classes, du plus général au plus propre au métier :
@@ -504,6 +555,15 @@ Trois classes, du plus général au plus propre au métier :
   appelé ensuite, ne reçoit qu'une demande validée. S'il rencontre quand même une référence
   absente, c'est un défaut de la règle : son garde-fou lève une `IllegalStateException`
   (`500`, `10-mapper.md`, section 4).
+- **Première création** de `<X>ServiceBusinessRule` (skill `refresh-bll`) : des corps vides
+  (« Aucune règle métier : la demande est acceptée. »), sauf ceux de `validCreate<X>` et
+  `validUpdate<X>`, qui appellent `validReferences` : pour chaque `<rôle>Id` de
+  `<X>InputDto`, `errors[<rôle>Id]` = « `<Référence>` `<id>` introuvable. » si
+  `I<Y>Repository.get` rend `null`. `<Y>`, la classe de la DAL de la référence, vient du
+  fichier de correspondance : la cible d'une ligne A2, ou le conteneur de la remontée de
+  l'étape 2 déduite (section 7.6). Les repositories lus sont reçus par le constructeur.
+- Le message de l'`InvalidServiceException` est « La demande sur `<X>` est refusée. » : il ne
+  sert qu'au journal.
 
 ## 9. Le mapper : `<X>Mapper`
 
@@ -574,7 +634,26 @@ du mock ne portent **aucune** annotation Spring : elles sont déclarées par des
   `spring.profiles.default=mock` ; le déploiement active `production`
   (`--spring.profiles.active=production`). Un seul `I<X>Service` est actif par ressource.
 - **Connexion à la base** : celle de la DAL (`hibernate.cfg.xml`), surchargée par les
-  propriétés système `hibernate.*` (`-Dhibernate.connection.url=…`).
+  propriétés système `hibernate.*` (`-Dhibernate.connection.url=…`). Au lancement par
+  `spring-boot:run`, elles passent par la propriété Maven `backend.jvmArguments` du module
+  `api`, ajoutée aux arguments de la JVM (un `hibernate.properties` du classpath de test ne
+  suffit pas : celui de la DAL passe devant).
+
+**Deux classes `@Configuration`**, écrites à la main, créées complètes par le skill
+`refresh-bll`, dans `<racine>.api.config` :
+
+| Classe | Profil | Contenu |
+|---|---|---|
+| `ProductionConfiguration` | `production` | La `SessionFactory` (`new org.hibernate.cfg.Configuration().configure().buildSessionFactory()`, `destroyMethod = "close"`) ; `ITransactionRepository` en `@Scope("prototype")` ; un `I<C>Repository` par classe de la DAL lue (triées par nom) ; par ressource, son `<X>Mapper`, son `<X>ServiceBusinessRule` et son `I<X>Service` (`new <X>Service(transactions::getObject, …)`, sur un `ObjectProvider<ITransactionRepository>`) |
+| `MockConfiguration` | `mock` | Un `I<X>Service` par ressource (`new <X>ServiceMock(…)`). **Tant que le module `service-mock` n'existe pas (étape 4 bis), ses beans sont en commentaire**, comme le module dans le `pom.xml` parent et la dépendance dans `api/pom.xml` |
+
+**Profil par défaut, transitoire** : `spring.profiles.default=production` tant que le mock
+n'est pas dans `<domaine>-backend` ; la ligne `spring.profiles.default=mock` est écrite en
+commentaire dans `application.properties`, à rétablir à l'étape 4 bis (décision du
+2026-12-01 : c'est la configuration Spring IoC qui choisit l'implémentation).
+
+Sans base joignable, le profil `production` ne démarre pas (la `SessionFactory` échoue) : c'est
+voulu, le service n'a pas d'autre source.
 
 ## 12. Erreurs et statuts
 
@@ -619,19 +698,36 @@ section 13). Le front lit aussi des statuts que le serveur ne produit pas encore
 
 ## 14. Generation Gap
 
-Mêmes régimes que le front (`04-architecture-front.md`, section 4.4). Le générateur du
-serveur est un skill **à venir** ; ses en-têtes le nomment, comme ceux de
-`refresh-backend-mock` (section 4.1) : `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill
-<nom> :` puis `// NE PAS MODIFIER …`, ou `// ÉCRIT À LA MAIN. Créé une seule fois …`.
+Mêmes régimes que le front (`04-architecture-front.md`, section 4.4). Le générateur du serveur
+est le skill `refresh-bll` ; les modules partagés avec le mock (`service`, `api`) viennent des
+gabarits `template/backend/`, que le skill `refresh-backend-mock` applique tels quels (étape
+4 bis). En-têtes :
 
-| Généré (réécrit) | Écrit à la main (créé une fois) |
+| Fichier | En-tête |
 |---|---|
-| `<X>Controller`, `ApiErrors`, `ApiRequestLog`, `I<X>Service`, les DTO, les exceptions, `<X>ConventionValidator`, `<X>ServiceBusinessRuleBase`, `PageSlice`, `<X>Mapper` et `MapperConversions` (depuis le fichier de correspondance, `10-mapper.md`, section 9) | `pom.xml` (parent et modules), l'application Spring Boot, la configuration Spring, `application.properties`, `<X>Service`, `<X>ServiceBusinessRule` |
+| Généré, modules `service` et `api` | `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par les skills refresh-bll et refresh-backend-mock :` |
+| Généré, module `service-dal` (règles de base, filtre de recherche) | `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-bll :` |
+| `<X>Mapper`, `MapperConversions`, `PageSlice` | `10-mapper.md`, section 9.3 ; `// GÉNÉRÉ par le skill refresh-bll (…) :` |
+| Écrit à la main | `// ÉCRIT À LA MAIN. Créé une seule fois par le générateur (skill refresh-bll[ ou refresh-backend-mock]), jamais réécrit :` (`<!-- … -->` en XML, `# …` en propriétés, `-- …` en SQL) |
+
+Chaque en-tête `GÉNÉRÉ` est suivi de `// NE PAS MODIFIER. Ce fichier est réécrit à chaque
+génération.`
+
+| Généré (réécrit) | Écrit à la main (créé une fois, **complet**) |
+|---|---|
+| `service` : `I<X>Service`, les DTO, les exceptions, `<X>ConventionValidator` | `pom.xml` (parent et modules), `README.md` |
+| `service-dal` : `<X>ServiceBusinessRuleBase`, `<X>SearchFilter`, `PageSlice`, `<X>Mapper`, `MapperConversions` | `service-dal` : `<X>Service` (séquence de la section 7.1, étape 2 déduite, section 7.6), `<X>ServiceBusinessRule` (section 8) |
+| `api` : `<X>Controller`, `ApiErrors`, `ApiRequestLog` | `api` : `BackendApplication`, `config/ProductionConfiguration`, `config/MockConfiguration` (section 11), `application.properties` ; `src/test/resources/import.sql` (le jeu de vérification sur H2) |
 
 - Le service de production et ses règles sont écrits à la main : la séquence de chaque
   opération, les règles métier et la mise à jour d'une association portée par l'autre
-  entité ne sont dans aucun modèle. Le mapper, lui, est entièrement dit par le fichier de
-  correspondance, écrit par l'analyste.
+  entité appartiennent au développeur. Le skill les produit **complets à leur première
+  création** (comme les contrôleurs écrits à la main du front), d'après les gabarits
+  `template/bll/` (`regime: main`), puis ne les touche plus. Le mapper, lui, est entièrement
+  dit par le fichier de correspondance, écrit par l'analyste.
+- Une ressource ajoutée au PIM après la première génération n'apparaît pas dans
+  `ProductionConfiguration` : le skill le signale (ses beans sont à écrire), il ne la réécrit
+  pas.
 - `<X>ServiceMock` et ses données suivent le régime du skill `refresh-backend-mock`.
 - La DAL suit son propre régime (skill `refresh-dal`, `12-architecture-dal.md`, section 8) :
   tout y est généré, elle ne se modifie jamais depuis le serveur.
@@ -651,7 +747,7 @@ serveur est un skill **à venir** ; ses en-têtes le nomment, comme ceux de
 | Opérations | Celles de la section 5, mêmes noms dans le contrôleur et le service | `getExemplePage` |
 | DTO | `<X>ItemDto`, `<X>PageDto`, `<X>Dto`, `<X>InputDto`, `<X>OptionDto`, `<X>SearchDto`, `<X>CriterionDto`, `<X>SavedFilterDto`, `<X>FilterInputDto` | `ExemplePageDto` |
 | Exceptions | `ServiceException`, `InvalidServiceException`, `NotFoundServiceException`, `NotImplementedServiceException` | — |
-| Profils Spring | `mock` (par défaut), `production` | — |
+| Profils Spring | `mock` (par défaut ; `production` tant que le mock n'est pas dans `<domaine>-backend`, section 11), `production` | — |
 | Attributs du service | `transactions` (le `Supplier`), `rules`, `mapper`, `<x>Repository` (un par repository) | `exempleRepository` |
 | Journal | `[api] <méthode> <chemin> → <statut>` (une ligne par requête) ; `[service] <opération> : <arguments>` | `[api] GET /api/exemples?page=2&taille=50 → 200` |
 | Instances | Le nom de la classe, première lettre en minuscule | `exempleService` |
@@ -664,7 +760,69 @@ serveur est un skill **à venir** ; ses en-têtes le nomment, comme ceux de
 | 2 | Où sont enregistrés les **filtres enregistrés** d'une recherche en production ? | Une entité du PIM de la DAL ; sans elle, les opérations de filtre du service de production lèvent `NotImplementedServiceException` (`501`) |
 | 3 | ~~Lien entre le PIM front et le PIM de la DAL (noms, associations absentes ou inversées)~~ | Tranché le 2026-12-01 : un fichier de correspondance par ressource, d'où naît le mapper (`10-mapper.md`) |
 | 4 | Une racine d'API par domaine : la variable qui donne la racine de l'API au front (`04-architecture-front.md`, section 13) devient-elle une variable par domaine ? | Oui : une application serveur par domaine, chacune sa racine |
-| 5 | Comment un domaine désigne-t-il sa DAL ? | Une clé de `generation.conf`, à ajouter avec le générateur du serveur |
+| 5 | ~~Comment un domaine désigne-t-il sa DAL ?~~ | Tranché le 2026-12-01 : `code.groupIdDal:<domaine>-dal:0.1.0-SNAPSHOT`, installée par `mvn install` (section 3) |
 | 6 | Liste et options sur le même chemin (`02-pim-vers-code.md`, section 8) | Un seul handler : avec `page` ou `taille`, la page ; sans, les options (section 6) |
 | 7 | Supprimer une occurrence encore référencée | Refus par la règle métier (`validDelete<X>`) : `400` avec message ; pas de `409` |
-| 8 | Mise à jour préalable d'une entité `<Y>` qui porte l'association (section 7.1, étape 2) : quelles règle et mapper l'appliquent ? Comment retrouver l'ancien `<Y>` quand `<X>Entity` ne le connaît pas ? | Le service de `<X>` l'orchestre, à la main, avec `I<Y>Repository` et des méthodes dédiées de `<X>ServiceBusinessRule` ; le mapper, généré, n'y prend pas part (`10-mapper.md`, section 7) ; l'ancien `<Y>` est celui dont la liste contient l'occurrence (lecture de tous les `<Y>` en attendant une lecture dédiée dans la DAL, comme la remontée du mapper) |
+| 8 | Mise à jour préalable d'une entité `<Y>` qui porte l'association (section 7.1, étape 2) : quelles règle et mapper l'appliquent ? Comment retrouver l'ancien `<Y>` quand `<X>Entity` ne le connaît pas ? | Le service de `<X>` l'orchestre, avec `I<Y>Repository` ; le skill la produit à la première création quand le fichier de correspondance la repère (section 7.6) ; le mapper, généré, n'y prend pas part (`10-mapper.md`, section 7) ; l'ancien `<Y>` est celui dont la liste contient l'occurrence (lecture de tous les `<Y>` en attendant une lecture dédiée dans la DAL, comme la remontée du mapper) |
+
+## 17. Variables des gabarits
+
+Les gabarits `template/backend/` (modules `service` et `api`, partagés avec le mock) et
+`template/bll/` (projet parent, module `service-dal`, configuration du profil production)
+suivent la syntaxe de `02-pim-vers-code.md`, section 11.2, et un manifeste de même forme, dont
+`sortie` est relative au projet `<domaine>-backend` ; une `condition` d'un fichier répété est
+évaluée pour chaque élément. Le générateur **calcule** les valeurs ci-dessous (imports, listes,
+noms) ; les gabarits ne font que les placer. Une variable qui manque est un défaut du gabarit.
+Les variables du mapper sont celles de `10-mapper.md`, section 11.
+
+**Imports.** Toute liste `imports…` est une liste d'éléments `{ importe }`, triée comme le dit
+`12-architecture-dal.md`, section 9 : `java.*` d'abord, puis le reste, chaque groupe par nom
+qualifié, caractère par caractère ; jamais une classe du même paquet ni de `java.lang` ; une
+classe n'y figure que si le fichier produit l'emploie.
+
+**Domaine**
+
+| Variable | Valeur | Ex. |
+|---|---|---|
+| `Domaine`, `domaine`, `paquetDomaine` | Nom du `<<Domain>>` ; en minuscules, mots séparés par `-` ; sans tiret | `Catalog`, `catalog` |
+| `paquetRacine`, `dossierRacine` | `<paquetBackend>.<paquetDomaine>` (section 3) ; en dossiers | `org.mathouic.labs.serv.catalog` |
+| `paquetDto`, `paquetMapper`, `paquetService`, `paquetApi` et les `dossier…` | `<racine>.dto`, `.mapper`, `.service`, `.api` | |
+| `groupIdBackend`, `groupIdDal` | `code.groupIdBackend`, `code.groupIdDal` | `org.mathouic.labs` |
+| `port` | Le port de `code.api` | `8080` |
+| `ressources` | Une par ressource (section 3), dans l'ordre des noms ; gabarits `template/backend/` | |
+| `ressourcesMappees` | Les mêmes, avec leurs variables de production et du mapper ; gabarits `template/bll/` | |
+| `parties` | Une par composition d'un `<<Form>>` : `Partie`, `Ressource`, `EcranForm`, `role`, `composants` | |
+| `repositoriesConfig` | Les classes de la DAL lues par un mapper, une règle ou un service, triées : `Classe`, `classe` | `Categorie` |
+| `importsApiErrors`, `importsConfigProduction` | Imports de `ApiErrors` et de `ProductionConfiguration` | |
+
+**Ressource** (élément de `ressources` et de `ressourcesMappees`)
+
+| Variable | Valeur |
+|---|---|
+| `Ressource`, `ressource`, `ressources` | `<X>`, première lettre en minuscule, pluriel (`code.pluriels`) |
+| `aList`, `aDetail`, `aForm`, `aDetailOuForm`, `aSearch` | La feature a cet écran (faux pour une référence seule) |
+| `estReference` | La ressource est agrégée par un `<<Form>>` ou un `<<Search>>` (section 3) |
+| `aPage` | `aList` ou `aSearch` |
+| `aListEtReference`, `aListSeule`, `aReferenceSeule` | Le `GET` de la racine (section 6) : liste et options, liste, options |
+| `EcranList`, `EcranForm`, `EcranSearch` | Nom des classes d'écran (vide sans l'écran ; commentaires) |
+| `composantsItem`, `composantsDto`, `composantsInput`, `composantsOption` | Les composants de `<X>ItemDto`, `<X>Dto`, `<X>InputDto`, `<X>OptionDto`, dans l'ordre de la section 5 : `nom`, `typeJava` (`String`, `Long`, `Double`, `Boolean`, `List<<Partie>Dto>`, `<Partie>Dto`) |
+| `dtoImporteList`, `inputImporteList` | `<X>Dto`, `<X>InputDto` ont une composition `*` |
+| `obligatoiresInput` | Les champs contrôlés du niveau 1 (section 8) : attributs de multiplicité `1` sauf l'identité et les booléens, puis `<rôle>Id` des combobox obligatoires ; `champ`, `chaine` (texte ou date : contrôlé après `trim()`) |
+| `cartouchesInput`, `listesInput` | Les compositions `1` et `*` : `role`, `Partie`, `obligatoires` (même forme) ; clés `<rôle>.<attribut>` et `<rôle>[<rang>].<attribut>` |
+| `criteres` | Les critères de la recherche (`08-vue-search.md`, section 1) : `nom`, `genre` (`texte`, `nombre`, `date`, `booleen`, `identite` pour `<rôle>Id`) |
+| `importsContrat`, `importsValidateur`, `importsControleur` | Imports de `I<X>Service`, `<X>ConventionValidator`, `<X>Controller` |
+
+**Production** (élément de `ressourcesMappees`, en plus du précédent et de `10-mapper.md`,
+section 11)
+
+| Variable | Valeur | Ex. |
+|---|---|---|
+| `Classe`, `classe` | `<C>`, la classe de la DAL des blocs du fichier de correspondance ; première lettre en minuscule | `Produit`, `produit` |
+| `repositoriesService` | Les classes dont le service reçoit le repository : `<C>`, puis les conteneurs de `etapes2`, triées : `Cible`, `cible` | `Categorie`, `Produit` |
+| `etapes2` | L'étape 2 déduite (section 7.6), si la ressource a un `<<Form>>` : `Conteneur`, `conteneur`, `Role`, `role`, `champ`, `multivalue` (l'extrémité `<rôle>` est multivaluée) | `Categorie`, `Produits`, `categoryId` |
+| `finders2` | Les remontées distinctes de `etapes2` (méthodes `find<Conteneur>By<Role>` du service) | |
+| `referencesRegle`, `aReferencesRegle` | Les `<rôle>Id` de `<X>InputDto` à contrôler (section 8) : `champ`, `Reference` (la classe du PIM front), `cible` | `categoryId`, `Category`, `categorie` |
+| `repositoriesRegle`, `aRepositoriesRegle` | Les classes de `referencesRegle`, distinctes, triées : `Cible`, `cible` | |
+| `libelleOption` | Le composant libellé de `<X>OptionDto` (premier attribut qui n'est pas l'identité, `07-vue-form.md`, section 8) : tri des options | `name` |
+| `criteresFiltrables` | Les éléments de `criteres` qui sont un composant de `<X>ItemDto` | |
+| `importsRegleBase`, `importsRegle`, `importsServiceProduction`, `importsFiltre` | Imports de `<X>ServiceBusinessRuleBase`, `<X>ServiceBusinessRule`, `<X>Service`, `<X>SearchFilter` | |
