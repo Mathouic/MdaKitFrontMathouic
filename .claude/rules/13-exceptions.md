@@ -133,6 +133,7 @@ export class ApiError extends Error {
 }
 export function unreachableError(): ApiError                            // aucune réponse
 export async function errorOf(response: Response): Promise<ApiError>    // réponse en échec
+export function failureOf(caught: unknown): ApiError                    // pour le cadre
 ```
 
 Le `message` de l'erreur est **le message de la section 2**, déjà en français, prêt à
@@ -155,10 +156,10 @@ une évolution de la classification arrive par régénération.
 
 ### 5.3 Le cadre du contrôleur
 
-- `reasonOf(caught)` (`04-architecture-front.md`, section 6) rend le `message` d'un
-  `ApiError` ; toute autre exception donne « Erreur inattendue. » et est journalisée
-  (`console.error`). `kindOf(caught)` rend sa catégorie (`'server'` pour une exception qui
-  n'est pas un `ApiError`).
+- `failureOf(caught)` (`04-architecture-front.md`, section 6) rend un `ApiError` tel quel ;
+  toute autre exception (défaut de développement, configuration absente, réponse illisible)
+  devient une panne, `'server'` et « Erreur inattendue. », et est journalisée
+  (`console.error`). Le cadre range son `message` et publie son `kind`.
 - **Erreurs par champ, générées.** Dans le cadre d'une **écriture** (`save` du formulaire,
   `saveFilter` de la recherche), pour un `ApiError` `invalid`, chaque clé de `fieldErrors`
   qui désigne un champ du modèle est rangée dans son erreur :
@@ -171,8 +172,10 @@ une évolution de la classification arrive par régénération.
   | `<rôle>.<attribut>` (cartouche) | `<rôle><Attribut>Error` |
 
   Les clés sans champ (`criteria[<rang>]`, une partie d'une liste éditable, une clé
-  inconnue) sont réunies, avec leur raison, dans `<opération>Error`, près du bouton. La vue
-  affiche ces erreurs comme celles de la validation locale : elle ne change pas.
+  inconnue) sont réunies dans `<opération>Error`, près du bouton : leurs raisons suivent
+  « La demande a été refusée. », séparées par une espace (la clé, un nom technique, n'est
+  pas affichée). La vue affiche ces erreurs comme celles de la validation locale : elle ne
+  change pas.
 - Le message d'échec publié porte aussi la catégorie :
   `<opération>FailedOut { <paramètres>, reason, kind }`. Une application peut en faire une
   politique (ex. revenir à la liste après un `notFound`) ; **aucun binding généré** ne les
@@ -207,20 +210,26 @@ ProductForm.save ──▶ POST /api/products ──▶ ProductService.updatePro
 
 | Règle | Ce qui a changé |
 |---|---|
-| `04-architecture-front.md`, sections 4.2, 6, 11, 13, 15, 16 | `ApiError`, `FailureKind`, `send` par famille de statut, `reasonOf` et `kindOf`, erreurs du serveur sous les champs, `kind` des canaux d'échec |
+| `04-architecture-front.md`, sections 4.2, 6, 11, 13, 15, 16 | `ApiError`, `FailureKind`, `send` par famille de statut, `failureOf`, erreurs du serveur sous les champs, `kind` des canaux d'échec |
 | `05-vue-list.md` … `08-vue-search.md` | `kind` dans chaque message d'échec ; `07` et `08` : erreurs du serveur rangées par le cadre de `save` et de `saveFilter` |
 | `09-architecture-api-bff.md`, sections 5, 12, 15, 16 | `NotImplementedServiceException` (`501`), `errorId` du `500`, corps unique, exceptions réservées |
 | `02-pim-vers-code.md`, sections 8 et 9 | Réponses d'erreur ; `api/ApiError.ts` et `model/FailureKind.ts` générés |
+
+**Fait dans les gabarits** (2026-12-01) :
+
+| Gabarit | Ce qui a changé |
+|---|---|
+| `api/ApiError.ts.tpl`, `model/FailureKind.ts.tpl` (nouveaux, dans chaque `template/feature/*` et dans `template/demo/navigation`, avec la recherche) et les manifestes | Générés |
+| `template/feature/*/api/{{entite}}Api.ts.tpl`, `template/demo/navigation/api/{{entite}}FilterApi.ts.tpl` | `send` lève `unreachableError()` ou `errorOf(response)` |
+| `template/feature/*/controller/{{Ecran}}BaseController.ts.tpl`, `NavigationController.ts.tpl` | `failureOf` remplace `reasonOf` ; `kind` publié ; erreurs du serveur sous les champs (`save`, `saveFilter`) |
+| `template/feature/*/contracts/out/*FailedOut.ts.tpl`, `load{{Entite}}SavedFiltersFailedOut.ts.tpl` | `kind` dans le message |
+| `template/feature/*/index.ts.tpl`, `template/demo/navigation/index.ts.tpl` | `FailureKind` publié |
 
 **Reste à faire** :
 
 | Cible | Ce qui change |
 |---|---|
 | `refresh-backend-mock/SKILL.md` | Corps unique (`MockErrors`) ; aucun `501` |
-| Nouveaux gabarits `api/ApiError.ts.tpl` et `model/FailureKind.ts.tpl` (chaque `template/feature/*`, et `template/demo/navigation`), et leurs manifestes | Générés |
-| `template/feature/*/api/{{entite}}Api.ts.tpl`, `template/demo/navigation/api/{{entite}}FilterApi.ts.tpl` | `send` appelle `unreachableError()` et `errorOf(response)` |
-| `template/feature/*/controller/{{Ecran}}BaseController.ts.tpl`, `NavigationController.ts.tpl` | `reasonOf`, `kindOf`, erreurs du serveur sous les champs (`save`, `saveFilter`) |
-| `template/feature/*/contracts/out/*FailedOut.ts.tpl`, `load{{Entite}}SavedFiltersFailedOut.ts.tpl` | `kind` dans le message |
 | Fronts déjà générés | Les ApiProxy étant écrits à la main, leur `send` existant se reprend une fois à la main (ou fichier supprimé puis régénéré) |
 | Vérification | Régénération, `npm run build`, scénarios `400` (erreur sous un champ), `404`, serveur arrêté sur le mock |
 

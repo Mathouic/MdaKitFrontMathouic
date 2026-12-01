@@ -218,11 +218,11 @@ de convention ; lectures R2 ; chaîne ouverte (ou reçue) ; attente levée, erre
 appel du proxy dans un `try` / `catch` / `finally` qui ne contient **que** cet appel ;
 attente levée dans le `finally`. Puis, en cas d'échec : raison rangée
 (`<opération>Error`) et `<opération>FailedOut { <paramètres>, reason, kind }` publié ;
-sinon le corps `<opération>Body(…, result)` et le succès publié (R3). La raison et la
-catégorie viennent de fonctions de module `reasonOf(caught: unknown): string` (le message
-d'un `ApiError` ; toute autre exception : « Erreur inattendue. », journalisée par
-`console.error`) et `kindOf(caught: unknown): FailureKind` (`'server'` pour une
-exception qui n'est pas un `ApiError`). Catégories et messages : `13-exceptions.md`.
+sinon le corps `<opération>Body(…, result)` et le succès publié (R3). L'échec attrapé
+passe par `failureOf(caught: unknown): ApiError` (`api/ApiError.ts`) : un `ApiError` est
+rendu tel quel ; toute autre exception devient une panne (`'server'`, « Erreur
+inattendue. ») et est journalisée par `console.error`. La raison est son `message`, la
+catégorie son `kind`. Catégories et messages : `13-exceptions.md`.
 
 **Erreurs par champ venues du serveur** (écritures seulement : `save`, `saveFilter`) :
 pour un `ApiError` de catégorie `invalid`, le cadre range chaque erreur dont la clé désigne

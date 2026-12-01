@@ -19,3 +19,6 @@ export {
   type Delete{{Entite}}FailedEventMessage,
 } from './contracts/out/delete{{Entite}}FailedOut'
 export { loadFailedOut, type LoadFailedEventMessage } from './contracts/out/loadFailedOut'
+
+// La catégorie d'échec, transportée par les canaux d'échec (13-exceptions).
+export type { FailureKind } from './model/FailureKind'

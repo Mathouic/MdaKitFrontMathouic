@@ -52,4 +52,10 @@ export type { Open{{Entite}}FormIn } from './contracts/in/Open{{Entite}}FormIn'
 export type { Close{{Entite}}FormIn } from './contracts/in/Close{{Entite}}FormIn'
 {{/aForm}}
 {{/entitesDuDomaine}}
+{{#aRecherches}}
+
+// La catégorie d'échec, transportée par les canaux d'échec des filtres enregistrés
+// (13-exceptions).
+export type { FailureKind } from './model/FailureKind'
+{{/aRecherches}}
 {{/aEntites}}

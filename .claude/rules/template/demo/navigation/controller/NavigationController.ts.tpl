@@ -4,6 +4,9 @@
 import { eventBus } from '@platform/core/bus/EventBus'
 import type { EventChain } from '@platform/core/bus/EventChain'
 {{/aEntites}}
+{{#aRecherches}}
+import { failureOf, type ApiError } from '../api/ApiError'
+{{/aRecherches}}
 {{#entitesDuDomaine}}
 {{#aForm}}
 import type { Close{{Entite}}FormIn } from '../contracts/in/Close{{Entite}}FormIn'
@@ -266,7 +269,7 @@ export class NavigationController
   // load{{Entite}}SavedFilters (sans stéréotype) : chargement des filtres enregistrés de
   // {{Entite}}, appelé par le menu. Asynchrone : dépend de {{entite}}FilterApi.get{{Entite}}SavedFilters()
   // (GET /api/{{entites}}/filtres). Garde de convention : une seule fois, et pas de nouveau
-  // après un échec. Échec publié sur load{{Entite}}SavedFiltersFailedOut { reason }.
+  // après un échec. Échec publié sur load{{Entite}}SavedFiltersFailedOut { reason, kind }.
   async load{{Entite}}SavedFilters(): Promise<void> {
     if (
       this.model.isLoad{{Entite}}SavedFiltersPending() ||
@@ -280,19 +283,20 @@ export class NavigationController
     this.model.setLoad{{Entite}}SavedFiltersPending(true)
     this.model.setLoad{{Entite}}SavedFiltersError(null)
     let result: readonly {{Entite}}SavedFilterEntry[] | null = null
-    let failure: string | null = null
+    let failure: ApiError | null = null
     try {
       result = await {{entite}}FilterApi.get{{Entite}}SavedFilters()
     } catch (caught) {
-      failure = reasonOf(caught)
+      failure = failureOf(caught)
     } finally {
       this.model.setLoad{{Entite}}SavedFiltersPending(false)
     }
 
     if (failure !== null) {
-      this.model.setLoad{{Entite}}SavedFiltersError(failure)
+      this.model.setLoad{{Entite}}SavedFiltersError(failure.message)
       const failedMessage: Load{{Entite}}SavedFiltersFailedEventMessage = {
-        reason: failure,
+        reason: failure.message,
+        kind: failure.kind,
       }
       eventBus.publish(load{{Entite}}SavedFiltersFailedOut, failedMessage, chain)
       return
@@ -433,15 +437,4 @@ function isSame{{Entite}}Route(requested: {{Entite}}Route, shown: {{Entite}}Rout
   )
 }
 {{/entitesDuDomaine}}
-{{#aRecherches}}
-
-// La raison d'un échec, lisible par l'utilisateur. `caught` est de type `unknown`
-// (JavaScript permet de lancer n'importe quoi).
-function reasonOf(caught: unknown): string {
-  if (caught instanceof Error) {
-    return caught.message
-  }
-  return String(caught)
-}
-{{/aRecherches}}
 {{/aEntites}}

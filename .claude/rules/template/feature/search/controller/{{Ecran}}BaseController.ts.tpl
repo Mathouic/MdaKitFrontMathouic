@@ -5,6 +5,7 @@
 {{! Les messages de validation sont écrits en place (pas de constante de module) : une constante inutilisée, faute de critère nombre ou date, serait refusée par noUnusedLocals. }}
 import { eventBus } from '@platform/core/bus/EventBus'
 import type { EventChain } from '@platform/core/bus/EventChain'
+import { failureOf, type ApiError } from '../api/ApiError'
 import * as {{entite}}Api from '../api/{{entite}}Api'
 import type { SetFilterIdIn } from '../contracts/in/SetFilterIdIn'
 {{#referencesDistinctes}}
@@ -65,7 +66,7 @@ export abstract class {{Ecran}}BaseController implements SetFilterIdIn {
 
   // load (sans stéréotype) : chargement du filtre enregistré montré, appelé par la vue.
   // Asynchrone : dépend de {{entite}}Api.get{{Entite}}Filter(filterId), filterId étant lu dans le
-  // modèle (R2) ; sans effet sans filtre. Échec publié sur loadFailedOut { reason }.
+  // modèle (R2) ; sans effet sans filtre. Échec publié sur loadFailedOut { reason, kind }.
   // Réponse périmée (filtre ou demande changés pendant l'attente) : ignorée. La garde
   // « déjà chargé » est écrite à la main.
   async load(): Promise<void> {
@@ -83,11 +84,11 @@ export abstract class {{Ecran}}BaseController implements SetFilterIdIn {
     this.model.setLoadPending(true)
     this.model.setLoadError(null)
     let result: {{Entite}}SavedFilter | null = null
-    let failure: string | null = null
+    let failure: ApiError | null = null
     try {
       result = await {{entite}}Api.get{{Entite}}Filter(filterId)
     } catch (caught) {
-      failure = reasonOf(caught)
+      failure = failureOf(caught)
     } finally {
       this.model.setLoadPending(false)
     }
@@ -99,9 +100,10 @@ export abstract class {{Ecran}}BaseController implements SetFilterIdIn {
     }
 
     if (failure !== null) {
-      this.model.setLoadError(failure)
+      this.model.setLoadError(failure.message)
       const failedMessage: LoadFailedEventMessage = {
-        reason: failure,
+        reason: failure.message,
+        kind: failure.kind,
       }
       eventBus.publish(loadFailedOut, failedMessage, chain)
       return
@@ -239,7 +241,7 @@ export abstract class {{Ecran}}BaseController implements SetFilterIdIn {
   // sans appel ni publication. Asynchrone : dépend de
   // {{entite}}Api.save{{Entite}}Filter(filterName, criteria), le nom étant lu dans le modèle (R2).
   // Succès : saveFilterOut { {{entite}}SavedFilter } (R3) ; échec : saveFilterFailedOut
-  // { reason }. Une écriture : sa réponse n'est jamais ignorée.
+  // { reason, kind }. Une écriture : sa réponse n'est jamais ignorée.
   /**@stereotype Out */
   async saveFilter(): Promise<void> {
     if (this.model.isSaveFilterPending()) {
@@ -263,19 +265,34 @@ export abstract class {{Ecran}}BaseController implements SetFilterIdIn {
     this.model.setSaveFilterPending(true)
     this.model.setSaveFilterError(null)
     let result: {{Entite}}SavedFilter | null = null
-    let failure: string | null = null
+    let failure: ApiError | null = null
     try {
       result = await {{entite}}Api.save{{Entite}}Filter(filterName, criteria)
     } catch (caught) {
-      failure = reasonOf(caught)
+      failure = failureOf(caught)
     } finally {
       this.model.setSaveFilterPending(false)
     }
 
     if (failure !== null) {
-      this.model.setSaveFilterError(failure)
+      // Demande refusée par le serveur (400, 13-exceptions section 5.3) : l'erreur du nom
+      // (clé `name`) est rangée sous le champ « Nom du filtre » ; les autres (critères
+      // `criteria[<rang>]`…) rejoignent la raison, près du bouton. Hors d'un refus,
+      // fieldErrors est vide.
+      let reason = failure.message
+      for (const [field, fieldReason] of Object.entries(failure.fieldErrors)) {
+        switch (field) {
+          case 'name':
+            this.model.setFilterNameError(fieldReason)
+            break
+          default:
+            reason = reason + ' ' + fieldReason
+        }
+      }
+      this.model.setSaveFilterError(reason)
       const failedMessage: SaveFilterFailedEventMessage = {
-        reason: failure,
+        reason: reason,
+        kind: failure.kind,
       }
       eventBus.publish(saveFilterFailedOut, failedMessage, chain)
       return
@@ -300,7 +317,7 @@ export abstract class {{Ecran}}BaseController implements SetFilterIdIn {
   // load{{Reference}}Options (sans stéréotype) : chargement des options des combobox de
   // recherche {{Reference}}, appelé par la vue. Asynchrone : dépend de
   // {{entite}}Api.get{{Reference}}Options() (GET /api/{{references}}), sans argument lu dans le modèle.
-  // Échec publié sur load{{Reference}}OptionsFailedOut { reason }. La garde « déjà chargées »
+  // Échec publié sur load{{Reference}}OptionsFailedOut { reason, kind }. La garde « déjà chargées »
   // est écrite à la main.
   async load{{Reference}}Options(): Promise<void> {
     if (this.model.isLoad{{Reference}}OptionsPending()) {
@@ -311,19 +328,20 @@ export abstract class {{Ecran}}BaseController implements SetFilterIdIn {
     this.model.setLoad{{Reference}}OptionsPending(true)
     this.model.setLoad{{Reference}}OptionsError(null)
     let result: readonly {{Reference}}Option[] | null = null
-    let failure: string | null = null
+    let failure: ApiError | null = null
     try {
       result = await {{entite}}Api.get{{Reference}}Options()
     } catch (caught) {
-      failure = reasonOf(caught)
+      failure = failureOf(caught)
     } finally {
       this.model.setLoad{{Reference}}OptionsPending(false)
     }
 
     if (failure !== null) {
-      this.model.setLoad{{Reference}}OptionsError(failure)
+      this.model.setLoad{{Reference}}OptionsError(failure.message)
       const failedMessage: Load{{Reference}}OptionsFailedEventMessage = {
-        reason: failure,
+        reason: failure.message,
+        kind: failure.kind,
       }
       eventBus.publish(load{{Reference}}OptionsFailedOut, failedMessage, chain)
       return
@@ -456,13 +474,4 @@ export abstract class {{Ecran}}BaseController implements SetFilterIdIn {
     }
     return criteria
   }
-}
-
-// La raison d'un échec, lisible par l'utilisateur. `caught` est de type `unknown`
-// (JavaScript permet de lancer n'importe quoi).
-function reasonOf(caught: unknown): string {
-  if (caught instanceof Error) {
-    return caught.message
-  }
-  return String(caught)
 }

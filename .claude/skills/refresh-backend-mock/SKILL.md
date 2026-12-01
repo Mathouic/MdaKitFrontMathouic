@@ -128,8 +128,13 @@ que si l'écran qui l'utilise existe (`02-pim-vers-code.md`, §3.1) :
   les multiplicités de sa classe. Un champ inconnu est ignoré. Réponse `400` :
   `{ "message": "<phrase en français>", "errors": { "<champ>": "<raison>" } }`.
 - **Erreurs** : `404` `{ "message": "… introuvable." }` ; méthode ou chemin inconnus :
-  `404` `{ "message": "Route inconnue : <méthode> <chemin>" }` ; corps illisible : `400`.
-  Le front n'affiche que le statut (`send` des proxys) : le message sert au journal.
+  `404` `{ "message": "Route inconnue : <méthode> <chemin>" }` ; corps illisible : `400` ;
+  toute autre exception (défaut du mock) : `500 { "message": "Erreur interne.",
+  "errorId": "<identifiant>" }`, journalisée avec sa pile. **Un seul corps d'erreur**,
+  `{ message, errors?, errorId? }`, celui de la production (`13-exceptions.md`,
+  section 4.2) ; le mock réalise tout le contrat et ne rend jamais de `501`. Le front lit le
+  statut (sa catégorie), `errors` (sous les champs) et `errorId` ; `message` sert au
+  journal.
 - **Critères** (`08-vue-search.md`, section 2) : un texte est comparé **sans tenir compte
   de la casse** (`contains`, `startsWith`, `endsWith`, `equals`) ; un nombre par sa valeur
   (`Long` ou `Double`) ; une date (chaîne `AAAA-MM-JJ`) par ordre des chaînes ; un booléen
@@ -214,7 +219,9 @@ main, sont signalés comme orphelins ; `data/*.json` est repris tel quel.
   (`HttpMessageNotReadableException`) → `400` ; route ou méthode inconnues
   (`NoResourceFoundException`, `NoHandlerFoundException`,
   `HttpRequestMethodNotSupportedException`) → `404 { message: "Route inconnue : <méthode>
-  <chemin>" }`.
+  <chemin>" }` ; toute autre exception → `500 { message: "Erreur interne.", errorId }`
+  (`errorId` : 8 caractères d'un UUID aléatoire, écrit dans la ligne
+  `[mock] erreur interne <errorId>` avec la pile).
 - **`MockStartupLog`** (`ApplicationReadyEvent`) : `[mock] à l'écoute sur
   http://localhost:<port>` et la liste des routes.
 - **`Collection<T>`** : une collection en mémoire, `synchronized` ; nouvel identifiant :

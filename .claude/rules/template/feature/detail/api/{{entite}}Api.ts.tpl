@@ -11,6 +11,7 @@
 // COPIE par fonctionnalité.
 // Module de fonctions, importé par espace de noms (`import * as {{entite}}Api`).
 import type { {{Entite}} } from '../model/{{Entite}}'
+import { errorOf, unreachableError } from './ApiError'
 
 // Adresse de l'API : lue dans la configuration de Vite (.env de l'APPLICATION qui
 // assemble la fonctionnalité, ou .env.local), jamais écrite ici.
@@ -40,9 +41,10 @@ function {{entite}}Endpoint({{entite}}Id: string) {
   return apiEndpoint({{entites}}Path + '/' + encodeURIComponent({{entite}}Id))
 }
 
-// Envoie une requête HTTP à l'API et renvoie sa réponse, ou lance une erreur :
-// « Le serveur ne répond pas. » quand aucune réponse n'arrive (serveur arrêté, CORS),
-// « Le serveur a répondu par une erreur (code). » pour un code hors de 200 à 299.
+// Envoie une requête HTTP à l'API et renvoie sa réponse, ou lance un ApiError
+// (13-exceptions, section 5) : unreachableError() quand aucune réponse n'arrive (serveur
+// arrêté, CORS) ; errorOf(response) pour un code hors de 200 à 299 (catégorie par famille
+// de statut, erreurs par champ, référence d'une panne), lu dans le corps d'erreur.
 async function send(url: string, method: string): Promise<Response> {
   console.log(`[api] ${method} ${url}`)
 
@@ -51,12 +53,11 @@ async function send(url: string, method: string): Promise<Response> {
     response = await fetch(url, { method: method })
   } catch {
     console.log('[api] réponse : aucune')
-    throw new Error('Le serveur ne répond pas.')
+    throw unreachableError()
   }
 
   if (!response.ok) {
-    console.log(`[api] réponse : erreur ${response.status}`)
-    throw new Error(`Le serveur a répondu par une erreur (${response.status}).`)
+    throw await errorOf(response)
   }
   return response
 }

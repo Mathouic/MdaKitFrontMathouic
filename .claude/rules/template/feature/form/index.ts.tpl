@@ -27,3 +27,6 @@ export type { {{Partie}} } from './model/{{Partie}}'
 {{#cartouches}}
 export type { {{Partie}} } from './model/{{Partie}}'
 {{/cartouches}}
+
+// La catégorie d'échec, transportée par les canaux d'échec (13-exceptions).
+export type { FailureKind } from './model/FailureKind'

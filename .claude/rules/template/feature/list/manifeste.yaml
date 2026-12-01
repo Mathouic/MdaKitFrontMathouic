@@ -112,6 +112,18 @@ fichiers:
     regime: genere
     condition: toujours
     repetition: aucune
+  # Échec d'un appel au serveur (13-exceptions, section 5) : l'erreur d'API et sa
+  # classification, et la catégorie d'échec transportée par les canaux d'échec.
+  - gabarit: api/ApiError.ts.tpl
+    sortie: src/features/{{Ecran}}/api/ApiError.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: model/FailureKind.ts.tpl
+    sortie: src/features/{{Ecran}}/model/FailureKind.ts
+    regime: genere
+    condition: toujours
+    repetition: aucune
   - gabarit: api/{{entite}}Api.ts.tpl
     sortie: src/features/{{Ecran}}/api/{{entite}}Api.ts
     regime: main

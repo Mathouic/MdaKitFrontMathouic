@@ -7,6 +7,7 @@
 {{! VITE_CATALOG_API_URL : nom fixé par src/env.d.ts du projet (refresh-front), le même pour tous les domaines ; ce n'est pas le nom du domaine. }}
 {{! Une accolade ouvrante suivie d'une balise en est séparée par une espace : collées, elles feraient une triple moustache. }}
 import type { {{Entite}}SavedFilterEntry } from '../model/{{Entite}}SavedFilterEntry'
+import { errorOf, unreachableError } from './ApiError'
 
 // Adresse de l'API : lue dans la configuration de Vite (.env de l'application), jamais
 // écrite ici.
@@ -30,9 +31,10 @@ function apiEndpoint(path: string) {
   return baseUrl + path
 }
 
-// Envoie une requête HTTP à l'API et renvoie sa réponse, ou lance une erreur :
-// « Le serveur ne répond pas. » quand aucune réponse n'arrive (serveur arrêté, CORS),
-// « Le serveur a répondu par une erreur (code). » pour un code hors de 200 à 299.
+// Envoie une requête HTTP à l'API et renvoie sa réponse, ou lance un ApiError
+// (13-exceptions, section 5) : unreachableError() quand aucune réponse n'arrive (serveur
+// arrêté, CORS) ; errorOf(response) pour un code hors de 200 à 299 (catégorie par famille
+// de statut, erreurs par champ, référence d'une panne), lu dans le corps d'erreur.
 async function send(url: string, method: string): Promise<Response> {
   console.log(`[api] ${method} ${url}`)
 
@@ -41,12 +43,11 @@ async function send(url: string, method: string): Promise<Response> {
     response = await fetch(url, { method: method })
   } catch {
     console.log('[api] réponse : aucune')
-    throw new Error('Le serveur ne répond pas.')
+    throw unreachableError()
   }
 
   if (!response.ok) {
-    console.log(`[api] réponse : erreur ${response.status}`)
-    throw new Error(`Le serveur a répondu par une erreur (${response.status}).`)
+    throw await errorOf(response)
   }
   return response
 }

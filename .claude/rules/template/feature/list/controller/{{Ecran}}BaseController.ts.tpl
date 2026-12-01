@@ -13,6 +13,7 @@
 // va dans {{Ecran}}Controller.ts, qui en hérite (Generation Gap, skill refresh-front).
 import { eventBus } from '@platform/core/bus/EventBus'
 import type { EventChain } from '@platform/core/bus/EventChain'
+import { failureOf, type ApiError } from '../api/ApiError'
 import type { {{Entite}}PageDto } from '../api/{{Entite}}PageDto'
 import * as {{entite}}Api from '../api/{{entite}}Api'
 {{#aDetailOuForm}}
@@ -211,7 +212,7 @@ export abstract class {{Ecran}}BaseController implements SetPageIn{{#aSearch}}, 
 
 {{/aSearch}}
   // load (sans stéréotype) : chargement de la page courante, appelé par la vue. Un succès
-  // ne publie rien ; son échec est publié sur loadFailedOut { reason }.
+  // ne publie rien ; son échec est publié sur loadFailedOut { reason, kind }.
 {{^aSearch}}
   // Asynchrone : dépend de {{entite}}Api.get{{Entite}}Page(page, pageSize), les deux valeurs
   // étant lues dans le modèle (R2). Réponse périmée (page, taille ou demande changée
@@ -243,7 +244,7 @@ export abstract class {{Ecran}}BaseController implements SetPageIn{{#aSearch}}, 
     this.model.setLoadPending(true)
     this.model.setLoadError(null)
     let result: {{Entite}}PageDto | null = null
-    let failure: string | null = null
+    let failure: ApiError | null = null
     try {
 {{^aSearch}}
       result = await {{entite}}Api.get{{Entite}}Page(page, pageSize)
@@ -252,7 +253,7 @@ export abstract class {{Ecran}}BaseController implements SetPageIn{{#aSearch}}, 
       result = await {{entite}}Api.get{{Entite}}Page(page, pageSize, filterId, criteria)
 {{/aSearch}}
     } catch (caught) {
-      failure = reasonOf(caught)
+      failure = failureOf(caught)
     } finally {
       this.model.setLoadPending(false)
     }
@@ -276,9 +277,10 @@ export abstract class {{Ecran}}BaseController implements SetPageIn{{#aSearch}}, 
     }
 
     if (failure !== null) {
-      this.model.setLoadError(failure)
+      this.model.setLoadError(failure.message)
       const failedMessage: LoadFailedEventMessage = {
-        reason: failure,
+        reason: failure.message,
+        kind: failure.kind,
       }
       eventBus.publish(loadFailedOut, failedMessage, chain)
       return
@@ -301,13 +303,4 @@ export abstract class {{Ecran}}BaseController implements SetPageIn{{#aSearch}}, 
     this.model.setLoadError(null)
     this.model.setLoaded(false)
   }
-}
-
-// La raison d'un échec, lisible par l'utilisateur. `caught` est de type `unknown`
-// (JavaScript permet de lancer n'importe quoi).
-function reasonOf(caught: unknown): string {
-  if (caught instanceof Error) {
-    return caught.message
-  }
-  return String(caught)
 }

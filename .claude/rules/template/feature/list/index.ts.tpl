@@ -36,3 +36,6 @@ export { loadFailedOut, type LoadFailedEventMessage } from './contracts/out/load
 export type { {{Entite}}Criterion, {{Entite}}CriterionValue } from './model/{{Entite}}Criterion'
 export type { {{Entite}}Operator } from './model/{{Entite}}Operator'
 {{/aSearch}}
+
+// La catégorie d'échec, transportée par les canaux d'échec (13-exceptions).
+export type { FailureKind } from './model/FailureKind'

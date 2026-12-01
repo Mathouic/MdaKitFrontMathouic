@@ -100,6 +100,16 @@ fichiers:
     repetition: entitesDuDomaine
 
   # --- Navigation : filtres enregistrés, avec une recherche (08-vue-search, section 7) ---
+  - gabarit: navigation/api/ApiError.ts.tpl
+    sortie: demo/navigation/api/ApiError.ts
+    regime: genere
+    condition: aRecherches
+    repetition: aucune
+  - gabarit: navigation/model/FailureKind.ts.tpl
+    sortie: demo/navigation/model/FailureKind.ts
+    regime: genere
+    condition: aRecherches
+    repetition: aucune
   - gabarit: navigation/model/{{Entite}}SavedFilterEntry.ts.tpl
     sortie: demo/navigation/model/{{Entite}}SavedFilterEntry.ts
     regime: genere

@@ -13,6 +13,7 @@
 {{#aSearch}}
 import type { {{Entite}}Criterion } from '../model/{{Entite}}Criterion'
 {{/aSearch}}
+import { errorOf, unreachableError } from './ApiError'
 import type { {{Entite}}PageDto } from './{{Entite}}PageDto'
 
 // Adresse de l'API : lue dans la configuration de Vite (.env de l'APPLICATION qui
@@ -37,9 +38,10 @@ function apiEndpoint(path: string) {
   return baseUrl + path
 }
 
-// Envoie une requête HTTP à l'API et renvoie sa réponse, ou lance une erreur :
-// « Le serveur ne répond pas. » quand aucune réponse n'arrive (serveur arrêté, CORS),
-// « Le serveur a répondu par une erreur (code). » pour un code hors de 200 à 299.
+// Envoie une requête HTTP à l'API et renvoie sa réponse, ou lance un ApiError
+// (13-exceptions, section 5) : unreachableError() quand aucune réponse n'arrive (serveur
+// arrêté, CORS) ; errorOf(response) pour un code hors de 200 à 299 (catégorie par famille
+// de statut, erreurs par champ, référence d'une panne), lu dans le corps d'erreur.
 {{#aSearch}}
 // `body` (facultatif) : un objet, envoyé en JSON.
 {{/aSearch}}
@@ -64,12 +66,11 @@ async function send(url: string, method: string{{#aSearch}}, body?: object{{/aSe
 {{/aSearch}}
   } catch {
     console.log('[api] réponse : aucune')
-    throw new Error('Le serveur ne répond pas.')
+    throw unreachableError()
   }
 
   if (!response.ok) {
-    console.log(`[api] réponse : erreur ${response.status}`)
-    throw new Error(`Le serveur a répondu par une erreur (${response.status}).`)
+    throw await errorOf(response)
   }
   return response
 }

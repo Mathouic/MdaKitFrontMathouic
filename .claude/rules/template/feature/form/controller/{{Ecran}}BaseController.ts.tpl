@@ -4,6 +4,7 @@
 {{! Une accolade ouvrante suivie d'une balise en est séparée par une espace : collées, elles feraient une triple moustache. }}
 import { eventBus } from '@platform/core/bus/EventBus'
 import type { EventChain } from '@platform/core/bus/EventChain'
+import { failureOf, type ApiError } from '../api/ApiError'
 import * as {{entite}}Api from '../api/{{entite}}Api'
 import type { Set{{Entite}}IdIn } from '../contracts/in/Set{{Entite}}IdIn'
 import { cancelOut, type CancelEventMessage } from '../contracts/out/cancelOut'
@@ -68,7 +69,7 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
   // load (sans stéréotype) : chargement de l'occurrence à modifier, appelé par la vue.
   // Asynchrone : dépend de {{entite}}Api.get{{Entite}}({{entite}}Id), {{entite}}Id étant lu dans le
   // modèle (R2) ; sans effet pour une création. Échec publié sur loadFailedOut
-  // { reason }. Réponse périmée (occurrence ou demande changée pendant l'attente) :
+  // { reason, kind }. Réponse périmée (occurrence ou demande changée pendant l'attente) :
   // ignorée. La garde « déjà chargée » est écrite à la main.
   async load(): Promise<void> {
     if (this.model.isLoadPending()) {
@@ -85,11 +86,11 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
     this.model.setLoadPending(true)
     this.model.setLoadError(null)
     let result: {{Entite}} | null = null
-    let failure: string | null = null
+    let failure: ApiError | null = null
     try {
       result = await {{entite}}Api.get{{Entite}}({{entite}}Id)
     } catch (caught) {
-      failure = reasonOf(caught)
+      failure = failureOf(caught)
     } finally {
       this.model.setLoadPending(false)
     }
@@ -101,9 +102,10 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
     }
 
     if (failure !== null) {
-      this.model.setLoadError(failure)
+      this.model.setLoadError(failure.message)
       const failedMessage: LoadFailedEventMessage = {
-        reason: failure,
+        reason: failure.message,
+        kind: failure.kind,
       }
       eventBus.publish(loadFailedOut, failedMessage, chain)
       return
@@ -174,8 +176,8 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
   // Asynchrone : dépend de {{entite}}Api.save{{Entite}}({{entite}}Id{{#affiches}}, {{nom}}{{/affiches}}{{#combobox}}, {{role}}Id{{/combobox}}{{#listesEditables}}, {{role}}{{/listesEditables}}{{#cartouches}}, {{role}}{{/cartouches}}), les
   // valeurs étant lues dans le modèle (R2) ; un seul POST, l'identité dans le corps (null :
   // création). Succès :
-  // saveOut { {{entite}} } (R3) ; échec : saveFailedOut { reason }. Une écriture : sa réponse
-  // n'est jamais ignorée.
+  // saveOut { {{entite}} } (R3) ; échec : saveFailedOut { reason, kind }, les erreurs du
+  // serveur rangées sous leurs champs. Une écriture : sa réponse n'est jamais ignorée.
   /**@stereotype Out */
   async save(): Promise<void> {
     if (this.model.isSavePending()) {
@@ -297,19 +299,56 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
     this.model.setSavePending(true)
     this.model.setSaveError(null)
     let result: {{Entite}} | null = null
-    let failure: string | null = null
+    let failure: ApiError | null = null
     try {
       result = await {{entite}}Api.save{{Entite}}({{entite}}Id{{#affiches}}, {{nom}}{{/affiches}}{{#combobox}}, {{role}}Id{{/combobox}}{{#listesEditables}}, {{role}}{{/listesEditables}}{{#cartouches}}, {{role}}{{/cartouches}})
     } catch (caught) {
-      failure = reasonOf(caught)
+      failure = failureOf(caught)
     } finally {
       this.model.setSavePending(false)
     }
 
     if (failure !== null) {
-      this.model.setSaveError(failure)
+      // Demande refusée par le serveur (400, 13-exceptions section 5.3) : une erreur dont la
+      // clé désigne un champ validé est rangée sous ce champ, comme la validation locale ;
+      // les autres rejoignent la raison, près du bouton. Hors d'un refus, fieldErrors est vide.
+      let reason = failure.message
+      for (const [field, fieldReason] of Object.entries(failure.fieldErrors)) {
+        switch (field) {
+{{#affiches}}
+{{#obligatoire}}
+{{^booleen}}
+          case '{{nom}}':
+            this.model.set{{Nom}}Error(fieldReason)
+            break
+{{/booleen}}
+{{/obligatoire}}
+{{/affiches}}
+{{#combobox}}
+{{#obligatoire}}
+          case '{{role}}Id':
+            this.model.set{{Role}}IdError(fieldReason)
+            break
+{{/obligatoire}}
+{{/combobox}}
+{{#cartouches}}
+{{#obligatoires}}
+{{^booleen}}
+          case '{{role}}.{{nom}}':
+            this.model.set{{Role}}{{Nom}}Error(fieldReason)
+            this.model.set{{Role}}Expanded(true)
+            break
+{{/booleen}}
+{{/obligatoires}}
+{{/cartouches}}
+          default:
+            reason = reason + ' ' + fieldReason
+        }
+      }
+      this.model.setSaveError(reason)
       const failedMessage: SaveFailedEventMessage = {
-        reason: failure,
+        reason: reason,
+        kind: failure.kind,
       }
       eventBus.publish(saveFailedOut, failedMessage, chain)
       return
@@ -350,7 +389,7 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
   // load{{Reference}}Options (sans stéréotype) : chargement des options des combobox de
   // référence {{Reference}}, appelé par la vue. Asynchrone : dépend de
   // {{entite}}Api.get{{Reference}}Options() (GET /api/{{references}}), sans argument lu dans le modèle.
-  // Échec publié sur load{{Reference}}OptionsFailedOut { reason }. La garde « déjà chargées »
+  // Échec publié sur load{{Reference}}OptionsFailedOut { reason, kind }. La garde « déjà chargées »
   // est écrite à la main.
   async load{{Reference}}Options(): Promise<void> {
     if (this.model.isLoad{{Reference}}OptionsPending()) {
@@ -361,19 +400,20 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
     this.model.setLoad{{Reference}}OptionsPending(true)
     this.model.setLoad{{Reference}}OptionsError(null)
     let result: readonly {{Reference}}Option[] | null = null
-    let failure: string | null = null
+    let failure: ApiError | null = null
     try {
       result = await {{entite}}Api.get{{Reference}}Options()
     } catch (caught) {
-      failure = reasonOf(caught)
+      failure = failureOf(caught)
     } finally {
       this.model.setLoad{{Reference}}OptionsPending(false)
     }
 
     if (failure !== null) {
-      this.model.setLoad{{Reference}}OptionsError(failure)
+      this.model.setLoad{{Reference}}OptionsError(failure.message)
       const failedMessage: Load{{Reference}}OptionsFailedEventMessage = {
-        reason: failure,
+        reason: failure.message,
+        kind: failure.kind,
       }
       eventBus.publish(load{{Reference}}OptionsFailedOut, failedMessage, chain)
       return
@@ -573,13 +613,4 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
     this.model.setLoadError(null)
     this.model.setLoaded(false)
   }
-}
-
-// La raison d'un échec, lisible par l'utilisateur. `caught` est de type `unknown`
-// (JavaScript permet de lancer n'importe quoi).
-function reasonOf(caught: unknown): string {
-  if (caught instanceof Error) {
-    return caught.message
-  }
-  return String(caught)
 }

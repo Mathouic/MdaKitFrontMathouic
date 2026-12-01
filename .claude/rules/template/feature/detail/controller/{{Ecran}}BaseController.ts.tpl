@@ -8,6 +8,7 @@
 // va dans {{Ecran}}Controller.ts, qui en hérite (Generation Gap, skill refresh-front).
 import { eventBus } from '@platform/core/bus/EventBus'
 import type { EventChain } from '@platform/core/bus/EventChain'
+import { failureOf, type ApiError } from '../api/ApiError'
 import * as {{entite}}Api from '../api/{{entite}}Api'
 import type { Set{{Entite}}IdIn } from '../contracts/in/Set{{Entite}}IdIn'
 import {
@@ -74,7 +75,7 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
 {{/aForm}}
   // delete{{Entite}} (<<Out>>) : bouton « Supprimer ». Asynchrone : dépend de
   // {{entite}}Api.delete{{Entite}}. Succès : delete{{Entite}}Out { {{entite}}Id } ; échec :
-  // delete{{Entite}}FailedOut { {{entite}}Id, reason }. Une écriture : sa réponse n'est jamais
+  // delete{{Entite}}FailedOut { {{entite}}Id, reason, kind }. Une écriture : sa réponse n'est jamais
   // ignorée (le serveur a agi).
   /**@stereotype Out */
   async delete{{Entite}}({{entite}}Id: string): Promise<void> {
@@ -85,20 +86,21 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
     console.log(`[controller] delete{{Entite}} : ${ {{entite}}Id }`)
     this.model.setDelete{{Entite}}Pending(true)
     this.model.setDelete{{Entite}}Error(null)
-    let failure: string | null = null
+    let failure: ApiError | null = null
     try {
       await {{entite}}Api.delete{{Entite}}({{entite}}Id)
     } catch (caught) {
-      failure = reasonOf(caught)
+      failure = failureOf(caught)
     } finally {
       this.model.setDelete{{Entite}}Pending(false)
     }
 
     if (failure !== null) {
-      this.model.setDelete{{Entite}}Error(failure)
+      this.model.setDelete{{Entite}}Error(failure.message)
       const failedMessage: Delete{{Entite}}FailedEventMessage = {
         {{entite}}Id: {{entite}}Id,
-        reason: failure,
+        reason: failure.message,
+        kind: failure.kind,
       }
       eventBus.publish(delete{{Entite}}FailedOut, failedMessage, chain)
       return
@@ -117,7 +119,7 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
 
   // load (sans stéréotype) : chargement de la fiche, appelé par la vue. Asynchrone :
   // dépend de {{entite}}Api.get{{Entite}}({{entite}}Id), {{entite}}Id étant lu dans le modèle (R2).
-  // Échec publié sur loadFailedOut { reason }. Réponse périmée (occurrence ou demande
+  // Échec publié sur loadFailedOut { reason, kind }. Réponse périmée (occurrence ou demande
   // changée pendant l'attente) : ignorée. La garde « déjà chargée » est écrite à la main.
   async load(): Promise<void> {
     if (this.model.isLoadPending()) {
@@ -134,11 +136,11 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
     this.model.setLoadPending(true)
     this.model.setLoadError(null)
     let result: {{Entite}} | null = null
-    let failure: string | null = null
+    let failure: ApiError | null = null
     try {
       result = await {{entite}}Api.get{{Entite}}({{entite}}Id)
     } catch (caught) {
-      failure = reasonOf(caught)
+      failure = failureOf(caught)
     } finally {
       this.model.setLoadPending(false)
     }
@@ -150,9 +152,10 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
     }
 
     if (failure !== null) {
-      this.model.setLoadError(failure)
+      this.model.setLoadError(failure.message)
       const failedMessage: LoadFailedEventMessage = {
-        reason: failure,
+        reason: failure.message,
+        kind: failure.kind,
       }
       eventBus.publish(loadFailedOut, failedMessage, chain)
       return
@@ -175,13 +178,4 @@ export abstract class {{Ecran}}BaseController implements Set{{Entite}}IdIn {
     this.model.setLoadError(null)
     this.model.setLoaded(false)
   }
-}
-
-// La raison d'un échec, lisible par l'utilisateur. `caught` est de type `unknown`
-// (JavaScript permet de lancer n'importe quoi).
-function reasonOf(caught: unknown): string {
-  if (caught instanceof Error) {
-    return caught.message
-  }
-  return String(caught)
 }

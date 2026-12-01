@@ -26,3 +26,6 @@ export {
 export type { {{Entite}}Criterion, {{Entite}}CriterionValue } from './model/{{Entite}}Criterion'
 export type { {{Entite}}Operator } from './model/{{Entite}}Operator'
 export type { {{Entite}}SavedFilter } from './model/{{Entite}}SavedFilter'
+
+// La catégorie d'échec, transportée par les canaux d'échec (13-exceptions).
+export type { FailureKind } from './model/FailureKind'
