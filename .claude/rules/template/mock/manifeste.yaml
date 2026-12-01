@@ -1,0 +1,46 @@
+# Gabarits du module service-mock du serveur d'un domaine : le mock, I<X>Service réalisé en
+# mémoire pour tester le front (09-architecture-api-bff, section 10 ; section 17 pour les
+# variables) ; skill refresh-backend-mock, qui applique aussi template/backend/ tel quel. `sortie`
+# est relative au projet du serveur (<generation.backend>/<domaine>-backend).
+#
+# Le jeu de données (service-mock/data/<ressources>.json, <ressources>-filtres.json) n'a pas de
+# gabarit : écrit à la main, il est produit complet à sa première création par le skill
+# (refresh-backend-mock, section 4.2).
+#
+# Une `condition` d'un fichier répété est évaluée pour chaque élément de la répétition.
+fichiers:
+  - gabarit: service-mock.pom.xml.tpl
+    sortie: service-mock/pom.xml
+    regime: main
+    condition: toujours
+    repetition: aucune
+  - gabarit: MockDataReader.java.tpl
+    sortie: service-mock/src/main/java/{{dossierMock}}/MockDataReader.java
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: MockCollection.java.tpl
+    sortie: service-mock/src/main/java/{{dossierMock}}/MockCollection.java
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: MockStore.java.tpl
+    sortie: service-mock/src/main/java/{{dossierMock}}/MockStore.java
+    regime: genere
+    condition: toujours
+    repetition: aucune
+  - gabarit: "{{Ressource}}Record.java.tpl"
+    sortie: service-mock/src/main/java/{{dossierMock}}/{{Ressource}}Record.java
+    regime: genere
+    condition: toujours
+    repetition: ressourcesMock
+  - gabarit: "{{Ressource}}ServiceMock.java.tpl"
+    sortie: service-mock/src/main/java/{{dossierMock}}/{{Ressource}}ServiceMock.java
+    regime: genere
+    condition: toujours
+    repetition: ressourcesMock
+  - gabarit: "{{Ressource}}MockSearchFilter.java.tpl"
+    sortie: service-mock/src/main/java/{{dossierMock}}/{{Ressource}}MockSearchFilter.java
+    regime: genere
+    condition: aSearch
+    repetition: ressourcesMock

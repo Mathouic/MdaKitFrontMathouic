@@ -4,7 +4,7 @@
     {
       "name": "backend-mock",
       "runtimeExecutable": "mvn",
-      "runtimeArgs": ["-f", "C:/TrainingOrchestra/00-Architecture/CatalogFrontMda_Lab-1/mock-api/pom.xml", "spring-boot:run"],
+      "runtimeArgs": ["-f", "C:/TrainingOrchestra/00-Architecture/CatalogFrontMda_Lab-1/catalog-backend/pom.xml", "-pl", "api", "spring-boot:run"],
       "port": 8080
     },
     {

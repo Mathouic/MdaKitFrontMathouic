@@ -8,14 +8,21 @@ Le serveur du domaine {{Domaine}} : l'API exposée et la BLL de type BFF
 | Module | Contenu | Régime |
 |---|---|---|
 | `service` | Le contrat : `I<X>Service`, DTO, exceptions, validateurs de convention | Généré (skills `refresh-bll` et `refresh-backend-mock`), sauf `pom.xml` |
-| `service-mock` | Le mock, en mémoire (étape 4 bis : en commentaire dans `pom.xml`) | Skill `refresh-backend-mock` |
+| `service-mock` | Le mock, en mémoire, et son jeu de données (`data/`) | Généré (skill `refresh-backend-mock`), sauf `data/` et `pom.xml`, écrits à la main |
 | `service-dal` | La production : `<X>Service`, règles, mappers, sur la DAL `{{domaine}}-dal` | Généré, sauf `<X>Service`, `<X>ServiceBusinessRule` et `pom.xml`, écrits à la main |
 | `api` | Contrôleurs, `ApiErrors`, `ApiRequestLog`, application Spring Boot, configuration Spring IoC | Généré, sauf l'application, `config/`, `application.properties` et `pom.xml` |
 
-Le profil Spring choisit l'implémentation de chaque `I<X>Service` : `mock` (le mock, étape 4 bis) ou
+Le profil Spring choisit l'implémentation de chaque `I<X>Service` : `mock` (le mock, par défaut) ou
 `production` (le service sur la DAL).
 
 Construire : `mvn install` dans `{{domaine}}-dal`, puis `mvn install` ici.
+
+Lancer le mock (profil par défaut), sur le jeu de données `service-mock/data/` ; les écritures sont perdues
+au redémarrage ; `MOCK_DELAY_MS` retarde chaque réponse, `MOCK_DATA_DIR` désigne un autre jeu :
+
+```text
+mvn -pl api spring-boot:run
+```
 
 Lancer en production, sur la base PostgreSQL de `hibernate.properties` (projet `{{domaine}}-dal`) :
 

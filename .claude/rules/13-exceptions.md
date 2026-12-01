@@ -226,7 +226,8 @@ ProductForm.save ──▶ POST /api/products ──▶ ProductService.updatePro
 | `template/feature/*/index.ts.tpl`, `template/demo/navigation/index.ts.tpl` | `FailureKind` publié |
 
 **Fait dans le skill `refresh-backend-mock`** : corps unique (`MockErrors`, `500` avec
-`errorId`) ; aucun `501`.
+`errorId`) ; aucun `501`. Depuis l'étape 4 bis, le mock est le module `service-mock` du serveur :
+il lève les exceptions du service, et `ApiErrors` répond pour lui comme pour la production.
 
 **Vérifié** (2026-12-01, front et mock du laboratoire régénérés) : build du domaine
 réussi ; `404` d'une fiche → « Cette occurrence n'existe plus. » ; refus `400` (simulé dans

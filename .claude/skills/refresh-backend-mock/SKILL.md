@@ -1,355 +1,317 @@
 ---
 name: refresh-backend-mock
-description: Crée ou met à jour le backend mock du domaine décrit par le PIM, sans argument — le domaine est l'unique package <<Domain>> du PIM ; tout le reste vient de generation.conf (répertoire du mock, dossier du PIM, pluriels, adresse de l'API) : une application Spring Boot 4 (Maven, Java 21), point de départ du backend, qui sert les besoins d'API que le PIM fait naître (liste paginée, fiche, création, modification, suppression, options de combobox, données calculées par le serveur, recherche filtrée et filtres enregistrés), avec un jeu de données initial, en Generation Gap (fichiers générés réécrits, fichiers écrits à la main préservés). À utiliser quand l'utilisateur demande de générer, régénérer, rafraîchir ou mettre à jour le backend mock, le faux serveur ou l'API simulée du front, ou après un nouvel export XMI de Modelio.
+description: Crée ou met à jour le mock du serveur du domaine, le module service-mock de <domaine>-backend, sans argument — le domaine est l'unique package <<Domain>> du PIM front ; tout le reste vient de generation.conf (répertoire du serveur, PIM front, pluriels, adresse de l'API) : un <X>ServiceMock par ressource, qui réalise le contrat I<X>Service en mémoire pour tester le front sans la base (liste paginée, fiche, création, modification, suppression, options de combobox, données calculées par le serveur, recherche filtrée et filtres enregistrés), avec un jeu de données initial en JSON, et les modules partagés avec le serveur de production (service : contrat, DTO, exceptions, contrôles de convention ; api : contrôleurs, erreurs, configuration Spring du profil mock), en Generation Gap (fichiers générés réécrits, fichiers écrits à la main créés complets une fois puis préservés). À utiliser quand l'utilisateur demande de générer, régénérer, rafraîchir ou mettre à jour le mock, le backend mock, le faux serveur ou l'API simulée du front, ou après un nouvel export XMI de Modelio.
 ---
 
-# Rafraîchir le backend mock depuis le PIM
+# Rafraîchir le mock du serveur depuis le PIM
 
-Ce skill produit, dans le répertoire `backendMock` de `generation.conf`, un **backend
-mock** : une application **Spring Boot** (Maven, Java 21) qui répond aux requêtes que le
-front généré par `refresh-front` envoie, tant que l'API réelle n'existe pas. Il sert
-**exactement** les besoins d'API du PIM (`02-pim-vers-code.md`, section 8) : ni plus, ni
-moins. C'est le **point de départ** du backend : le code généré et le code écrit à la main
-sont séparés (section 4.1), pour que le projet puisse grandir sans perdre la génération.
+Ce skill produit, dans le projet Maven **`<domaine>-backend`** (`09-architecture-api-bff.md`), le
+module **`service-mock`** : un `<X>ServiceMock` par ressource, qui réalise le contrat
+`I<X>Service` **en mémoire**, uniquement pour tester le front (`09-architecture-api-bff.md`,
+section 10). Le front ne sait pas qui lui répond : l'API exposée (module `api`) est la même pour
+le mock et pour la production, et la configuration Spring IoC choisit l'implémentation par profil
+(`mock`, par défaut, ou `production`).
+
+Le skill applique aussi, **tels quels**, les gabarits partagés `template/backend/` (modules
+`service` et `api`) : `refresh-bll` les applique de même, et les deux skills produisent les mêmes
+fichiers. Le service de production (module `service-dal`) et le projet parent appartiennent à
+`refresh-bll`.
 
 | Règle | Rôle ici |
 |---|---|
-| `.claude/rules/01-profil.md` | Lecture et **validation** du PIM |
-| `.claude/rules/02-pim-vers-code.md` | Noms dérivés (§2), types (§2.1), **besoins d'API** (§8) |
-| `.claude/rules/05-vue-list.md`, `06-vue-detail.md`, `07-vue-form.md`, `08-vue-search.md` | Données des écrans : liste, fiche, formulaire et son niveau 2, recherche (opérateurs, critères, filtres enregistrés) |
-| `../refresh-front/SKILL.md` | Lecture de `generation.conf` (section 1), du PIM et sa validation (section 2), pluriels (section 3.1) : appliqués **tels quels** ici |
+| `.claude/rules/09-architecture-api-bff.md` | Ressources (section 3), contrat et DTO (5), contrôleur (6), contrôles de convention (8), **le mock** (10), Spring IoC (11), erreurs (12), dépendances (13), Generation Gap (14), **variables** des gabarits (17) |
+| `.claude/rules/01-profil.md`, `02-pim-vers-code.md` (sections 2, 3.1, 8), `05` à `08` | Lecture et **validation** du PIM front (V1 à V17) ; écrans présents ; besoins d'API ; opérateurs et critères de la recherche |
+| `.claude/rules/13-exceptions.md` | Le corps d'erreur unique (le mock ne rend jamais `501`) |
+| `.claude/rules/template/backend/` | Modules `service` et `api`, **partagés** avec `refresh-bll` |
+| `.claude/rules/template/mock/` | Le module `service-mock` |
+| `../refresh-front/SKILL.md` | Lecture de `generation.conf`, du PIM et sa validation (section 2), pluriels (section 3.1) : appliqués **tels quels** ici |
 
-Le front et le mock sont deux traductions du **même** PIM : une requête que le front
-envoie et que le mock ne sert pas (ou l'inverse) est un défaut de l'un des deux skills, à
-signaler.
+Le front et le mock sont deux traductions du **même** PIM : une requête que le front envoie et que
+le mock ne sert pas (ou l'inverse) est un défaut de l'un des skills, à signaler. Deux exécutions
+sur les mêmes entrées produisent les mêmes fichiers, octet pour octet (le jeu de données mis à
+part) : une décision qui n'est pas dans les règles ou les gabarits est un défaut à signaler, jamais
+une invention.
 
 Toute la prose adressée à l'utilisateur est en français.
 
 ## 1. La configuration : `generation.conf`
 
-Ce skill ne prend **aucun argument**. Comme `refresh-front` (sa section 1), il lit
-`<racine>/generation.conf`, `<racine>` étant le dossier du module (parent du `.claude/`
-qui contient ce skill), et le PIM qu'il désigne :
+Ce skill ne prend **aucun argument**. Il lit `<racine>/generation.conf`, `<racine>` étant le dossier
+du module (parent du `.claude/` qui contient ce skill). Un chemin relatif se lit depuis `<racine>`.
 
 | Entrée | Ce que ce skill en lit | Absente |
 |---|---|---|
 | `generation.conf` lui-même | Tout ce qui suit | Le signaler, proposer de le créer (forme de `refresh-front`, section 1) et attendre |
-| `generation.backendMock` | **`<mock>`** : où écrire le mock | Demander le répertoire (proposer `<front>/mock-api`, `<front>` étant `generation.front`) et le ranger dans le fichier |
-| `sources.xmiFront` (défaut `<racine>/XMI/front`) | **`<XMI>`** : `PIM.xmi` (le domaine, ses écrans, attributs, relations) et son profil (désigné par `xsi:schemaLocation`) | `PIM.xmi` absent : demander de l'exporter dans `<XMI>` et s'arrêter ; profil absent : signaler et s'arrêter. Une ancienne clé `sources.xmi` se traite comme dans `refresh-front`, section 1 |
-| `code.pluriels` | Les chemins d'API (`/api/<entités>`) | Demandés comme dans `refresh-front`, section 3.1, et rangés dans `generation.conf` |
-| `code.api` | Le port d'écoute du mock | `http://localhost:8080`, rangé dans le fichier et annoncé dans le plan |
+| `generation.backend` | **`<backend>`** : le répertoire où est `<domaine>-backend` | Demander le répertoire (proposer celui de `generation.dal`) et le ranger dans le fichier |
+| `sources.xmiFront` (défaut `XMI/front`) | Le PIM front : le domaine, ses écrans, leurs attributs et relations | `PIM.xmi` absent : demander de l'exporter et s'arrêter ; profil absent : signaler et s'arrêter |
+| `code.paquetBackend`, `code.groupIdBackend` | La racine des paquets Java du serveur ; son `groupId` | Comme `refresh-bll`, section 1 |
+| `code.pluriels` | `<xs>`, le chemin `/api/<xs>` de chaque ressource, et le nom de ses fichiers de données | Demandés comme dans `refresh-front`, section 3.1, et rangés dans `generation.conf` |
+| `code.api` | Le port d'écoute (`application.properties`) | `http://localhost:8080`, rangé dans le fichier et annoncé dans le plan |
 
-- Un chemin relatif se lit depuis `<racine>`. Les autres clés servent aux autres skills
-  (`sources.module`, `code.portDemo`, `code.libelles` : `refresh-front` ;
-  `generation.dal`, `sources.xmiDal` : `refresh-dal` ; `generation.backend`,
-  `sources.correspondances` : `refresh-bll`, puis ce skill après la migration du mock
-  dans `<domaine>-backend`). Aucune clé
-  ne porte le nom d'un domaine ; un ancien `code.domaines` se traite comme dans
-  `refresh-front`, section 1.
-- Écrire dans `generation.conf` en modifiant son texte à l'endroit voulu, sans le
-  réécrire entier : commentaires et ordre des clés gardés.
-- **Domaine servi** : l'unique package `<<Domain>>` du PIM (`01-profil.md`, section 3,
-  règle V1). Le mock sert ce domaine seul : un autre domaine a son propre export, sa
-  propre génération et son propre répertoire `<mock>` (dans le même répertoire, ses
-  ressources seraient vues comme retirées du PIM).
-- **Port** : celui de `code.api` (`http://localhost:8080` → `8080`) : c'est la cible du
-  relais `/api` de la démonstration, qui parle ainsi au mock sans rien changer. Une `api`
-  qui n'est pas sur `localhost` : le signaler (la démonstration ne parlera pas au mock).
+- Écrire dans `generation.conf` en modifiant son texte à l'endroit voulu, sans le réécrire entier :
+  commentaires et ordre des clés gardés.
+- **Projet** : `<backend>/<domaine>-backend`, `<domaine>` étant le nom du `<<Domain>>` en
+  minuscules, mots séparés par `-`. Les autres clés servent aux autres skills (`generation.front`,
+  `sources.module`, `code.portDemo`, `code.libelles` : `refresh-front` ; `generation.dal`,
+  `sources.xmiDal`, `code.paquetsDal`, `code.groupIdDal` : `refresh-dal` et `refresh-bll` ;
+  `sources.correspondances` : `refresh-bll`).
+- **Ancienne clé `generation.backendMock`** (le mock autonome d'avant l'étape 4 bis) : la signaler
+  dans le plan ; son jeu de données est repris (section 4.3) ; proposer de retirer la clé et, sur
+  accord de l'utilisateur seulement, le dossier de l'ancien mock.
+- **Port** : celui de `code.api` (`http://localhost:8080` → `8080`) : c'est la cible du relais
+  `/api` de la démonstration. Une `api` qui n'est pas sur `localhost` : le signaler.
 
 ## 2. Lire et valider le PIM
 
-Appliquer `refresh-front`, section 2, **sans changement** : lecture du XMI, refus de
-l'ancienne forme (sans `<<Domain>>`), inventaire, validation V1 à V14. **Rien n'est
-généré tant qu'un écart reste ouvert.** Les pluriels manquants se demandent comme dans
-`refresh-front`, section 3.1 : les deux skills partagent `generation.conf`.
+Appliquer `refresh-front`, section 2, **sans changement** : lecture du XMI, refus de l'ancienne
+forme (sans `<<Domain>>`), inventaire, validation V1 à V17. **Rien n'est généré tant qu'un écart
+reste ouvert.** Les pluriels manquants se demandent comme dans `refresh-front`, section 3.1.
 
-## 3. Les ressources et leurs besoins d'API
+Le mock ne lit ni le PIM de la DAL, ni les fichiers de correspondance : il ne sert que le contrat.
 
-### 3.1 Ressources
+## 3. Les ressources et ce que le mock en fait
 
-Une **ressource** par entité qui a au moins un écran, et une par classe **agrégée** par
-un `<<Form>>` ou un `<<Search>>` (référence). Une classe à la fois entité et référence est
-**une seule** ressource ; deux classes de même pluriel (la référence `Category` d'un
-formulaire et la référence `CategorySearch` d'une recherche, toutes deux `categories`)
-aussi : leurs champs s'unissent. Chemin : `/api/<entités>` (pluriel de `generation.conf`).
+### 3.1 Ressources et champs gardés
 
-Une entité qui a un `<<Search>>` a en plus une ressource de **filtres enregistrés**,
-`/api/<entités>/filtres` : `<Entité>FilterRecord(id, name, criteria)`, chaque critère
-`{ attribute, operator, values }` (`08-vue-search.md`, section 3), gardé tel que reçu.
+Les ressources sont celles de `09-architecture-api-bff.md`, section 3 (une par `<<Feature>>` qui a
+un écran, une par classe agrégée ; deux classes de même pluriel sont une seule ressource) ; leurs
+opérations, celles de `I<X>Service` (section 5), selon les écrans présents.
 
-Les champs d'une occurrence enregistrée (`<Ressource>Record`) sont l'**union** de :
+Une occurrence gardée par le mock est un **`<X>Record`** : l'identité `id` (une chaîne), puis
+l'**union** des champs, dans cet ordre, chacun à sa première apparition :
 
 | Source | Champs |
 |---|---|
 | Classe `<<List>>` | ses attributs |
 | Classe `<<Detail>>` | ses attributs |
-| Classe `<<Form>>` | ses attributs ; `<rôle>Id` par agrégation ; `<rôle>` (tableau ou objet de `<Partie>`) par composition |
-| Classe agrégée (référence, par un formulaire ou une recherche) | ses attributs |
+| Classe `<<Form>>` | ses attributs ; `<rôle>Id` par agrégation ; `<rôle>` par composition (`<Partie>Dto`, ou `List<<Partie>Dto>`) |
+| Classe agrégée (référence) | ses attributs |
 
-L'identité (`<<Identity>>`) est toujours `id`, une chaîne (`02-pim-vers-code.md`, §2).
-Un même nom de champ avec deux types différents selon les classes : écart à signaler,
-rien n'est généré.
+Types Java : ceux des DTO (`09-architecture-api-bff.md`, section 5 : `String`, `Long`, `Double`,
+`Boolean`, une date en `String` `AAAA-MM-JJ`). Un même nom de champ avec deux types différents :
+écart à signaler, rien n'est généré.
 
-**Donnée calculée par le serveur** (`02-pim-vers-code.md`, §2.2 et §8) : un attribut d'un
-`<<List>>` ou d'un `<<Detail>>` qui porte le **nom d'un rôle d'agrégation** du `<<Form>>`
-de la même entité (`ProductList.category` ↔ `ProductForm.category : Category`) n'est
-**pas** enregistré : il est calculé à chaque réponse, comme le libellé de l'occurrence
-référencée par `<rôle>Id` (premier attribut de la référence qui n'est pas l'identité,
-`07-vue-form.md`, section 8, question 2), `null` si elle n'existe pas. Un autre attribut
-présent dans la liste ou la fiche mais absent du formulaire est enregistré tel quel : il
-vient du jeu de données, et le mock ne peut pas le modifier (le signaler).
+**Donnée calculée par le serveur** (`02-pim-vers-code.md`, sections 2.2 et 8) : un attribut d'un
+`<<List>>` ou d'un `<<Detail>>` qui porte le **nom d'un rôle d'agrégation** du `<<Form>>` de la
+même entité (`ProductList.category` ↔ `ProductForm.category : Category`) n'est **pas** gardé : il
+est calculé à chaque réponse, comme le libellé de l'occurrence référencée par `<rôle>Id` (premier
+attribut de la référence qui n'est pas l'identité, `07-vue-form.md`, section 8, question 2), `null`
+si elle n'existe pas. Un autre attribut de la liste ou de la fiche, absent du formulaire, est gardé
+tel quel : il vient du jeu de données, et le mock ne le modifie pas (le signaler).
 
-### 3.2 Routes
+Une entité qui a un `<<Search>>` garde aussi ses **filtres enregistrés**, des `<X>SavedFilterDto`
+(`id`, `name`, `criteria`), leurs critères tels que reçus.
 
-Chaque route est un besoin d'API de `02-pim-vers-code.md`, section 8. Une route n'existe
-que si l'écran qui l'utilise existe (`02-pim-vers-code.md`, §3.1) :
+### 3.2 Les opérations
 
-| Route | Seulement si | Réponse |
-|---|---|---|
-| `GET /api/<entités>?page={n}&taille={t}` | l'entité a un `<<List>>` | `200` `{ items, page, size, totalItems, totalPages }` ; `items` ne porte que les attributs du `<<List>>` (calculés compris) ; `totalPages` ≥ 1 ; `400` si `page` ou `taille` n'est pas un entier ≥ 1 ; une page au-delà de la dernière rend `items: []` |
-| `GET /api/<entités>/{id}` | l'entité a un `<<Detail>>` ou un `<<Form>>` | `200` : union des champs du `<<Detail>>` et du `<<Form>>` (calculés compris) ; `404` |
-| `POST /api/<entités>` | l'entité a un `<<Form>>` | Création **et** modification. Corps : `id`, attributs du `<<Form>>`, `<rôle>Id`, compositions. Validation (ci-dessous). `id` absent ou `null` : création, `201` et l'occurrence (champs du `<<Form>>` et `id` donné par le mock) ; sinon : modification de l'occurrence `id`, `200` et l'occurrence, `404` si elle est inconnue ; `400` |
-| `DELETE /api/<entités>/{id}` | l'entité a un `<<Detail>>` | `204` ; `404` |
-| `GET /api/<références>` (sans `page`) | la classe est agrégée par un `<<Form>>` ou un `<<Search>>` | `200` `[{ id, <attributs de la référence> }]`, liste complète, triée par libellé |
-| `POST /api/<entités>/recherche?page={n}&taille={t}` | l'entité a un `<<Search>>` | Corps `{ filterId, criteria }`. `filterId` non nul : les critères du filtre enregistré (`404` s'il est inconnu) ; sinon `criteria`. Les lignes de la liste (champs **calculés compris**) qui satisfont **tous** les critères, puis la page, comme le `GET` paginé ; `400` : page ou taille invalides, attribut inconnu (ni champ du `<Ressource>Record`, ni champ calculé), opérateur inconnu ou interdit pour le type, nombre de valeurs faux (deux pour `between`, une sinon), valeur du mauvais type |
-| `GET /api/<entités>/filtres` | l'entité a un `<<Search>>` | `200` `[{ id, name, criteria }]`, triés par nom |
-| `GET /api/<entités>/filtres/{id}` | l'entité a un `<<Search>>` | `200` `{ id, name, criteria }` ; `404` |
-| `POST /api/<entités>/filtres` | l'entité a un `<<Search>>` | Corps `{ name, criteria }` : `name` non vide, critères valides (mêmes contrôles que la recherche) ; `201` et `{ id, name, criteria }` ; `400` |
+Chaque `<X>ServiceMock` réalise `I<X>Service` ; l'API exposée (`<X>Controller`, `ApiErrors`) en
+fait les routes et les statuts de `09-architecture-api-bff.md`, sections 6 et 12, **comme pour la
+production**.
 
-- **Liste et options sur le même chemin** (entité qui est aussi une référence) : un
-  `GET` avec `page` ou `taille` rend la page, sans les deux rend les options
-  (`02-pim-vers-code.md`, §8, point « à confirmer ») ; le rappeler dans le compte rendu.
-  Une entité qui n'est **pas** une référence : `GET` sans paramètres = page 1, taille 5.
-- **Validation** d'un `POST` d'enregistrement (`id` : absent, `null` ou une chaîne) : chaque attribut de multiplicité `1` du `<<Form>>`
-  est présent, du bon type (`02-pim-vers-code.md`, §2.1), et non vide (chaîne vide après
-  `trim()`) ; un attribut `0..1` est absent, `null` ou du bon type ; un `<rôle>Id`
-  obligatoire (agrégation `1`) est présent ; un `<rôle>Id` non `null` désigne une
-  occurrence **existante** de la référence ; chaque partie d'une composition respecte
-  les multiplicités de sa classe. Un champ inconnu est ignoré. Réponse `400` :
-  `{ "message": "<phrase en français>", "errors": { "<champ>": "<raison>" } }`.
-- **Erreurs** : `404` `{ "message": "… introuvable." }` ; méthode ou chemin inconnus :
-  `404` `{ "message": "Route inconnue : <méthode> <chemin>" }` ; corps illisible : `400` ;
-  toute autre exception (défaut du mock) : `500 { "message": "Erreur interne.",
-  "errorId": "<identifiant>" }`, journalisée avec sa pile. **Un seul corps d'erreur**,
-  `{ message, errors?, errorId? }`, celui de la production (`13-exceptions.md`,
-  section 4.2) ; le mock réalise tout le contrat et ne rend jamais de `501`. Le front lit le
-  statut (sa catégorie), `errors` (sous les champs) et `errorId` ; `message` sert au
-  journal.
-- **Critères** (`08-vue-search.md`, section 2) : un texte est comparé **sans tenir compte
-  de la casse** (`contains`, `startsWith`, `endsWith`, `equals`) ; un nombre par sa valeur
-  (`Long` ou `Double`) ; une date (chaîne `AAAA-MM-JJ`) par ordre des chaînes ; un booléen
-  et une identité de référence par égalité ; `between` : bornes incluses. Une valeur
-  `null` dans la ligne ne satisfait aucun critère, sauf `notEquals`. Le type d'un attribut
-  vient de la classe du PIM qui le déclare (`<<List>>`, puis `<<Search>>`) ; un champ
-  calculé est un texte.
-- **Suppression** : sans contrôle d'intégrité (une catégorie utilisée peut être
-  supprimée ; le libellé calculé devient `null`) ; le rappeler dans le compte rendu.
-- Pas de CORS : la démonstration passe par le relais `/api` de Vite.
+| Opération | Ce que fait le mock |
+|---|---|
+| `get<X>Page` | Contrôles de convention (`<X>ConventionValidator`) ; toutes les occurrences, dans l'ordre du jeu de données, en `<X>ItemDto` (données calculées comprises) ; la page (une page au-delà de la dernière rend `items: []`, `totalPages` ≥ 1) |
+| `search<X>Page` | Contrôles de convention (page, critères) ; `filterId` non nul : les critères du filtre enregistré (`404` s'il est inconnu) ; les lignes de la liste qui satisfont **tous** les critères (`<X>MockSearchFilter`, mêmes comparaisons que la production, `08-vue-search.md`, section 2), puis la page |
+| `get<X>` | L'occurrence en `<X>Dto` ; `404` |
+| `create<X>` | Contrôles de convention, puis chaque `<rôle>Id` non nul désigne une occurrence **existante** de la référence (`errors[<rôle>Id]` = « `<Référence>` `<id>` introuvable. », le texte de la règle de production) ; une seule `InvalidServiceException` ; puis une occurrence neuve, d'identifiant donné par le mock (le plus grand identifiant numérique + 1, sinon un UUID) |
+| `update<X>` | L'occurrence `id` (`404` d'abord), les mêmes contrôles, puis l'occurrence remplacée ; un champ gardé que le formulaire ne porte pas garde sa valeur |
+| `delete<X>` | `404` si l'occurrence n'existe pas ; sans contrôle d'intégrité (une catégorie utilisée peut être supprimée ; le libellé calculé devient `null`) : le rappeler dans le compte rendu |
+| `get<X>Options` | Toutes les occurrences en `<X>OptionDto`, triées par libellé (comme la production) |
+| `get<X>SavedFilters`, `get<X>Filter`, `save<X>Filter` | Triés par nom ; `404` ; nom et critères contrôlés, puis un filtre neuf (le nom après `trim()`) |
+
+- Le mock **ne lève jamais** `NotImplementedServiceException` : il réalise tout le contrat.
+- Une composition est gardée telle que reçue (`null` d'une liste : une liste vide) ; l'identité d'une
+  partie n'est pas attribuée par le mock.
+- Chaque opération journalise `[mock] <opération> : <arguments>`, puis attend `mock.delay-ms`.
+- Les écritures restent en mémoire : un redémarrage revient au jeu de données initial.
 
 ## 4. Les fichiers
 
-Le mock est une application **Spring Boot 4.1** (`spring-boot-starter-webmvc`, Jackson 3),
-construite par **Maven**, en **Java 21**, sans autre dépendance (ni base de données, ni
-bibliothèque de validation : la validation de la section 3.2 est écrite dans le code
-généré). `<paquet>` est le paquet Java racine : `<domaine>` sans tiret, suivi de `.mock`
-(`ctg.mock`, `pricelist.mock`).
+### 4.1 L'arborescence et les régimes
 
 ```text
-<mock>/
-  pom.xml                                         écrit à la main : parent Spring Boot, Java 21, dépendances
-  README.md                                       généré : les routes servies, comment lancer
-  data/<entités>.json                             écrit à la main : le jeu de données initial de la ressource
-  data/<entités>-filtres.json                     écrit à la main : les filtres enregistrés initiaux (entité qui a un <<Search>>)
-  src/main/resources/application.properties       écrit à la main : port, délai, dossier des données
-  src/main/java/<paquet>/
-    MockApplication.java                          écrit à la main : le point d'entrée Spring Boot
-    extension/ExtensionController.java            écrit à la main : routes ajoutées hors convention (vide au départ)
-    generated/
-      MockRequestLog.java                         généré : journal d'une ligne par requête, délai de réponse
-      MockErrors.java                             généré : 400 (corps illisible), 404 (route inconnue)
-      MockStartupLog.java                         généré : port et liste des routes au démarrage
-      store/Collection.java                       généré : collection en mémoire, identifiants
-      store/MockStore.java                        généré : les collections, chargées depuis data/
-      model/<Ressource>Record.java                généré : une occurrence enregistrée (et <Partie> par composition)
-      model/<Entité>FilterRecord.java             généré : un filtre enregistré (entité qui a un <<Search>>)
-      search/CriteriaMatcher.java                 généré : contrôle et application des critères (3.2), si une recherche existe
-      resource/<Ressource>Controller.java         généré : les routes de la ressource (3.2), validation, champs calculés, recherche
-      resource/<Entité>FilterController.java      généré : les routes des filtres enregistrés (entité qui a un <<Search>>)
+<domaine>-backend/
+  service/          template/backend/ : le contrat (partagé avec refresh-bll)
+  service-mock/
+    pom.xml                                     écrit à la main
+    data/<ressources>.json                      écrit à la main : le jeu de données de la ressource
+    data/<ressources>-filtres.json              écrit à la main : les filtres enregistrés (entité qui a un <<Search>>)
+    src/main/java/<racine>/mock/
+      MockDataReader.java                       généré : la lecture du jeu de données, réalisée par l'api
+      MockCollection.java                       généré : une collection en mémoire, identifiants
+      MockStore.java                            généré : les collections, chargées depuis le jeu de données
+      <X>Record.java                            généré : une occurrence gardée (3.1)
+      <X>ServiceMock.java                       généré : I<X>Service en mémoire (3.2)
+      <X>MockSearchFilter.java                  généré : les critères (entité qui a un <<Search>>)
+  api/              template/backend/ : contrôleurs, ApiErrors, ApiRequestLog, BackendApplication,
+                    config/MockConfiguration, application.properties (partagé avec refresh-bll)
 ```
 
-### 4.1 Régimes (Generation Gap)
+`<racine>` : `<paquetBackend>.<paquetDomaine>`, en dossiers ; le paquet du mock est
+`<racine>.mock`. Les régimes et la forme de chaque fichier sont ceux des manifestes
+(`template/mock/manifeste.yaml`, `template/backend/manifeste.yaml`). En-têtes
+(`09-architecture-api-bff.md`, section 14) :
 
-La frontière est le **paquet** : tout ce qui est sous `<paquet>.generated` est généré, le
-reste est écrit à la main. Le code écrit à la main n'hérite pas du code généré et ne le
-modifie pas ; il ajoute ses propres classes (contrôleurs, services) à côté.
+| Régime | En-tête |
+|---|---|
+| Généré, module `service-mock` | `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-backend-mock :` puis `// NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.` |
+| Généré, modules `service` et `api` | Celui des gabarits partagés (« par les skills refresh-bll et refresh-backend-mock ») |
+| Écrit à la main | `ÉCRIT À LA MAIN. Créé une seule fois par le générateur (skill refresh-backend-mock[ ou refresh-bll]), jamais réécrit :` |
 
-| Régime | En-tête | À la génération |
-|---|---|---|
-| **Généré** | `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-backend-mock :`<br>`// NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.` (`<!-- … -->` pour le README) | Toujours réécrit en entier |
-| **Écrit à la main** | `// ÉCRIT À LA MAIN. Créé une seule fois par le générateur (skill refresh-backend-mock), jamais réécrit : …` (`<!-- … -->` pour le `pom.xml`, `# …` pour `application.properties`) | Créé s'il n'existe pas ; sinon **jamais touché** |
+`data/*.json` (pas de commentaire en JSON) sont écrits à la main par leur emplacement.
 
-`data/*.json` (pas de commentaire en JSON) sont écrits à la main par leur emplacement. Un
-fichier sans en-tête à un emplacement que ce skill doit écrire : ne jamais l'écraser ; le
-signaler et demander. Un fichier généré qui ne correspond plus à rien (ressource retirée)
-est supprimé, après l'avoir annoncé ; un fichier écrit à la main ne l'est jamais (orphelin
-signalé).
+**Le module `api` dépend aussi du service de production** (`service-dal`, la DAL) : c'est la seule
+à connaître les implémentations (`09-architecture-api-bff.md`, section 13). Le projet ne se
+construit donc qu'avec ses quatre modules : `refresh-bll` produit le parent, `service-dal` et
+`ProductionConfiguration` ; s'ils manquent, le signaler et proposer de lancer `refresh-bll` (puis
+`refresh-dal` si la DAL manque). Ce skill ne produit ni le parent, ni `service-dal`.
 
-**Ancien mock Node** (version antérieure de ce skill : `src/server.ts`, `src/http.ts`,
-`src/store.ts`, `src/model/*.ts`, `src/resources/*.ts`) : ses fichiers générés sont
-supprimés, après l'avoir annoncé ; `package.json` et `src/extensions.ts`, écrits à la
-main, sont signalés comme orphelins ; `data/*.json` est repris tel quel.
+### 4.2 Le jeu de données
 
-### 4.2 Contenu
+Produit **complet** à sa première création, sans gabarit (comme le jeu de vérification de
+`refresh-bll`) :
 
-- **`pom.xml`** : parent `org.springframework.boot:spring-boot-starter-parent` (4.1.x),
-  `groupId` `<paquet>` sans `.mock`, `artifactId` le nom du dossier `<mock>`,
-  `java.version` 21, dépendance `spring-boot-starter-webmvc`, plugin
-  `spring-boot-maven-plugin` avec `<jvmArguments>-Djdk.net.unixdomain.tmpdir=${project.build.directory}</jvmArguments>`
-  (commenté) : sous Windows, chaque sélecteur NIO de Tomcat ouvre un socket Unix local
-  dans le dossier temporaire, et un dossier temporaire qui les refuse (logiciel de
-  sécurité) empêche le serveur de démarrer (« Unable to establish loopback connection »).
-- **`application.properties`** : `server.port=${PORT:<port>}` (le port de la section 1),
-  `mock.delay-ms=${MOCK_DELAY_MS:0}`, `mock.data-dir=data` (relatif au dossier de
-  lancement : `<mock>`).
-- **`MockApplication`** : `@SpringBootApplication`, `main` ; le balayage des composants
-  couvre `generated` et `extension`.
-- **`MockRequestLog`** (`OncePerRequestFilter`) : attend `mock.delay-ms`, puis journalise
-  une ligne par requête (`[mock] GET /api/products?page=1&taille=5 → 200`).
-- **`MockErrors`** (`@RestControllerAdvice`) : corps illisible
-  (`HttpMessageNotReadableException`) → `400` ; route ou méthode inconnues
-  (`NoResourceFoundException`, `NoHandlerFoundException`,
-  `HttpRequestMethodNotSupportedException`) → `404 { message: "Route inconnue : <méthode>
-  <chemin>" }` ; toute autre exception → `500 { message: "Erreur interne.", errorId }`
-  (`errorId` : 8 caractères d'un UUID aléatoire, écrit dans la ligne
-  `[mock] erreur interne <errorId>` avec la pile).
-- **`MockStartupLog`** (`ApplicationReadyEvent`) : `[mock] à l'écoute sur
-  http://localhost:<port>` et la liste des routes.
-- **`Collection<T>`** : une collection en mémoire, `synchronized` ; nouvel identifiant :
-  le plus grand identifiant numérique + 1, en chaîne ; un `UUID` si les identifiants ne
-  sont pas numériques.
-- **`MockStore`** (`@Component`) : une `Collection` par ressource, chargée **au démarrage**
-  depuis `data/<entités>.json` par le `ObjectMapper` de Spring (les écritures ne sont pas
-  gardées : un redémarrage revient au jeu initial, le dire dans le README). Une
-  occurrence du fichier à qui il manque un champ du `<Ressource>Record` le reçoit à `null`
-  (ou une liste vide pour une composition `*`), avec un avertissement au démarrage ; un
-  champ en trop est ignoré et signalé.
-- **`<Ressource>Record`** : un `record` Java, un composant par champ (3.1), l'identité
-  `id` en premier ; `String` pour un texte et pour toute identité, `Long` / `Double` /
-  `Boolean` pour un nombre ou un booléen (types objet : `null` possible pour `0..1`).
-- **`<Ressource>Controller`** (`@RestController`) : les routes de la section 3.2, la
-  validation (corps reçu en `Map<String, Object>`, réponse `400 { message, errors }`), la
-  projection des champs de chaque réponse (un `record` par forme de réponse : ligne de
-  liste, page, occurrence lue, occurrence enregistrée, option) et le calcul des données
-  calculées (3.1). Commentaires en français : la classe du PIM et la ligne de
-  `02-pim-vers-code.md`, §8, à l'origine de chaque route.
-- **`CriteriaMatcher`** : à partir des types des attributs filtrables d'une ressource
-  (une table nom → type, générée), contrôle un critère (`400 { message, errors }` en cas
-  de refus, la clé de `errors` étant `criteria[<rang>]`) et dit si une ligne (sa
-  projection en `Map`) le satisfait (section 3.2, « Critères »).
-- **`<Entité>FilterController`** : les routes des filtres enregistrés ; les filtres sont
-  gardés dans une `Collection` du `MockStore`, chargée depuis `data/<entités>-filtres.json`
-  (perdus au redémarrage, comme les autres écritures). La route `recherche` est dans le
-  `<Ressource>Controller` de l'entité, qui lit les filtres dans le `MockStore`.
-- **`ExtensionController`** : vide, avec en commentaire un exemple (filtre de la liste par
-  une autre entité,
-  `02-pim-vers-code.md`, §10, « Hors convention »). Une route écrite à la main ne peut
-  pas reprendre la méthode et le chemin d'une route générée : Spring refuse de démarrer
-  (« Ambiguous mapping ») ; le dire dans le commentaire.
-- **`data/<entités>.json`**, produit **complet** à sa première création : un tableau
-  d'occurrences plausibles, en français, cohérentes avec le domaine (noms tirés du nom
-  des classes et des attributs). **12** occurrences pour une entité qui a un `<<List>>`
-  (trois pages de 5), **4** pour une référence seule. **`data/<entités>-filtres.json`** :
-  **1** filtre plausible par entité qui a un `<<Search>>`, sur l'un de ses critères (un
-  critère texte `contains`, à défaut le premier critère). Chaque `<rôle>Id` désigne une
-  occurrence existante de la référence ; une composition `*` a 0 à 3 parties. Les
-  données calculées n'y figurent pas.
-- **`README.md`** : les routes servies (méthode, chemin, réponse, classe du PIM qui la
-  demande), le port, `MOCK_DELAY_MS`, la remise à zéro par redémarrage, le partage
-  généré / écrit à la main, et comment lancer (`mvn spring-boot:run` dans `<mock>`).
+- `data/<ressources>.json` : un tableau d'occurrences plausibles, en français, cohérentes avec le
+  domaine (noms tirés du nom des classes et des attributs), un objet JSON par ligne, les champs
+  dans l'ordre du `<X>Record`. **12** occurrences pour une entité qui a un `<<List>>` (trois pages
+  de 5), dont une sans référence ; **4** pour une référence seule. Identifiants numériques en
+  chaîne (`"1"`, `"2"`…). Chaque `<rôle>Id` désigne une occurrence existante de la référence ; une
+  composition `*` a 0 à 3 parties. Les données calculées n'y figurent pas.
+- `data/<ressources>-filtres.json` : **1** filtre plausible par entité qui a un `<<Search>>`, sur
+  l'un de ses critères (un critère texte `contains`, à défaut le premier).
 
-### 4.3 Lancement
+### 4.3 La reprise de l'ancien mock autonome
 
-Dans `<racine>/.claude/launch.json` (créé s'il manque), ajouter ou mettre à jour, par
-son nom, la configuration :
+Le mock d'avant l'étape 4 bis était une application Spring Boot à part (`generation.backendMock`,
+ex. `mock-api/`, paquet `<domaine>.mock`). Quand il existe :
+
+- son jeu de données (`data/*.json`, écrit à la main) est **copié tel quel** dans
+  `service-mock/data/`, si ce dossier n'a pas encore le fichier : il remplace la production d'un
+  jeu neuf (section 4.2) ;
+- le dossier de l'ancien mock n'est **jamais** supprimé sans accord : le plan propose de le
+  retirer, et de retirer la clé `generation.backendMock` ;
+- la configuration `backend-mock` de `.claude/launch.json` est réécrite (section 4.5).
+
+### 4.4 Les fichiers écrits à la main partagés avec `refresh-bll`
+
+`api/pom.xml`, `api/src/main/resources/application.properties`, `config/MockConfiguration`,
+`BackendApplication`, `service/pom.xml` : créés complets par le premier des deux skills, puis jamais
+réécrits. Un serveur produit **avant** l'étape 4 bis a la partie mock en commentaire
+(`MockConfiguration`, la dépendance `service-mock` d'`api/pom.xml`, le module du `pom.xml` parent,
+`spring.profiles.default=production`) : le signaler dans le plan, et proposer de la reprendre une
+fois, à la main, d'après les gabarits (`MockConfiguration` réécrit à neuf s'il est encore tel que le
+gabarit l'avait créé). Une ressource sans son bean dans `MockConfiguration` est signalée.
+
+### 4.5 Lancement
+
+Dans `<racine>/.claude/launch.json` (créé s'il manque), ajouter ou mettre à jour, par son nom, la
+configuration `backend-mock` :
 
 ```json
 {
   "name": "backend-mock",
   "runtimeExecutable": "mvn",
-  "runtimeArgs": ["-f", "<mock>/pom.xml", "spring-boot:run"],
+  "runtimeArgs": ["-f", "<backend>/<domaine>-backend/pom.xml", "-pl", "api", "spring-boot:run"],
   "port": <port>
 }
 ```
 
-`<mock>` s'écrit relatif à `<racine>` s'il en est un sous-dossier, absolu sinon.
+Le profil `mock` est celui par défaut. `-pl api` lit les autres modules dans le dépôt Maven local :
+`mvn install` dans `<domaine>-backend` après chaque génération. Elle partage son port avec
+`backend-production-h2` : une seule des deux tourne à la fois.
 
-## 5. Le plan
+## 5. Préparer les variables, puis le plan
+
+Calculer **toutes** les variables de `09-architecture-api-bff.md`, section 17 (domaine, ressource,
+et celles du mock), sans en inventer : imports triés (`java.*` d'abord, puis le reste, par nom
+qualifié, caractère par caractère, sans classe du même paquet, seulement ce que le fichier
+emploie), composants des `record` dans l'ordre, expressions (`lecture`, `creation`,
+`modification`, `valeurMock`).
 
 Montrer, avant d'écrire :
 
-1. `<mock>` et le port retenus, et d'où ils viennent (`generation.conf`) ;
+1. `<backend>/<domaine>-backend` et le port retenus, et d'où ils viennent ;
 2. les écarts acceptés et les avertissements de la validation ;
-3. par ressource : ses champs (enregistrés, calculés), ses routes, et les routes omises
-   faute d'écran ;
-4. l'arborescence prévue, chaque fichier avec son régime et son sort : **créé**,
-   **réécrit**, **supprimé**, **laissé tel quel** ;
-5. les points à décider (ports différents, fichier sans en-tête, pluriels, conflit de
-   types d'un champ).
+3. par ressource : ses champs (gardés, calculés), ses opérations, et celles omises faute d'écran ;
+4. l'arborescence prévue, chaque fichier avec son régime et son sort : **créé**, **réécrit**,
+   **supprimé**, **laissé tel quel** ;
+5. les points à décider (pluriels, conflit de types d'un champ, fichier sans en-tête, partie mock en
+   commentaire à reprendre, ancien mock autonome à retirer, modules de `refresh-bll` absents).
 
-**Attendre** la réponse s'il y a un point à décider ou un fichier à supprimer ; sinon,
-écrire directement.
+**Attendre** la réponse s'il y a un point à décider ou un fichier à supprimer ; sinon, écrire
+directement.
 
-## 6. Régénération : revue des fichiers écrits à la main
+## 6. Générer
 
-Les jeux de données ne sont jamais réécrits. À chaque régénération, relire chaque
-`data/<entités>.json` et lister (sans le corriger) : les champs du `<Ressource>Record`
-qui y manquent (ils vaudront `null`), les champs en trop (attribut retiré du PIM), les
-`<rôle>Id` qui ne désignent aucune occurrence, et les valeurs dont le type ne suit plus
-le PIM. Relire les classes écrites à la main (`extension/`, et celles ajoutées à côté) :
-une route qui reprend la méthode et le chemin d'une route générée est signalée (Spring
-refuserait de démarrer), comme un import d'une classe générée disparue. Relire le
-`pom.xml` : une version de Spring Boot ou de Java qui ne suit plus la section 4.2 est
-signalée. Corriger seulement si l'utilisateur le demande.
+Appliquer `template/mock/manifeste.yaml` puis `template/backend/manifeste.yaml`, comme
+`refresh-bll`, section 5 : répétition et condition par élément, syntaxe de `02-pim-vers-code.md`,
+section 11.2, UTF-8 sans BOM, fins de ligne **LF**, une ligne finale ; régime `genere` réécrit,
+régime `main` créé complet s'il n'existe pas, sinon jamais touché ; un fichier présent sans l'un des
+deux en-têtes n'est jamais écrasé. Aucune balise `{{…}}` ne doit rester. Puis le jeu de données
+(section 4.2), s'il manque.
 
-## 7. Vérifier
+**Orphelins** : dans `service-mock/`, `service/` et `api/` (jamais `service-dal/`, qui appartient à
+`refresh-bll`), un fichier qui porte l'en-tête `GÉNÉRÉ` de ce skill (ou l'en-tête partagé) et que
+la génération n'a pas produit est **supprimé**, après annonce dans le plan. Un fichier écrit à la
+main n'est jamais supprimé : orphelin signalé.
 
-1. `mvn -q -f <mock>/pom.xml package` (compilation et paquet ; aucun test n'est généré).
-   Une erreur dans un fichier **généré** se corrige dans la génération (ce skill), puis
-   le fichier est régénéré ; jamais à la main dans le fichier.
-2. Démarrer le mock **en arrière-plan** sur un port libre (`java
-   -Djdk.net.unixdomain.tmpdir=<mock>/target -jar target/<artifactId>-<version>.jar
-   --server.port=<port libre>` dans `<mock>`), attendre la ligne `[mock] à l'écoute`, puis
-   appeler chaque route générée (`curl`) :
-   - `GET` de la page 1 et d'une page au-delà de la dernière, `taille=0` → `400` ;
-   - `GET /{id}` d'une occurrence existante → `200`, d'un identifiant inconnu → `404` ;
-   - `POST` d'un corps vide → `400` avec `errors`, d'un corps illisible → `400`, d'un
-     corps valide sans `id` → `201`, puis `POST` du même corps avec l'`id` reçu → `200`,
-     puis `POST` avec un `id` inconnu → `404`, puis `DELETE` → `204`, puis `GET /{id}`
-     → `404` ;
-   - les options d'une référence → `200`, triées ;
-   - avec une recherche : `POST …/recherche` avec chaque opérateur d'un critère de chaque
-     type → les lignes attendues ; un attribut ou un opérateur inconnus → `400` ;
-     `filterId` du filtre initial → ses lignes, inconnu → `404` ; `POST …/filtres` → `201`,
-     puis `GET …/filtres` le liste et `GET …/filtres/{id}` le rend ;
-   - une donnée calculée (libellé de la référence) présente et juste ;
-   - une route inconnue et une méthode inconnue → `404`.
-3. Vérifier aussi le lancement réel : `mvn -f <mock>/pom.xml spring-boot:run` (avec
-   `PORT=<port libre>`), jusqu'à la ligne `[mock] à l'écoute` et une route qui répond.
-4. Arrêter le serveur, et vérifier qu'aucun processus Java n'écoute encore le port
-   (`mvn` lance un JVM enfant qui peut survivre). Ne pas laisser le mock tourner sans
-   demande ; ne pas commiter sans demande.
+## 7. Régénération : revue des fichiers écrits à la main
 
-## 8. Rendre compte
+Relire, et signaler sans corriger :
 
-- **Traçabilité** : besoin d'API (méthode, chemin) → classe du PIM (`xmi:id`) qui le
-  demande → fichier qui le sert.
-- Fichiers **créés**, **réécrits**, **supprimés**, **laissés tels quels**, orphelins.
-- Les **données calculées** et leur règle de calcul ; les attributs affichés que le mock
-  ne peut pas modifier (3.1).
-- La **revue des fichiers écrits à la main** (section 6) pour une régénération.
-- Écarts acceptés, avertissements, points « à confirmer » rencontrés (liste et options
-  sur le même chemin, suppression sans contrôle d'intégrité).
-- Le résultat du build et de la vérification (section 7), route par route.
-- Pour lancer : `mvn spring-boot:run` dans `<mock>` (configuration `backend-mock` de
-  `.claude/launch.json`), puis la démonstration du front, dont le relais `/api` vise
-  `http://localhost:<port>`.
+- chaque `data/<ressources>.json` : les champs du `<X>Record` qui y manquent (ils vaudront `null`),
+  les champs en trop (attribut retiré du PIM), les `<rôle>Id` qui ne désignent aucune occurrence,
+  les valeurs dont le type ne suit plus le PIM ; un fichier de données d'une ressource retirée ;
+- `MockConfiguration` : une ressource sans son bean, un bean d'une ressource retirée ;
+- `application.properties`, `api/pom.xml`, le `pom.xml` parent : la partie mock en commentaire ;
+- `service-mock/pom.xml` : une dépendance autre que le contrat (`09-architecture-api-bff.md`,
+  section 13).
+
+Corriger seulement si l'utilisateur le demande.
+
+## 8. Vérifier
+
+1. Aucune balise `{{` dans `<domaine>-backend`.
+2. `mvn -q install` dans `<domaine>-backend` (la DAL installée au préalable : `refresh-dal`). Une
+   erreur dans un fichier **généré** se corrige dans la règle, le gabarit ou le calcul des
+   variables, puis le fichier est régénéré ; jamais à la main dans le fichier.
+3. Démarrer le profil mock **en arrière-plan**, sur un port libre :
+   `mvn -f <backend>/<domaine>-backend/pom.xml -pl api spring-boot:run -Dspring-boot.run.arguments=--server.port=<port libre>`,
+   attendre la ligne `Started BackendApplication` et les lignes `[mock] <ressources>.json`, puis
+   appeler chaque route (`curl` ; un corps accentué s'envoie en UTF-8, par un fichier) :
+   - liste : page 1, une page au-delà de la dernière (`items` vide), `taille=0` → `400`
+     (`errors.taille`), `page=abc` → `400` ; les données calculées justes ;
+   - options : `200`, triées par libellé ;
+   - fiche : `200`, identifiant inconnu → `404` ;
+   - enregistrement : corps vide → `400` (`errors` des champs obligatoires), référence inconnue →
+     `400` (`errors.<rôle>Id`), corps illisible → `400`, création → `201` (identifiant donné par le
+     mock), modification → `200`, `id` inconnu → `404` ;
+   - suppression : `204`, puis `404` en lecture et en suppression ;
+   - recherche : chaque genre de critère et chaque opérateur, un critère refusé → `400`
+     (`criteria[<rang>]`) ; `filterId` du filtre initial → ses lignes, inconnu → `404` ; les routes
+     des filtres (`201`, la liste, un filtre, `404`) ;
+   - route ou méthode inconnues → `404` ;
+   - `MOCK_DELAY_MS` : une réponse retardée.
+4. **Déterminisme** : générer une seconde fois dans un dossier vide et comparer les fichiers
+   générés : aucun écart ; puis régénérer sur place : aucun fichier ne change.
+5. Si le domaine a une démonstration (`refresh-front`), la lancer avec le mock sur le port de
+   `code.api` (configuration `backend-mock`) : liste, fiche, création, modification, suppression,
+   recherche.
+6. Arrêter les serveurs et vérifier qu'aucun processus Java n'écoute encore (`mvn` lance une JVM
+   enfant qui peut survivre). Ne pas laisser le mock tourner sans demande ; ne pas commiter sans
+   demande.
+
+## 9. Rendre compte
+
+- **Traçabilité** : route → opération de `I<X>Service` → classe du PIM (`xmi:id`) qui la demande →
+  `<X>ServiceMock`.
+- Fichiers **créés**, **réécrits**, **supprimés**, **laissés tels quels**, orphelins, revue des
+  fichiers écrits à la main (section 7).
+- Les **données calculées** et leur règle ; les attributs affichés que le mock ne modifie pas (3.1).
+- Écarts acceptés, avertissements, points « à confirmer » rencontrés (liste et options sur le même
+  chemin, suppression sans contrôle d'intégrité).
+- Le résultat du build, de la vérification route par route, du contrôle de déterminisme et, s'il a
+  eu lieu, du parcours de la démonstration.
+- Pour lancer : la configuration `backend-mock` de `.claude/launch.json` (`mvn -pl api
+  spring-boot:run` dans `<domaine>-backend`), puis la démonstration du front, dont le relais `/api`
+  vise `http://localhost:<port>`.

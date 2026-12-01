@@ -30,12 +30,11 @@
             <groupId>{{groupIdBackend}}</groupId>
             <artifactId>{{domaine}}-service</artifactId>
         </dependency>
-        <!-- Profil mock (étape 4 bis : décommenter avec le module service-mock)
+        <!-- Profil mock : le mock, en mémoire -->
         <dependency>
             <groupId>{{groupIdBackend}}</groupId>
             <artifactId>{{domaine}}-service-mock</artifactId>
         </dependency>
-        -->
         <!-- Profil production : le service, ses règles, ses mappers, et la DAL du domaine -->
         <dependency>
             <groupId>{{groupIdBackend}}</groupId>

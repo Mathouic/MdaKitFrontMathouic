@@ -4,9 +4,13 @@
 # Port d'écoute : celui de code.api (generation.conf), cible du relais /api de la démonstration.
 server.port=${PORT:{{port}}}
 
-# Choix de l'implémentation de chaque I<X>Service par profil Spring : mock (tester le front) ou
-# production (le service sur la DAL) ; le déploiement active production
-# (--spring.profiles.active=production). Le profil par défaut est le mock ; tant que le module
-# service-mock n'existe pas (étape 4 bis), c'est production.
-# spring.profiles.default=mock
-spring.profiles.default=production
+# Choix de l'implémentation de chaque I<X>Service par profil Spring : mock par défaut (tester le
+# front), ou production (le service sur la DAL), que le déploiement active
+# (--spring.profiles.active=production).
+spring.profiles.default=mock
+
+# Profil mock : le dossier du jeu de données initial, relatif au dossier de lancement (le module api
+# pour mvn -pl api spring-boot:run), et le délai ajouté à chaque réponse, en millisecondes (pour
+# voir les attentes du front).
+mock.data-dir=${MOCK_DATA_DIR:../service-mock/data}
+mock.delay-ms=${MOCK_DELAY_MS:0}

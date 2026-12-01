@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- ÉCRIT À LA MAIN. Créé une seule fois par le générateur (skill refresh-bll), jamais réécrit :
      le projet Maven multi-module du serveur du domaine {{domaine}} (09-architecture-api-bff.md,
-     section 3) : service (le contrat), service-mock (le mock, étape 4 bis), service-dal (la
-     production, sur la DAL {{domaine}}-dal) et api (l'API exposée, Spring Boot). -->
+     section 3) : service (le contrat), service-mock (le mock), service-dal (la production, sur
+     la DAL {{domaine}}-dal) et api (l'API exposée, Spring Boot). -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -25,9 +25,7 @@
 
     <modules>
         <module>service</module>
-        <!-- Étape 4 bis : décommenter avec le module service-mock
         <module>service-mock</module>
-        -->
         <module>service-dal</module>
         <module>api</module>
     </modules>

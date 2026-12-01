@@ -56,7 +56,6 @@ generation:
   front: <répertoire du front>             # workspace npm (platform/, streams/<domaine>/)
   dal: <répertoire>                        # lu par refresh-dal seulement
   backend: <répertoire>                    # lu par refresh-bll et refresh-backend-mock
-  backendMock: <répertoire du backend mock> # lu par refresh-backend-mock seulement
 sources:
   module: <racine du module MDA>           # src/platform ; par défaut <racine>
   xmiFront: XMI/front                      # dossier du PIM front ; par défaut <racine>/XMI/front

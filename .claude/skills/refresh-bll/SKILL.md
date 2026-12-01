@@ -8,8 +8,9 @@ description: Crée ou met à jour le serveur de production du domaine, <domaine>
 Ce skill produit, dans le répertoire `generation.backend` de `generation.conf`, le projet Maven
 **`<domaine>-backend`** (`09-architecture-api-bff.md`) : l'API exposée, la BLL de type BFF et sa
 réalisation de production sur la DAL du domaine (`<domaine>-dal`, skill `refresh-dal`). Le mock
-(module `service-mock`) est l'affaire du skill `refresh-backend-mock` (étape 4 bis) : ce skill
-prépare sa place, en commentaire.
+(module `service-mock`) est l'affaire du skill `refresh-backend-mock`, qui applique aussi les
+gabarits partagés (`service`, `api`) : le projet se construit avec ses quatre modules, les deux
+skills lancés (s'il manque `service-mock`, le signaler et proposer `refresh-backend-mock`).
 
 | Règle | Rôle ici |
 |---|---|
@@ -160,7 +161,7 @@ Relire, et signaler sans corriger :
 - `<X>ServiceBusinessRule` : un corps `valid<Opération>Body` manquant, une référence nouvelle
   non contrôlée ;
 - `MockConfiguration`, `pom.xml` et `application.properties` : la partie mock encore en
-  commentaire alors que le module `service-mock` existe (étape 4 bis faite), ou l'inverse ; une
+  commentaire (serveur produit avant l'étape 4 bis, `refresh-backend-mock`, section 4.4) ; une
   version de Spring Boot, de Java ou d'Hibernate qui ne suit plus `09-architecture-api-bff.md`,
   sections 2 et 3 ;
 - `import.sql` : une table ou une colonne qui n'existe plus dans le mapping de la DAL.
@@ -213,8 +214,7 @@ Corriger seulement si l'utilisateur le demande.
 - Par ressource : l'étape 2 déduite et les références contrôlées ; les opérations qui lèvent
   `NotImplementedServiceException` (filtres enregistrés).
 - Écarts acceptés, avertissements (dont M13 à M15), points « à confirmer » rencontrés (liste
-  et options sur le même chemin, profil par défaut transitoire tant que le mock n'est pas dans
-  `<domaine>-backend`).
+  et options sur le même chemin).
 - Le résultat du build, de la vérification route par route, du contrôle de déterminisme et,
   s'il a eu lieu, du parcours de la démonstration.
 - Pour lancer : la configuration `backend-production-h2` de `.claude/launch.json` (H2), ou

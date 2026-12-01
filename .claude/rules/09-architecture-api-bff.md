@@ -1,6 +1,7 @@
 # Architecture du serveur : API exposée et BLL de type BFF
 
-> Statut : 2026-12-01 (étape 4 : skill `refresh-bll`, variables en section 17). Cette règle explique l'architecture **côté serveur** du passage
+> Statut : 2026-12-01 (étape 4 : skill `refresh-bll`, variables en section 17 ; étape 4 bis : le
+> mock dans le module `service-mock`, section 10). Cette règle explique l'architecture **côté serveur** du passage
 > « requête HTTP du front → traitement » : une **API exposée** (Spring), mince, qui confie
 > le traitement à une **BLL de type BFF** (*Backend For Frontend*), dont les composants
 > s'appellent **Service**, et qui s'appuie sur la **DAL générée** du domaine. Elle porte
@@ -57,7 +58,7 @@ ApiProxy du front ──HTTP──▶ <X>Controller ──▶ I<X>Service
 | API exposée | Spring Boot 4.1 (`spring-boot-starter-webmvc`, Jackson 3) |
 | Injection | Spring IoC (le contexte de l'application Spring Boot) |
 | DAL | La DAL du domaine : Hibernate ORM 7, générée depuis le PIM de la DAL (skill `refresh-dal`, `12-architecture-dal.md`) |
-| Mock | En mémoire, jeux de données `data/*.json` (skill `refresh-backend-mock`) |
+| Mock | En mémoire, jeu de données `service-mock/data/*.json` (skill `refresh-backend-mock`) |
 
 ## 3. Projet d'un domaine
 
@@ -82,7 +83,7 @@ les mappers dans `mapper` (`10-mapper.md`, section 2.1) :
 | Module | Contenu | Dépend de |
 |---|---|---|
 | `service` | Le contrat : `I<X>Service`, les DTO, les exceptions, `<X>ConventionValidator` | JDK seul |
-| `service-mock` | `<X>ServiceMock` et son stockage en mémoire | `service` |
+| `service-mock` | `<X>ServiceMock`, son stockage en mémoire (`MockStore`) et son jeu de données (`data/`) | `service` |
 | `service-dal` | `<X>Service`, `<X>ServiceBusinessRule(Base)`, `<X>Mapper` | `service`, la DAL du domaine |
 | `api` | `<X>Controller`, `ApiErrors`, `ApiRequestLog`, l'application Spring Boot, la configuration Spring | `service`, `service-mock`, `service-dal`, la DAL |
 
@@ -96,6 +97,7 @@ Un module ne voit que ce qu'il déclare : une dépendance interdite (section 13)
 | `<racine>` | `service` | `I<X>Service`, les exceptions, `<X>ConventionValidator` |
 | `<racine>.dto` | `service` | Les DTO (section 5) |
 | `<racine>.mapper` | `service-dal` | `<X>Mapper`, `MapperConversions` (`10-mapper.md`) |
+| `<racine>.mock` | `service-mock` | `<X>ServiceMock`, `<X>Record`, `<X>MockSearchFilter`, `MockStore`, `MockCollection`, `MockDataReader` |
 | `<racine>.service` | `service-dal` | `<X>Service`, `<X>ServiceBusinessRule(Base)`, `<X>SearchFilter`, `PageSlice` |
 | `<racine>.api` | `api` | `<X>Controller`, `ApiErrors`, `ApiRequestLog`, `BackendApplication` |
 | `<racine>.api.config` | `api` | `ProductionConfiguration`, `MockConfiguration` (section 11) |
@@ -605,11 +607,21 @@ côté à l'autre : grammaire, formes, conversions, validation et code produit s
   pour les contrôles de convention, il rend **les mêmes erreurs**. Il vérifie lui-même, dans
   ses données, l'existence des références désignées, et celle de l'occurrence à modifier
   (`id` du corps inconnu : `404`).
-- Il garde ses données en mémoire, chargées au démarrage depuis `data/<xs>.json` et
-  `data/<xs>-filtres.json` ; les écritures sont perdues au redémarrage. Il n'a ni
-  transaction, ni règle métier, ni mapper.
-- Il ne dépend que du module `service` (jamais de la DAL, ni de Spring).
-- Il est produit par le skill `refresh-backend-mock`, dont il suit le régime.
+- Il garde ses données en mémoire (`MockStore`, une `MockCollection` par ressource et par
+  entité qui a une recherche), chargées au démarrage depuis `service-mock/data/<xs>.json` et
+  `data/<xs>-filtres.json` ; les écritures sont perdues au redémarrage. Une occurrence gardée
+  est un `<X>Record` : l'union des champs des écrans, sans les données calculées, qu'il
+  calcule à chaque réponse. Il n'a ni transaction, ni règle métier, ni mapper. Il ne lève
+  jamais `NotImplementedServiceException` : il réalise tout le contrat.
+- Il ne dépend que du module `service` (jamais de la DAL, ni de Spring, ni du JSON) : le jeu
+  de données lui est lu par la configuration du profil mock (`MockConfiguration`, section
+  11), au travers de l'interface `MockDataReader`.
+- Il applique les critères d'une recherche par sa propre copie du filtre de la production
+  (`<X>MockSearchFilter`), mêmes comparaisons (`08-vue-search.md`, section 2).
+- Il est **entièrement généré** par le skill `refresh-backend-mock` (gabarits
+  `template/mock/`), sauf son `pom.xml` et son jeu de données, écrits à la main, produits
+  complets à leur première création. Il se lance par le profil par défaut :
+  `mvn -pl api spring-boot:run`.
 
 ## 11. Spring IoC
 
@@ -621,7 +633,7 @@ du mock ne portent **aucune** annotation Spring : elles sont déclarées par des
 | Objet | Portée | Profil | Obtenu par |
 |---|---|---|---|
 | `<X>Controller` | Singleton | Tous | Spring (web) |
-| `<X>ServiceMock` | Singleton | `mock` | Le contrôleur, comme `I<X>Service` |
+| `<X>ServiceMock`, `MockStore` | Singleton | `mock` | Le contrôleur, comme `I<X>Service` ; le `MockStore` par le constructeur de chaque `<X>ServiceMock` |
 | `<X>Service` | Singleton | `production` | Le contrôleur, comme `I<X>Service` |
 | `<X>ServiceBusinessRule`, `<X>Mapper`, `I<X>Repository`, `SessionFactory` | Singleton | `production` | Le service (règles, mapper, repositories), par son constructeur ; la `SessionFactory` par la seule configuration |
 | `ITransactionRepository` (`TransactionRepositoryHibernateImpl`) | **Prototype** : une instance, donc une session, par demande | `production` | Le service, **à chaque opération**, par un `Supplier<ITransactionRepository>` que la configuration construit sur l'`ObjectProvider` de Spring (`provider::getObject`) |
@@ -639,18 +651,20 @@ du mock ne portent **aucune** annotation Spring : elles sont déclarées par des
   `api`, ajoutée aux arguments de la JVM (un `hibernate.properties` du classpath de test ne
   suffit pas : celui de la DAL passe devant).
 
-**Deux classes `@Configuration`**, écrites à la main, créées complètes par le skill
-`refresh-bll`, dans `<racine>.api.config` :
+**Deux classes `@Configuration`**, écrites à la main, créées complètes à leur première
+création, dans `<racine>.api.config` : `ProductionConfiguration` par le skill `refresh-bll`,
+`MockConfiguration` par le premier des deux skills :
 
 | Classe | Profil | Contenu |
 |---|---|---|
 | `ProductionConfiguration` | `production` | La `SessionFactory` (`new org.hibernate.cfg.Configuration().configure().buildSessionFactory()`, `destroyMethod = "close"`) ; `ITransactionRepository` en `@Scope("prototype")` ; un `I<C>Repository` par classe de la DAL lue (triées par nom) ; par ressource, son `<X>Mapper`, son `<X>ServiceBusinessRule` et son `I<X>Service` (`new <X>Service(transactions::getObject, …)`, sur un `ObjectProvider<ITransactionRepository>`) |
-| `MockConfiguration` | `mock` | Un `I<X>Service` par ressource (`new <X>ServiceMock(…)`). **Tant que le module `service-mock` n'existe pas (étape 4 bis), ses beans sont en commentaire**, comme le module dans le `pom.xml` parent et la dépendance dans `api/pom.xml` |
+| `MockConfiguration` | `mock` | Le `MockStore` (`new MockStore(file -> read(mapper, …), delayMs)` : le JSON du dossier `mock.data-dir` lu par l'`ObjectMapper` de Spring, un fichier absent rendant une liste vide ; le délai `mock.delay-ms`) ; un `I<X>Service` par ressource (`new <X>ServiceMock(store)`) |
 
-**Profil par défaut, transitoire** : `spring.profiles.default=production` tant que le mock
-n'est pas dans `<domaine>-backend` ; la ligne `spring.profiles.default=mock` est écrite en
-commentaire dans `application.properties`, à rétablir à l'étape 4 bis (décision du
-2026-12-01 : c'est la configuration Spring IoC qui choisit l'implémentation).
+**Profil par défaut** : `mock` (`spring.profiles.default=mock`, décision du 2026-12-01 : c'est
+la configuration Spring IoC qui choisit l'implémentation). `application.properties` donne
+aussi `mock.data-dir=${MOCK_DATA_DIR:../service-mock/data}` (relatif au dossier de
+lancement, le module `api` pour `mvn -pl api spring-boot:run`) et
+`mock.delay-ms=${MOCK_DELAY_MS:0}`.
 
 Sans base joignable, le profil `production` ne démarre pas (la `SessionFactory` échoue) : c'est
 voulu, le service n'a pas d'autre source.
@@ -700,13 +714,14 @@ section 13). Le front lit aussi des statuts que le serveur ne produit pas encore
 
 Mêmes régimes que le front (`04-architecture-front.md`, section 4.4). Le générateur du serveur
 est le skill `refresh-bll` ; les modules partagés avec le mock (`service`, `api`) viennent des
-gabarits `template/backend/`, que le skill `refresh-backend-mock` applique tels quels (étape
-4 bis). En-têtes :
+gabarits `template/backend/`, que le skill `refresh-backend-mock` applique tels quels ; le
+module `service-mock` vient des gabarits `template/mock/`. En-têtes :
 
 | Fichier | En-tête |
 |---|---|
 | Généré, modules `service` et `api` | `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par les skills refresh-bll et refresh-backend-mock :` |
 | Généré, module `service-dal` (règles de base, filtre de recherche) | `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-bll :` |
+| Généré, module `service-mock` | `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-backend-mock :` |
 | `<X>Mapper`, `MapperConversions`, `PageSlice` | `10-mapper.md`, section 9.3 ; `// GÉNÉRÉ par le skill refresh-bll (…) :` |
 | Écrit à la main | `// ÉCRIT À LA MAIN. Créé une seule fois par le générateur (skill refresh-bll[ ou refresh-backend-mock]), jamais réécrit :` (`<!-- … -->` en XML, `# …` en propriétés, `-- …` en SQL) |
 
@@ -717,6 +732,7 @@ génération.`
 |---|---|
 | `service` : `I<X>Service`, les DTO, les exceptions, `<X>ConventionValidator` | `pom.xml` (parent et modules), `README.md` |
 | `service-dal` : `<X>ServiceBusinessRuleBase`, `<X>SearchFilter`, `PageSlice`, `<X>Mapper`, `MapperConversions` | `service-dal` : `<X>Service` (séquence de la section 7.1, étape 2 déduite, section 7.6), `<X>ServiceBusinessRule` (section 8) |
+| `service-mock` : `<X>ServiceMock`, `<X>Record`, `<X>MockSearchFilter`, `MockStore`, `MockCollection`, `MockDataReader` | `service-mock` : `pom.xml`, `data/<xs>.json`, `data/<xs>-filtres.json` (le jeu de données) |
 | `api` : `<X>Controller`, `ApiErrors`, `ApiRequestLog` | `api` : `BackendApplication`, `config/ProductionConfiguration`, `config/MockConfiguration` (section 11), `application.properties` ; `src/test/resources/import.sql` (le jeu de vérification sur H2) |
 
 - Le service de production et ses règles sont écrits à la main : la séquence de chaque
@@ -728,7 +744,7 @@ génération.`
 - Une ressource ajoutée au PIM après la première génération n'apparaît pas dans
   `ProductionConfiguration` : le skill le signale (ses beans sont à écrire), il ne la réécrit
   pas.
-- `<X>ServiceMock` et ses données suivent le régime du skill `refresh-backend-mock`.
+- Le mock, lui, est entièrement dit par le PIM front : il est généré, sauf son jeu de données.
 - La DAL suit son propre régime (skill `refresh-dal`, `12-architecture-dal.md`, section 8) :
   tout y est généré, elle ne se modifie jamais depuis le serveur.
 
@@ -747,9 +763,10 @@ génération.`
 | Opérations | Celles de la section 5, mêmes noms dans le contrôleur et le service | `getExemplePage` |
 | DTO | `<X>ItemDto`, `<X>PageDto`, `<X>Dto`, `<X>InputDto`, `<X>OptionDto`, `<X>SearchDto`, `<X>CriterionDto`, `<X>SavedFilterDto`, `<X>FilterInputDto` | `ExemplePageDto` |
 | Exceptions | `ServiceException`, `InvalidServiceException`, `NotFoundServiceException`, `NotImplementedServiceException` | — |
-| Profils Spring | `mock` (par défaut ; `production` tant que le mock n'est pas dans `<domaine>-backend`, section 11), `production` | — |
+| Mock | `<X>ServiceMock`, `<X>Record`, `<X>MockSearchFilter` ; `MockStore` (accesseurs `<x>Records()`, `<x>SavedFilters()`), `MockCollection`, `MockDataReader` | `ExempleServiceMock` |
+| Profils Spring | `mock` (par défaut, section 11), `production` | — |
 | Attributs du service | `transactions` (le `Supplier`), `rules`, `mapper`, `<x>Repository` (un par repository) | `exempleRepository` |
-| Journal | `[api] <méthode> <chemin> → <statut>` (une ligne par requête) ; `[service] <opération> : <arguments>` | `[api] GET /api/exemples?page=2&taille=50 → 200` |
+| Journal | `[api] <méthode> <chemin> → <statut>` (une ligne par requête) ; `[service] <opération> : <arguments>` (production) ; `[mock] <opération> : <arguments>` (mock) | `[api] GET /api/exemples?page=2&taille=50 → 200` |
 | Instances | Le nom de la classe, première lettre en minuscule | `exempleService` |
 
 ## 16. Questions encore ouvertes
@@ -767,9 +784,9 @@ génération.`
 
 ## 17. Variables des gabarits
 
-Les gabarits `template/backend/` (modules `service` et `api`, partagés avec le mock) et
-`template/bll/` (projet parent, module `service-dal`, configuration du profil production)
-suivent la syntaxe de `02-pim-vers-code.md`, section 11.2, et un manifeste de même forme, dont
+Les gabarits `template/backend/` (modules `service` et `api`, partagés par les deux skills),
+`template/bll/` (projet parent, module `service-dal`, configuration du profil production) et
+`template/mock/` (module `service-mock`) suivent la syntaxe de `02-pim-vers-code.md`, section 11.2, et un manifeste de même forme, dont
 `sortie` est relative au projet `<domaine>-backend` ; une `condition` d'un fichier répété est
 évaluée pour chaque élément. Le générateur **calcule** les valeurs ci-dessous (imports, listes,
 noms) ; les gabarits ne font que les placer. Une variable qui manque est un défaut du gabarit.
@@ -786,14 +803,15 @@ classe n'y figure que si le fichier produit l'emploie.
 |---|---|---|
 | `Domaine`, `domaine`, `paquetDomaine` | Nom du `<<Domain>>` ; en minuscules, mots séparés par `-` ; sans tiret | `Catalog`, `catalog` |
 | `paquetRacine`, `dossierRacine` | `<paquetBackend>.<paquetDomaine>` (section 3) ; en dossiers | `org.mathouic.labs.serv.catalog` |
-| `paquetDto`, `paquetMapper`, `paquetService`, `paquetApi` et les `dossier…` | `<racine>.dto`, `.mapper`, `.service`, `.api` | |
+| `paquetDto`, `paquetMapper`, `paquetService`, `paquetApi`, `paquetMock` et les `dossier…` | `<racine>.dto`, `.mapper`, `.service`, `.api`, `.mock` | |
 | `groupIdBackend`, `groupIdDal` | `code.groupIdBackend`, `code.groupIdDal` | `org.mathouic.labs` |
 | `port` | Le port de `code.api` | `8080` |
 | `ressources` | Une par ressource (section 3), dans l'ordre des noms ; gabarits `template/backend/` | |
 | `ressourcesMappees` | Les mêmes, avec leurs variables de production et du mapper ; gabarits `template/bll/` | |
-| `parties` | Une par composition d'un `<<Form>>` : `Partie`, `Ressource`, `EcranForm`, `role`, `composants` | |
+| `ressourcesMock` | Les mêmes, avec leurs variables du mock ; gabarits `template/mock/` | |
+| `parties` | Une par composition d'un `<<Form>>` : `Partie`, `partie`, `Ressource`, `EcranForm`, `role`, `multiple` (composition `*`), `composants` (avec, pour le mock, `lecture`) | |
 | `repositoriesConfig` | Les classes de la DAL lues par un mapper, une règle ou un service, triées : `Classe`, `classe` | `Categorie` |
-| `importsApiErrors`, `importsConfigProduction` | Imports de `ApiErrors` et de `ProductionConfiguration` | |
+| `importsApiErrors`, `importsConfigProduction`, `importsConfigMock`, `importsStore` | Imports de `ApiErrors`, de `ProductionConfiguration`, de `MockConfiguration` et de `MockStore` | |
 
 **Ressource** (élément de `ressources` et de `ressourcesMappees`)
 
@@ -826,3 +844,28 @@ section 11)
 | `libelleOption` | Le composant libellé de `<X>OptionDto` (premier attribut qui n'est pas l'identité, `07-vue-form.md`, section 8) : tri des options | `name` |
 | `criteresFiltrables` | Les éléments de `criteres` qui sont un composant de `<X>ItemDto` | |
 | `importsRegleBase`, `importsRegle`, `importsServiceProduction`, `importsFiltre` | Imports de `<X>ServiceBusinessRuleBase`, `<X>ServiceBusinessRule`, `<X>Service`, `<X>SearchFilter` | |
+
+**Mock** (élément de `ressourcesMock`, en plus des variables d'une ressource ; `libelleOption`
+et `criteresFiltrables` comme en production)
+
+| Variable | Valeur | Ex. |
+|---|---|---|
+| `composantsRecord` | Les composants de `<X>Record` (section 10 ; `refresh-backend-mock`, section 3.1) : `id`, puis les champs gardés ; `nom`, `typeJava`, `lecture` (l'expression qui le lit dans une ligne du jeu de données, `MockStore`), `creation` et `modification` (sa valeur dans `create<X>` et `update<X>`) | `name`, `text(row, "name")`, `input.name()`, `input.name()` |
+| `valeurMock` | Dans `composantsItem`, `composantsDto`, `composantsOption` : la valeur du composant, lue dans le `record` (`record.<nom>()`) ou calculée (`<nom>Of(record)`) | `categoryOf(record)` |
+| `calculs` | Les données calculées (section 10) : `nom`, `champ` (le `<rôle>Id`), `RessourceRef`, `ressourceRef` (la ressource de la référence), `libelleRef` (son libellé) | `category`, `categoryId`, `Category`, `category`, `name` |
+| `referencesMock` | Les `<rôle>Id` de `<X>InputDto` à contrôler : `champ`, `Reference` (la classe du PIM front, pour le message), `RessourceRef`, `ressourceRef` | `categoryId`, `Category` |
+| `aValidation` | La ressource a des contrôles de convention : `aList` ou `aForm` | |
+| `aImportsRecord` | `importsRecord` n'est pas vide | |
+| `importsRecord`, `importsServiceMock`, `importsFiltreMock` | Imports de `<X>Record`, `<X>ServiceMock`, `<X>MockSearchFilter` | |
+
+Expressions du mock, calculées par le générateur :
+
+| Composant de `<X>Record` | `lecture` | `creation` | `modification` |
+|---|---|---|---|
+| `id` | `text(row, "id")` | `this.store.<x>Records().nextId()` | `existing.id()` |
+| Champ de `<X>InputDto`, `String` / `Long` / `Double` / `Boolean` | `text`, `integer`, `real`, `bool(row, "<nom>")` | `input.<nom>()` | `input.<nom>()` |
+| Composition `1` (`<Partie>Dto`) | `<partie>Dto(object(row, "<nom>"))` | `input.<nom>()` | `input.<nom>()` |
+| Composition `*` (`List<<Partie>Dto>`) | `<partie>Dtos(row, "<nom>")` | `input.<nom>() == null ? new ArrayList<<Partie>Dto> () : input.<nom>()` | idem |
+| Champ gardé absent de `<X>InputDto` | comme ci-dessus | `null` | `existing.<nom>()` |
+
+Un composant d'une partie (`composants` de `parties`) a la même `lecture`, sur sa ligne.
