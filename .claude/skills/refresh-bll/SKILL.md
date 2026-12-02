@@ -138,9 +138,16 @@ obligatoires d'un type primitif (`int`, `float`, `boolean`) renseignées ; ident
 lisibles (`cat-1`, `prod-1`).
 
 **Lancement** : dans `<racine>/.claude/launch.json` (créé s'il manque), ajouter ou mettre à
-jour, par son nom, la configuration `backend-production-h2` : `mvn -f <backend>/<domaine>-backend/pom.xml
--pl api spring-boot:run` avec les arguments de la section 8, étape 3, et le port de `code.api`.
-Elle partage ce port avec `backend-mock` : une seule des deux tourne à la fois.
+jour, par leur nom, deux configurations, sur le port de `code.api` :
+
+- `backend-production-h2` : `mvn -f <backend>/<domaine>-backend/pom.xml -pl api spring-boot:run`
+  avec les arguments de la section 8, étape 3 (base H2 en mémoire, remplie par `import.sql`) ;
+- `backend-production` : `mvn -f <backend>/<domaine>-backend/pom.xml -pl api spring-boot:run
+  -Dspring-boot.run.profiles=production`, sur la base PostgreSQL de `hibernate.properties` (projet
+  `<domaine>-dal`). Une autre base se donne par `"-Dbackend.jvmArguments=-Dhibernate.connection.url=…"`
+  (`09-architecture-api-bff.md`, section 11), sans toucher à `hibernate.properties`.
+
+Elles partagent ce port avec `backend-mock` : une seule des trois tourne à la fois.
 
 ## 6. Orphelins
 

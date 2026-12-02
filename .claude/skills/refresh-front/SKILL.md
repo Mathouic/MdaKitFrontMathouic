@@ -234,7 +234,7 @@ l'utilisateur créera s'il le souhaite.
 
 | Cas | Traitement |
 |---|---|
-| `<front>` absent ou vide | Le créer ; y copier `assets/workspace/` (`package.json`, `.gitignore`), repère `__racine__` = nom du dossier `<front>` en minuscules, mots séparés par `-` |
+| `<front>` absent ou vide | Le créer ; y copier `assets/workspace/` (`package.json`, `.gitignore`), repère `__racine__` = nom du dossier `<front>` en minuscules, mots séparés par `-` : un mot commence à chaque majuscule qui suit une minuscule ou un chiffre, `_` devient `-`, deux `-` de suite n'en font qu'un (`CatalogFrontMda_Lab-2` → `catalog-front-mda-lab-2`) |
 | `package.json` dont `workspaces` couvre `platform/*` et `streams/*` | Garder le dépôt |
 | `package.json` sans ces `workspaces` | **Point à décider** : ajouter les deux motifs, ou changer `generation.front`. Ne rien écrire dans `<front>` avant la réponse |
 
