@@ -24,9 +24,9 @@ catégorie ; la DAL range les produits dans la catégorie). Le pont entre les de
 **entrée** de la génération, comme les deux PIM.
 
 ```text
-XMI/front/PIM.xmi ──▶ DTO de <X> (09, section 5) ─┐
+PIM front (XMI/<modèle>.xmi) ──▶ DTO de <X> (09, section 5) ─┐
                                                  ├─ XMI/correspondances/<…>.<X>Mapper.map ──▶ <X>Mapper (généré)
-XMI/dal/<PIM>.xmi ──▶ <C>Entity (12, section 3) ─┘
+PIM DAL  (XMI/<modèle>.xmi) ──▶ <C>Entity (12, section 3) ─┘
 ```
 
 - **Une ressource, un fichier, un mapper.** Toute ressource `<X>` du domaine

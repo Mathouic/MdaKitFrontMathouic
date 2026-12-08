@@ -40,8 +40,7 @@ dossier du module (parent du `.claude/` qui contient ce skill). Un chemin relati
 | `generation.conf` lui-même | Tout ce qui suit | Le signaler et s'arrêter |
 | `generation.backend` | **`<backend>`** : le répertoire où créer `<domaine>-backend` | Demander le répertoire (proposer celui de `generation.dal`) et le ranger dans le fichier |
 | `generation.dal` | Le projet `<domaine>-dal`, à installer avant la construction | Lancer d'abord `refresh-dal` |
-| `sources.xmiFront` (défaut `XMI/front`) | Le PIM front : le domaine, ses écrans, leurs attributs et relations | `PIM.xmi` absent : demander de l'exporter et s'arrêter |
-| `sources.xmiDal` (défaut `XMI/dal`) | Le PIM de la DAL : les classes, attributs et extrémités désignés par les correspondances | Aucun PIM, ou plusieurs : D1, s'arrêter |
+| `sources.xmi` (défaut `XMI`) | **`<XMI>`** : le modèle Modelio (l'unique `.xmi` du dossier hors `*.profile.xmi`) et ses profils : le PIM front (le domaine, ses écrans, leurs attributs et relations) et le PIM de la DAL (les classes, attributs et extrémités désignés par les correspondances) | Aucun modèle, ou plusieurs : demander de l'exporter de Modelio dans `<XMI>` et s'arrêter ; pas de `PimModelType` : D1 |
 | `sources.correspondances` (défaut `XMI/correspondances`) | Un fichier `.map` par ressource (`10-mapper.md`, section 2) | Un fichier manquant : M1, s'arrêter |
 | `code.paquetBackend` | La racine des paquets Java du serveur | Proposer `org.mathouic.labs.serv`, le ranger après accord |
 | `code.paquetsDal`, `code.groupIdDal` | Les noms qualifiés de la DAL, la dépendance `<domaine>-dal` | Comme `refresh-dal`, section 1 |

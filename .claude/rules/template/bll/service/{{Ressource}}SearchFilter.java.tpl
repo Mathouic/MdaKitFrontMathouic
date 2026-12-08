@@ -1,7 +1,7 @@
 {{! Les critères d'une recherche appliqués aux lignes de la liste (09-architecture-api-bff, section }}
 {{! 7.5 ; 08-vue-search, section 2). `criteresFiltrables` : les critères qui sont un champ de }}
 {{! <X>ItemDto ; `importsFiltre` : calculé (09, section 17). }}
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-bll :
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}) par le skill refresh-bll :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetService}};
 

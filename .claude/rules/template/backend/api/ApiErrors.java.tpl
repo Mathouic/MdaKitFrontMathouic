@@ -1,6 +1,6 @@
 {{! Le seul traducteur exception → statut HTTP (09-architecture-api-bff, section 12 ; 13-exceptions, }}
 {{! section 4.2) : un seul corps d'erreur. `importsApiErrors` : calculé (09, section 17). }}
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par les skills refresh-bll et refresh-backend-mock :
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}) par les skills refresh-bll et refresh-backend-mock :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetApi}};
 

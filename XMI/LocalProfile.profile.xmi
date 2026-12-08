@@ -1,0 +1,516 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uml:Profile xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/3.0.0/UML" xmi:id="_FI6BsO4_EfGnnLOl10znSw" name="LocalProfile" metaclassReference="_FI6CGO4_EfGnnLOl10znSw _FI6CGe4_EfGnnLOl10znSw _FI6CGu4_EfGnnLOl10znSw _FI6CG-4_EfGnnLOl10znSw _FI6CHO4_EfGnnLOl10znSw _FI6CHe4_EfGnnLOl10znSw _FI6CHu4_EfGnnLOl10znSw _FI6CH-4_EfGnnLOl10znSw _FI6CIO4_EfGnnLOl10znSw _FI6CIe4_EfGnnLOl10znSw _FI6CIu4_EfGnnLOl10znSw _FI6CI-4_EfGnnLOl10znSw _FI6CJO4_EfGnnLOl10znSw _FI6CJe4_EfGnnLOl10znSw _FI6CJu4_EfGnnLOl10znSw _FI6CJ-4_EfGnnLOl10znSw">
+  <eAnnotations xmi:id="_FI6Bse4_EfGnnLOl10znSw" source="Objing">
+    <contents xmi:type="uml:Property" xmi:id="_FI6Bsu4_EfGnnLOl10znSw" name="Module">
+      <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6Bs-4_EfGnnLOl10znSw" value="abd0fca5-8607-4895-9b10-0bfe52725367"/>
+    </contents>
+    <contents xmi:type="uml:Property" xmi:id="_FI6BtO4_EfGnnLOl10znSw" name="ID">
+      <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6Bte4_EfGnnLOl10znSw" value="6f10e63a-1afe-4d4e-8ce8-7dbf2221ae11"/>
+    </contents>
+  </eAnnotations>
+  <eAnnotations xmi:id="_FI6Btu4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+    <contents xmi:type="ecore:EPackage" xmi:id="_FI6Bt-4_EfGnnLOl10znSw" name="LocalProfile" nsURI="http:///schemas/LocalProfile/_FEc_gO4_EfGnnLOl10znSw/0" nsPrefix="LocalProfile">
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6BuO4_EfGnnLOl10znSw" name="FunctionalParameterType">
+        <eAnnotations xmi:id="_FI6Bue4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6CKO4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6Buu4_EfGnnLOl10znSw" name="base_Interface" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Interface"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6BvO4_EfGnnLOl10znSw" name="FunctionalParameter">
+        <eAnnotations xmi:id="_FI6Bve4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6CL-4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6Bvu4_EfGnnLOl10znSw" name="base_Parameter" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Parameter"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6BwO4_EfGnnLOl10znSw" name="base_ClassifierTemplateParameter" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//ClassifierTemplateParameter"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6Bwu4_EfGnnLOl10znSw" name="base_OperationTemplateParameter" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//OperationTemplateParameter"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6BxO4_EfGnnLOl10znSw" name="View">
+        <eAnnotations xmi:id="_FI6Bxe4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6CPO4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6Bxu4_EfGnnLOl10znSw" name="base_Component" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Component"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6ByO4_EfGnnLOl10znSw" name="GlobalInstance">
+        <eAnnotations xmi:id="_FI6Bye4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6CQ-4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6Byu4_EfGnnLOl10znSw" name="base_Property" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Property"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6BzO4_EfGnnLOl10znSw" name="Global">
+        <eAnnotations xmi:id="_FI6Bze4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6CSu4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6Bzu4_EfGnnLOl10znSw" name="base_Lifeline" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Lifeline"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6B0O4_EfGnnLOl10znSw" name="create">
+        <eAnnotations xmi:id="_FI6B0e4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6CUe4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B0u4_EfGnnLOl10znSw" name="base_Dependency" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Dependency"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B1O4_EfGnnLOl10znSw" name="base_Extend" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Extend"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B1u4_EfGnnLOl10znSw" name="base_Include" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Include"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6B2O4_EfGnnLOl10znSw" name="binding">
+        <eAnnotations xmi:id="_FI6B2e4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6CXu4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B2u4_EfGnnLOl10znSw" name="base_Class" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Class"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6B3O4_EfGnnLOl10znSw" name="Out">
+        <eAnnotations xmi:id="_FI6B3e4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6CZe4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B3u4_EfGnnLOl10znSw" name="base_Operation" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Operation"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B4O4_EfGnnLOl10znSw" name="base_Reception" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Reception"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B4u4_EfGnnLOl10znSw" name="base_RedefinableTemplateSignature" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//RedefinableTemplateSignature"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B5O4_EfGnnLOl10znSw" name="base_TemplateSignature" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//TemplateSignature"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EAttribute" xmi:id="_FI6B5u4_EfGnnLOl10znSw" name="channel" ordered="false">
+          <eType xmi:type="ecore:EDataType" href="http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6B6O4_EfGnnLOl10znSw" name="In">
+        <eAnnotations xmi:id="_FI6B6e4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6Ce-4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B6u4_EfGnnLOl10znSw" name="base_Operation" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Operation"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B7O4_EfGnnLOl10znSw" name="base_Reception" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Reception"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B7u4_EfGnnLOl10znSw" name="base_RedefinableTemplateSignature" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//RedefinableTemplateSignature"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B8O4_EfGnnLOl10znSw" name="base_TemplateSignature" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//TemplateSignature"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6B8u4_EfGnnLOl10znSw" name="InOut">
+        <eAnnotations xmi:id="_FI6B8-4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6Ci-4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B9O4_EfGnnLOl10znSw" name="base_Operation" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Operation"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B9u4_EfGnnLOl10znSw" name="base_Reception" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Reception"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B-O4_EfGnnLOl10znSw" name="base_RedefinableTemplateSignature" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//RedefinableTemplateSignature"/>
+        </eStructuralFeatures>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B-u4_EfGnnLOl10znSw" name="base_TemplateSignature" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//TemplateSignature"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6B_O4_EfGnnLOl10znSw" name="ApiProxy">
+        <eAnnotations xmi:id="_FI6B_e4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6Cm-4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6B_u4_EfGnnLOl10znSw" name="base_Class" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Class"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6CAO4_EfGnnLOl10znSw" name="Controller">
+        <eAnnotations xmi:id="_FI6CAe4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6Cou4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6CAu4_EfGnnLOl10znSw" name="base_Class" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Class"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6CBO4_EfGnnLOl10znSw" name="model">
+        <eAnnotations xmi:id="_FI6CBe4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6Cqe4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6CBu4_EfGnnLOl10znSw" name="base_Class" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Class"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6CCO4_EfGnnLOl10znSw" name="LocalStorage">
+        <eAnnotations xmi:id="_FI6CCe4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6CsO4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6CCu4_EfGnnLOl10znSw" name="base_Class" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Class"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6CDO4_EfGnnLOl10znSw" name="Application">
+        <eAnnotations xmi:id="_FI6CDe4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6Ct-4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6CDu4_EfGnnLOl10znSw" name="base_Package" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Package"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6CEO4_EfGnnLOl10znSw" name="Domain">
+        <eAnnotations xmi:id="_FI6CEe4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6Cvu4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6CEu4_EfGnnLOl10znSw" name="base_Package" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Package"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+      <eClassifiers xmi:type="ecore:EClass" xmi:id="_FI6CFO4_EfGnnLOl10znSw" name="Feature">
+        <eAnnotations xmi:id="_FI6CFe4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML" references="_FI6Cxe4_EfGnnLOl10znSw"/>
+        <eStructuralFeatures xmi:type="ecore:EReference" xmi:id="_FI6CFu4_EfGnnLOl10znSw" name="base_Package" ordered="false" lowerBound="1">
+          <eType xmi:type="ecore:EClass" href="http://www.eclipse.org/uml2/3.0.0/UML#//Package"/>
+        </eStructuralFeatures>
+      </eClassifiers>
+    </contents>
+  </eAnnotations>
+  <elementImport xmi:id="_FI6CGO4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Interface"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CGe4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Parameter"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CGu4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#ClassifierTemplateParameter"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CG-4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#OperationTemplateParameter"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CHO4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Component"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CHe4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Property"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CHu4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Lifeline"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CH-4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Dependency"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CIO4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Extend"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CIe4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Include"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CIu4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CI-4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Operation"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CJO4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Reception"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CJe4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#RedefinableTemplateSignature"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CJu4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#TemplateSignature"/>
+  </elementImport>
+  <elementImport xmi:id="_FI6CJ-4_EfGnnLOl10znSw">
+    <importedElement xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Package"/>
+  </elementImport>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6CKO4_EfGnnLOl10znSw" name="Functional Parameter Type">
+    <eAnnotations xmi:id="_FI6CKe4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6CKu4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6CK-4_EfGnnLOl10znSw" value="b69600b3-15cf-414a-bcc3-36c37c57ac42"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6CLO4_EfGnnLOl10znSw" name="base_Interface" association="_FI6CLe4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Interface"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6CLe4_EfGnnLOl10znSw" name="Interface_Functional Parameter Type" memberEnd="_FI6CLu4_EfGnnLOl10znSw _FI6CLO4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CLu4_EfGnnLOl10znSw" name="extension_Functional Parameter Type" type="_FI6CKO4_EfGnnLOl10znSw" aggregation="composite" association="_FI6CLe4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6CL-4_EfGnnLOl10znSw" name="Functional Parameter">
+    <eAnnotations xmi:id="_FI6CMO4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6CMe4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6CMu4_EfGnnLOl10znSw" value="d8cfb201-54b7-431c-bd6d-1479c5be4535"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6CM-4_EfGnnLOl10znSw" name="base_Parameter" association="_FI6CNu4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Parameter"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6CNO4_EfGnnLOl10znSw" name="base_ClassifierTemplateParameter" association="_FI6COO4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#ClassifierTemplateParameter"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6CNe4_EfGnnLOl10znSw" name="base_OperationTemplateParameter" association="_FI6COu4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#OperationTemplateParameter"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6CNu4_EfGnnLOl10znSw" name="Parameter_Functional Parameter" memberEnd="_FI6CN-4_EfGnnLOl10znSw _FI6CM-4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CN-4_EfGnnLOl10znSw" name="extension_Functional Parameter" type="_FI6CL-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6CNu4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6COO4_EfGnnLOl10znSw" name="ClassifierTemplateParameter_Functional Parameter" memberEnd="_FI6COe4_EfGnnLOl10znSw _FI6CNO4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6COe4_EfGnnLOl10znSw" name="extension_Functional Parameter" type="_FI6CL-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6COO4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6COu4_EfGnnLOl10znSw" name="OperationTemplateParameter_Functional Parameter" memberEnd="_FI6CO-4_EfGnnLOl10znSw _FI6CNe4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CO-4_EfGnnLOl10znSw" name="extension_Functional Parameter" type="_FI6CL-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6COu4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6CPO4_EfGnnLOl10znSw" name="View">
+    <eAnnotations xmi:id="_FI6CPe4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6CPu4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6CP-4_EfGnnLOl10znSw" value="fd393bde-2e54-4c46-b10b-b0284fc2b73e"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6CQO4_EfGnnLOl10znSw" name="base_Component" association="_FI6CQe4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Component"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6CQe4_EfGnnLOl10znSw" name="Component_View" memberEnd="_FI6CQu4_EfGnnLOl10znSw _FI6CQO4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CQu4_EfGnnLOl10znSw" name="extension_View" type="_FI6CPO4_EfGnnLOl10znSw" aggregation="composite" association="_FI6CQe4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6CQ-4_EfGnnLOl10znSw" name="GlobalInstance">
+    <eAnnotations xmi:id="_FI6CRO4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6CRe4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6CRu4_EfGnnLOl10znSw" value="60bb3662-6819-49e9-bed3-c751d25461e8"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6CR-4_EfGnnLOl10znSw" name="base_Property" association="_FI6CSO4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Property"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6CSO4_EfGnnLOl10znSw" name="Property_GlobalInstance" memberEnd="_FI6CSe4_EfGnnLOl10znSw _FI6CR-4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CSe4_EfGnnLOl10znSw" name="extension_GlobalInstance" type="_FI6CQ-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6CSO4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6CSu4_EfGnnLOl10znSw" name="Global">
+    <eAnnotations xmi:id="_FI6CS-4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6CTO4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6CTe4_EfGnnLOl10znSw" value="5f037a4e-5ba0-45bb-9b6b-e5471e5af19e"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6CTu4_EfGnnLOl10znSw" name="base_Lifeline" association="_FI6CT-4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Lifeline"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6CT-4_EfGnnLOl10znSw" name="Lifeline_Global" memberEnd="_FI6CUO4_EfGnnLOl10znSw _FI6CTu4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CUO4_EfGnnLOl10znSw" name="extension_Global" type="_FI6CSu4_EfGnnLOl10znSw" aggregation="composite" association="_FI6CT-4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6CUe4_EfGnnLOl10znSw" name="create">
+    <eAnnotations xmi:id="_FI6CUu4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6CU-4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6CVO4_EfGnnLOl10znSw" value="bf3e7b2d-47ed-4a17-80a5-e908307b063c"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6CVe4_EfGnnLOl10znSw" name="base_Dependency" association="_FI6CWO4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Dependency"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6CVu4_EfGnnLOl10znSw" name="base_Extend" association="_FI6CWu4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Extend"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6CV-4_EfGnnLOl10znSw" name="base_Include" association="_FI6CXO4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Include"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6CWO4_EfGnnLOl10znSw" name="Dependency_create" memberEnd="_FI6CWe4_EfGnnLOl10znSw _FI6CVe4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CWe4_EfGnnLOl10znSw" name="extension_create" type="_FI6CUe4_EfGnnLOl10znSw" aggregation="composite" association="_FI6CWO4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6CWu4_EfGnnLOl10znSw" name="Extend_create" memberEnd="_FI6CW-4_EfGnnLOl10znSw _FI6CVu4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CW-4_EfGnnLOl10znSw" name="extension_create" type="_FI6CUe4_EfGnnLOl10znSw" aggregation="composite" association="_FI6CWu4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6CXO4_EfGnnLOl10znSw" name="Include_create" memberEnd="_FI6CXe4_EfGnnLOl10znSw _FI6CV-4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CXe4_EfGnnLOl10znSw" name="extension_create" type="_FI6CUe4_EfGnnLOl10znSw" aggregation="composite" association="_FI6CXO4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6CXu4_EfGnnLOl10znSw" name="binding">
+    <eAnnotations xmi:id="_FI6CX-4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6CYO4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6CYe4_EfGnnLOl10znSw" value="59a5d82e-a126-4144-bfd3-653bb54bcc09"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6CYu4_EfGnnLOl10znSw" name="base_Class" association="_FI6CY-4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6CY-4_EfGnnLOl10znSw" name="Class_binding" memberEnd="_FI6CZO4_EfGnnLOl10znSw _FI6CYu4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CZO4_EfGnnLOl10znSw" name="extension_binding" type="_FI6CXu4_EfGnnLOl10znSw" aggregation="composite" association="_FI6CY-4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6CZe4_EfGnnLOl10znSw" name="Out">
+    <eAnnotations xmi:id="_FI6CZu4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6CZ-4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6CaO4_EfGnnLOl10znSw" value="07a35991-2f74-4843-9adb-2c7430e3102d"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6Cae4_EfGnnLOl10znSw" name="base_Operation" association="_FI6Cc-4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Operation"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6Cau4_EfGnnLOl10znSw" name="base_Reception" association="_FI6Cde4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Reception"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6Ca-4_EfGnnLOl10znSw" name="base_RedefinableTemplateSignature" association="_FI6Cd-4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#RedefinableTemplateSignature"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6CbO4_EfGnnLOl10znSw" name="base_TemplateSignature" association="_FI6Cee4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#TemplateSignature"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6Cbe4_EfGnnLOl10znSw" name="channel">
+      <eAnnotations xmi:id="_FI6Cbu4_EfGnnLOl10znSw" source="Objing">
+        <contents xmi:type="uml:Property" xmi:id="_FI6Cb-4_EfGnnLOl10znSw" name="ID">
+          <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6CcO4_EfGnnLOl10znSw" value="6d2b46d9-aee9-4c6e-91fa-7e0db64d9bb3"/>
+        </contents>
+      </eAnnotations>
+      <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+      <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FI6Cce4_EfGnnLOl10znSw" value="1"/>
+      <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FI6Ccu4_EfGnnLOl10znSw"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cc-4_EfGnnLOl10znSw" name="Operation_Out" memberEnd="_FI6CdO4_EfGnnLOl10znSw _FI6Cae4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CdO4_EfGnnLOl10znSw" name="extension_Out" type="_FI6CZe4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cc-4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cde4_EfGnnLOl10znSw" name="Reception_Out" memberEnd="_FI6Cdu4_EfGnnLOl10znSw _FI6Cau4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6Cdu4_EfGnnLOl10znSw" name="extension_Out" type="_FI6CZe4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cde4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cd-4_EfGnnLOl10znSw" name="RedefinableTemplateSignature_Out" memberEnd="_FI6CeO4_EfGnnLOl10znSw _FI6Ca-4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CeO4_EfGnnLOl10znSw" name="extension_Out" type="_FI6CZe4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cd-4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cee4_EfGnnLOl10znSw" name="TemplateSignature_Out" memberEnd="_FI6Ceu4_EfGnnLOl10znSw _FI6CbO4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6Ceu4_EfGnnLOl10znSw" name="extension_Out" type="_FI6CZe4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cee4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6Ce-4_EfGnnLOl10znSw" name="In">
+    <eAnnotations xmi:id="_FI6CfO4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6Cfe4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6Cfu4_EfGnnLOl10znSw" value="d7384c1a-1bea-4767-b452-8ccff136ef6e"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6Cf-4_EfGnnLOl10znSw" name="base_Operation" association="_FI6Cg-4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Operation"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6CgO4_EfGnnLOl10znSw" name="base_Reception" association="_FI6Che4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Reception"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6Cge4_EfGnnLOl10znSw" name="base_RedefinableTemplateSignature" association="_FI6Ch-4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#RedefinableTemplateSignature"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6Cgu4_EfGnnLOl10znSw" name="base_TemplateSignature" association="_FI6Cie4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#TemplateSignature"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cg-4_EfGnnLOl10znSw" name="Operation_In" memberEnd="_FI6ChO4_EfGnnLOl10znSw _FI6Cf-4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6ChO4_EfGnnLOl10znSw" name="extension_In" type="_FI6Ce-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cg-4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Che4_EfGnnLOl10znSw" name="Reception_In" memberEnd="_FI6Chu4_EfGnnLOl10znSw _FI6CgO4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6Chu4_EfGnnLOl10znSw" name="extension_In" type="_FI6Ce-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Che4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Ch-4_EfGnnLOl10znSw" name="RedefinableTemplateSignature_In" memberEnd="_FI6CiO4_EfGnnLOl10znSw _FI6Cge4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CiO4_EfGnnLOl10znSw" name="extension_In" type="_FI6Ce-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Ch-4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cie4_EfGnnLOl10znSw" name="TemplateSignature_In" memberEnd="_FI6Ciu4_EfGnnLOl10znSw _FI6Cgu4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6Ciu4_EfGnnLOl10znSw" name="extension_In" type="_FI6Ce-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cie4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6Ci-4_EfGnnLOl10znSw" name="InOut">
+    <eAnnotations xmi:id="_FI6CjO4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6Cje4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6Cju4_EfGnnLOl10znSw" value="4827900b-b2a9-42b8-b4ea-ff0a0f5f8284"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6Cj-4_EfGnnLOl10znSw" name="base_Operation" association="_FI6Ck-4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Operation"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6CkO4_EfGnnLOl10znSw" name="base_Reception" association="_FI6Cle4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Reception"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6Cke4_EfGnnLOl10znSw" name="base_RedefinableTemplateSignature" association="_FI6Cl-4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#RedefinableTemplateSignature"/>
+    </ownedAttribute>
+    <ownedAttribute xmi:id="_FI6Cku4_EfGnnLOl10znSw" name="base_TemplateSignature" association="_FI6Cme4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#TemplateSignature"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Ck-4_EfGnnLOl10znSw" name="Operation_InOut" memberEnd="_FI6ClO4_EfGnnLOl10znSw _FI6Cj-4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6ClO4_EfGnnLOl10znSw" name="extension_InOut" type="_FI6Ci-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Ck-4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cle4_EfGnnLOl10znSw" name="Reception_InOut" memberEnd="_FI6Clu4_EfGnnLOl10znSw _FI6CkO4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6Clu4_EfGnnLOl10znSw" name="extension_InOut" type="_FI6Ci-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cle4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cl-4_EfGnnLOl10znSw" name="RedefinableTemplateSignature_InOut" memberEnd="_FI6CmO4_EfGnnLOl10znSw _FI6Cke4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CmO4_EfGnnLOl10znSw" name="extension_InOut" type="_FI6Ci-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cl-4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cme4_EfGnnLOl10znSw" name="TemplateSignature_InOut" memberEnd="_FI6Cmu4_EfGnnLOl10znSw _FI6Cku4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6Cmu4_EfGnnLOl10znSw" name="extension_InOut" type="_FI6Ci-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cme4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6Cm-4_EfGnnLOl10znSw" name="Api Proxy">
+    <eAnnotations xmi:id="_FI6CnO4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6Cne4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6Cnu4_EfGnnLOl10znSw" value="979aed4f-02b1-469a-9ff4-cebf157fc585"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6Cn-4_EfGnnLOl10znSw" name="base_Class" association="_FI6CoO4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6CoO4_EfGnnLOl10znSw" name="Class_Api Proxy" memberEnd="_FI6Coe4_EfGnnLOl10znSw _FI6Cn-4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6Coe4_EfGnnLOl10znSw" name="extension_Api Proxy" type="_FI6Cm-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6CoO4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6Cou4_EfGnnLOl10znSw" name="Controller">
+    <eAnnotations xmi:id="_FI6Co-4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6CpO4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6Cpe4_EfGnnLOl10znSw" value="2e305c60-6982-468e-8f95-d541bdb5713e"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6Cpu4_EfGnnLOl10znSw" name="base_Class" association="_FI6Cp-4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cp-4_EfGnnLOl10znSw" name="Class_Controller" memberEnd="_FI6CqO4_EfGnnLOl10znSw _FI6Cpu4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CqO4_EfGnnLOl10znSw" name="extension_Controller" type="_FI6Cou4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cp-4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6Cqe4_EfGnnLOl10znSw" name="model">
+    <eAnnotations xmi:id="_FI6Cqu4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6Cq-4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6CrO4_EfGnnLOl10znSw" value="ad8b2158-91e9-48bd-b806-27590fd6332b"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6Cre4_EfGnnLOl10znSw" name="base_Class" association="_FI6Cru4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cru4_EfGnnLOl10znSw" name="Class_model" memberEnd="_FI6Cr-4_EfGnnLOl10znSw _FI6Cre4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6Cr-4_EfGnnLOl10znSw" name="extension_model" type="_FI6Cqe4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cru4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6CsO4_EfGnnLOl10znSw" name="Local Storage">
+    <eAnnotations xmi:id="_FI6Cse4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6Csu4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6Cs-4_EfGnnLOl10znSw" value="abeca29c-55e0-466f-8957-d9b517dfa252"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6CtO4_EfGnnLOl10znSw" name="base_Class" association="_FI6Cte4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Class"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cte4_EfGnnLOl10znSw" name="Class_Local Storage" memberEnd="_FI6Ctu4_EfGnnLOl10znSw _FI6CtO4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6Ctu4_EfGnnLOl10znSw" name="extension_Local Storage" type="_FI6CsO4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cte4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6Ct-4_EfGnnLOl10znSw" name="Application">
+    <eAnnotations xmi:id="_FI6CuO4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6Cue4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6Cuu4_EfGnnLOl10znSw" value="247bb093-6040-4ca4-8fbb-d05eeafb870f"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6Cu-4_EfGnnLOl10znSw" name="base_Package" association="_FI6CvO4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Package"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6CvO4_EfGnnLOl10znSw" name="Package_Application" memberEnd="_FI6Cve4_EfGnnLOl10znSw _FI6Cu-4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6Cve4_EfGnnLOl10znSw" name="extension_Application" type="_FI6Ct-4_EfGnnLOl10znSw" aggregation="composite" association="_FI6CvO4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6Cvu4_EfGnnLOl10znSw" name="Domain">
+    <eAnnotations xmi:id="_FI6Cv-4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6CwO4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6Cwe4_EfGnnLOl10znSw" value="bc4e5ebd-b850-426d-b877-5484f63cdb69"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6Cwu4_EfGnnLOl10znSw" name="base_Package" association="_FI6Cw-4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Package"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cw-4_EfGnnLOl10znSw" name="Package_Domain" memberEnd="_FI6CxO4_EfGnnLOl10znSw _FI6Cwu4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6CxO4_EfGnnLOl10znSw" name="extension_Domain" type="_FI6Cvu4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cw-4_EfGnnLOl10znSw"/>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Stereotype" xmi:id="_FI6Cxe4_EfGnnLOl10znSw" name="Feature">
+    <eAnnotations xmi:id="_FI6Cxu4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FI6Cx-4_EfGnnLOl10znSw" name="ID">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FI6CyO4_EfGnnLOl10znSw" value="cec442dd-4714-46d4-a8bc-9913292c8668"/>
+      </contents>
+    </eAnnotations>
+    <ownedAttribute xmi:id="_FI6Cye4_EfGnnLOl10znSw" name="base_Package" association="_FI6Cyu4_EfGnnLOl10znSw">
+      <type xmi:type="uml:Class" href="pathmap://UML_METAMODELS/UML.metamodel.uml#Package"/>
+    </ownedAttribute>
+  </packagedElement>
+  <packagedElement xmi:type="uml:Extension" xmi:id="_FI6Cyu4_EfGnnLOl10znSw" name="Package_Feature" memberEnd="_FI6Cy-4_EfGnnLOl10znSw _FI6Cye4_EfGnnLOl10znSw">
+    <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="_FI6Cy-4_EfGnnLOl10znSw" name="extension_Feature" type="_FI6Cxe4_EfGnnLOl10znSw" aggregation="composite" association="_FI6Cyu4_EfGnnLOl10znSw"/>
+  </packagedElement>
+</uml:Profile>

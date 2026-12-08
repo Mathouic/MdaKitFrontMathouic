@@ -43,7 +43,7 @@ du module (parent du `.claude/` qui contient ce skill). Un chemin relatif se lit
 |---|---|---|
 | `generation.conf` lui-même | Tout ce qui suit | Le signaler, proposer de le créer (forme de `refresh-front`, section 1) et attendre |
 | `generation.backend` | **`<backend>`** : le répertoire où est `<domaine>-backend` | Demander le répertoire (proposer celui de `generation.dal`) et le ranger dans le fichier |
-| `sources.xmiFront` (défaut `XMI/front`) | Le PIM front : le domaine, ses écrans, leurs attributs et relations | `PIM.xmi` absent : demander de l'exporter et s'arrêter ; profil absent : signaler et s'arrêter |
+| `sources.xmi` (défaut `XMI`) | **`<XMI>`** : le modèle Modelio (l'unique `.xmi` du dossier hors `*.profile.xmi`) et ses profils : le PIM front (le domaine, ses écrans, leurs attributs et relations ; `01-profil.md`, section 6.2) | Aucun modèle, ou plusieurs : demander de l'exporter de Modelio dans `<XMI>` et s'arrêter ; profil absent : signaler et s'arrêter |
 | `code.paquetBackend`, `code.groupIdBackend` | La racine des paquets Java du serveur ; son `groupId` | Comme `refresh-bll`, section 1 |
 | `code.pluriels` | `<xs>`, le chemin `/api/<xs>` de chaque ressource, et le nom de ses fichiers de données | Demandés comme dans `refresh-front`, section 3.1, et rangés dans `generation.conf` |
 | `code.api` | Le port d'écoute (`application.properties`) | `http://localhost:8080`, rangé dans le fichier et annoncé dans le plan |
@@ -53,7 +53,7 @@ du module (parent du `.claude/` qui contient ce skill). Un chemin relatif se lit
 - **Projet** : `<backend>/<domaine>-backend`, `<domaine>` étant le nom du `<<Domain>>` en
   minuscules, mots séparés par `-`. Les autres clés servent aux autres skills (`generation.front`,
   `sources.module`, `code.portDemo`, `code.libelles` : `refresh-front` ; `generation.dal`,
-  `sources.xmiDal`, `code.paquetsDal`, `code.groupIdDal` : `refresh-dal` et `refresh-bll` ;
+  `code.paquetsDal`, `code.groupIdDal` : `refresh-dal` et `refresh-bll` ;
   `sources.correspondances` : `refresh-bll`).
 - **Ancienne clé `generation.backendMock`** (le mock autonome d'avant l'étape 4 bis) : la signaler
   dans le plan ; son jeu de données est repris (section 4.3) ; proposer de retirer la clé et, sur
@@ -154,7 +154,7 @@ production**.
 
 | Régime | En-tête |
 |---|---|
-| Généré, module `service-mock` | `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-backend-mock :` puis `// NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.` |
+| Généré, module `service-mock` | `// GÉNÉRÉ depuis le PIM (XMI/<modèle>.xmi) par le skill refresh-backend-mock :` puis `// NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.` |
 | Généré, modules `service` et `api` | Celui des gabarits partagés (« par les skills refresh-bll et refresh-backend-mock ») |
 | Écrit à la main | `ÉCRIT À LA MAIN. Créé une seule fois par le générateur (skill refresh-backend-mock[ ou refresh-bll]), jamais réécrit :` |
 

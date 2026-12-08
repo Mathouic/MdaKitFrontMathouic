@@ -1,7 +1,7 @@
 {{! Le contrat du BFF pour une ressource (09-architecture-api-bff, section 5) : une opération par }}
 {{! besoin d'API, dans l'ordre du tableau de la section 5 ; une opération n'existe que si l'écran }}
 {{! qui l'utilise existe. `importsContrat` : calculé (java.* puis le reste, triés). }}
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par les skills refresh-bll et refresh-backend-mock :
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}) par les skills refresh-bll et refresh-backend-mock :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetRacine}};
 

@@ -1,4 +1,4 @@
-// GÉNÉRÉ depuis la classe <<Form>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<Form>> {{Ecran}} du domaine {{Domaine}} (XMI/{{fichierModele}}) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 
 // La SAISIE d'une partie {{Partie}} (rôle `{{role}}` de {{Ecran}}), rangée dans le modèle du

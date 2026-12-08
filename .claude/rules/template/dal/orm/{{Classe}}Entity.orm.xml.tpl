@@ -3,7 +3,7 @@
 {{! many-to-one, one-to-many, one-to-one, many-to-many, element-collection. D'où les quatre }}
 {{! passages sur `associations`, chacun filtré par son booléen (un seul est vrai par association). }}
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- GÉNÉRÉ depuis le PIM de la DAL (XMI/dal/{{fichierPim}}) par le skill refresh-dal :
+<!-- GÉNÉRÉ depuis le PIM de la DAL (XMI/{{fichierModele}}) par le skill refresh-dal :
      NE PAS MODIFIER. Ce fichier est réécrit à chaque génération. -->
 <entity-mappings xmlns="https://jakarta.ee/xml/ns/persistence/orm"
                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

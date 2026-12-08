@@ -1,6 +1,6 @@
 {{! Gabarit du point d'assemblage d'une fiche <<Detail>> : la vue protégée, le modèle et le }}
 {{! contrôleur uniques. Seuls App et les pages de l'application l'importent. }}
-// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/{{fichierModele}}) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 import { ViewErrorBoundary } from '@platform/ui/ViewErrorBoundary'
 import {

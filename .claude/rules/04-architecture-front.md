@@ -158,7 +158,7 @@ Chaque fichier appartient à **un seul** régime, annoncé par son en-tête :
 
 | Régime | En-tête | À la génération |
 |---|---|---|
-| **Généré** | `// GÉNÉRÉ depuis … (XMI/front/PIM.xmi) :` puis `// NE PAS MODIFIER. Ce fichier est réécrit à chaque génération …` | Réécrit en entier ; supprimé (après annonce) s'il ne correspond plus au PIM |
+| **Généré** | `// GÉNÉRÉ depuis … (XMI/<modèle>.xmi) :` puis `// NE PAS MODIFIER. Ce fichier est réécrit à chaque génération …` | Réécrit en entier ; supprimé (après annonce) s'il ne correspond plus au PIM |
 | **Écrit à la main** | `// ÉCRIT À LA MAIN. Créé une seule fois par le générateur, jamais réécrit : …` (suivi de ce qu'on y met) | Créé complet s'il n'existe pas ; sinon **jamais touché**, même s'il ne compile plus |
 
 - La répartition des fichiers est celle de `02-pim-vers-code.md`, section 9.

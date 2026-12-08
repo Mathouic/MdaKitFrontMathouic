@@ -6,7 +6,7 @@ export function HomePage() {
       <h1>Démonstration de l'équipe __Domaine__</h1>
       <p>
         Les fonctionnalités du projet @__domaine__/features, générées depuis le PIM
-        (XMI/front/PIM.xmi) et assemblées sans application d'assemblage. Choisissez une entrée du
+        (le modèle de XMI/) et assemblées sans application d'assemblage. Choisissez une entrée du
         menu.
       </p>
     </section>

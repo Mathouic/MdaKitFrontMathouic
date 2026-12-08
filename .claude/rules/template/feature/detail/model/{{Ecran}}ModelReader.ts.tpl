@@ -1,6 +1,6 @@
 {{! Gabarit de l'interface de lecture du modèle d'une fiche <<Detail>> : un accesseur par }}
 {{! attribut du modèle, aucun modificateur. }}
-// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/{{fichierModele}}) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 import type { ObservableReader } from '@platform/core/Observable'
 import type { {{Entite}} } from './{{Entite}}'

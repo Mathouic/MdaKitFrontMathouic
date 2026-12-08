@@ -1,4 +1,4 @@
-// GÉNÉRÉ depuis la classe <<Search>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<Search>> {{Ecran}} du domaine {{Domaine}} (XMI/{{fichierModele}}) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération ; le code écrit à la main
 // va dans {{Ecran}}Controller.ts, qui en hérite (Generation Gap, skill refresh-front).
 {{! Une accolade ouvrante suivie d'une balise en est séparée par une espace : collées, elles feraient une triple moustache. }}

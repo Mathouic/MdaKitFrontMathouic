@@ -29,10 +29,16 @@ Les deux profils ne se mélangent pas :
 | Profil | Niveau | Qui l'utilise | Stéréotypes |
 |---|---|---|---|
 | `PIMFront` (ce fichier) | PIM, fonctionnel | L'analyste | `Domain`, `Feature`, `List`, `Detail`, `Form`, `Search`, `Identity` |
-| `LocalProfile` (profil du PSM) | PSM, technique | Le générateur, le développeur | `<<View>>`, `<<model>>`, `<<Controller>>`, `<<ApiProxy>>`, `<<In>>`/`<<Out>>`/`<<InOut>>`… |
+| `PSMFeatureFront` (profil du PSM du front) | PSM, technique | Le reverse (`reverse-XMI`), le développeur | Vues `List`, `Detail`, `Form`, `Search` ; interfaces `Contract`, `Proxy`, `Local storage` ; opérations `In`, `Out`, `InOut` |
 
-Un élément du PIM ne porte **jamais** un stéréotype du `LocalProfile`, et inversement.
-Claude signale tout mélange.
+Un élément du PIM ne porte **jamais** un stéréotype du `PSMFeatureFront`, et inversement.
+Claude signale tout mélange. L'ancien `LocalProfile` n'est plus utilisé.
+
+Le PIM front, le PIM de la DAL (`11-profil-dal.md`) et le PSM du front sont dans **un seul
+modèle** Modelio, exporté en XMI dans `sources.xmi` de `generation.conf` (`XMI/`). Le PSM
+n'est pas produit par la génération : le skill `reverse-XMI` le tire du code et l'écrit dans
+le package `Frontend` du modèle, qui est ensuite réimporté dans Modelio
+(`14-reverse-xmi.md`).
 
 **Le profil reste minimal** : il n'a **aucune valeur étiquetée**. Le comportement d'un
 écran (pagination, filtre, sélection publiée, suppression, navigation) est fixé **par
@@ -108,9 +114,10 @@ d'écran**.
 
 ### `<<Domain>>` : le domaine
 
-- Porté par un **package** de premier niveau du modèle ; son nom est celui du domaine
-  (`Catalog`).
-- **Un PIM, un domaine** : le PIM exporté contient **exactement un** package
+- Porté par un **package** du modèle, rangé hors du package `Frontend` (le PSM) et hors du
+  PIM de la DAL ; son nom est celui du domaine (`Catalog`). Les packages qui le contiennent
+  (`PIM › PIMFront` dans l'export) ne sont pas stéréotypés et ne sont pas lus.
+- **Un PIM, un domaine** : le modèle exporté contient **exactement un** package
   `<<Domain>>`, et une génération ne porte que sur lui. **Le domaine vient du PIM**, et de
   lui seul : `generation.conf` ne le nomme pas (aucune clé n'y porte le nom d'un domaine).
   Le projet du domaine se déduit de son nom (`streams/<domaine>`,
@@ -222,11 +229,18 @@ Claude la signale.
 
 ### 6.2 Points propres au PIM
 
-- Le PIM déclare le profil par `xmlns:PIMFront="…"` et `xsi:schemaLocation` vers
-  `PIMFront.profile.xmi`, puis par un `profileApplication` dans le `uml:Model`. Les deux
-  fichiers sont livrés **ensemble**, dans le même dossier : `XMI/front/`
-  (`sources.xmiFront` de `generation.conf`), à côté de `XMI/dal/` (le PIM de la DAL) et de
-  `XMI/correspondances/` (les fichiers du mapper).
+- **Le modèle unique.** Le PIM front est une partie du modèle Modelio exporté dans
+  `sources.xmi` de `generation.conf` (`XMI/`) : l'unique `.xmi` du dossier qui n'est pas un
+  `*.profile.xmi` (nom libre, ex. `ReverseFront.xmi`). Le même fichier porte le PIM de la DAL
+  (`11-profil-dal.md`) et le PSM du front (package `Frontend`, `14-reverse-xmi.md`). Aucun
+  `.xmi`, ou plusieurs : signalé, rien n'est lu. Les fichiers de correspondance restent à
+  part (`XMI/correspondances/`).
+- Le modèle déclare le profil par `xmlns:PIMFront="…"` et `xsi:schemaLocation` vers
+  `PIMFront.profile.xmi`, puis par un `profileApplication` dans le `uml:Model`, à côté de
+  ceux des autres profils (`Pim`, `PSMFeatureFront`) ; chaque profil est livré dans le même
+  dossier que le modèle. Les stéréotypes des autres profils ne sont pas lus par cette règle.
+- Seule la partie **hors du package `Frontend`** est lue comme PIM front ; le `<<Domain>>`
+  n'y est pas forcément de premier niveau (`PIM › PIMFront › Catalog` dans l'export).
 - Les stéréotypes appliqués sont déclarés **en fin de fichier**, hors du `uml:Model` :
 
   ```xml
@@ -257,7 +271,7 @@ il ne génère rien tant qu'un écart n'est pas corrigé ou explicitement accept
 
 | # | Règle |
 |---|---|
-| V1 | Le PIM a **exactement un** package `<<Domain>>`, de premier niveau du modèle ; il n'est rangé ni dans un autre domaine, ni dans une feature. |
+| V1 | Le modèle a **exactement un** package `<<Domain>>`, hors du package `Frontend` et hors du PIM de la DAL ; il n'est rangé ni dans un autre domaine, ni dans une feature. |
 | V2 | Un package `<<Feature>>` est rangé directement dans un `<<Domain>>` ; pas de feature dans une feature. |
 | V3 | Une classe d'écran est rangée directement dans une `<<Feature>>`. |
 | V4 | Une classe porte **au plus un** stéréotype d'écran (`List`, `Detail`, `Form` ou `Search`). |
@@ -278,12 +292,13 @@ il ne génère rien tant qu'un écart n'est pas corrigé ou explicitement accept
 ## 8. Ré-export depuis Modelio
 
 Le PIM et le profil livrés avant la hiérarchie Domain › Feature ont été retirés de
-`XMI/` (2026-11-27). Le prochain export, rangé dans `XMI/front/`, doit :
+`XMI/` (2026-11-27). Depuis le 2026-12-02, un export unique du modèle (PIM front, PIM de
+la DAL, `Frontend`) est rangé dans `XMI/` avec ses profils. Il doit :
 
 | Élément | À faire dans Modelio |
 |---|---|
 | Profil | Nommé `PIMFront` (fichier `PIMFront.profile.xmi`, préfixe `PIMFront:`), avec les sept stéréotypes de la section 2, dont le nouveau `pimfront Domain` ; `pimfront Form` sans espace finale ; `pimfront Detail` (et non `pimfront File`) |
-| Domaine | **Un seul** package `<<Domain>>` par export (`Catalog`), au premier niveau du modèle ; un autre domaine s'exporte à part |
+| Domaine | **Un seul** package `<<Domain>>` par export (`Catalog`), hors du package `Frontend` ; un autre domaine s'exporte à part |
 | Features | Dans chaque domaine, un package `<<Feature>>` par entité (`Product`, `Category`…), qui contient ses écrans |
 | Écrans | Au plus une liste, une fiche, un formulaire et une recherche par feature ; `categoryId` retiré des listes et des fiches (V12) |
 | Recherche | Profil avec `pimfront Search` (sur `Class`) ; une classe `<<Search>>` avec une `<<Identity>>` (le filtre enregistré), ses critères en attributs, ses critères de référence en agrégations |

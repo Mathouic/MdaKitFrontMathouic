@@ -1,4 +1,4 @@
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi), domaine {{Domaine}} : démonstration du domaine.
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}), domaine {{Domaine}} : démonstration du domaine.
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 // L'ApiProxy de la navigation pour {{Entite}} (08-vue-search, section 7) : il lit les filtres
 // enregistrés, entrées du menu. Seul point d'accès au back-end de la navigation, appelé par

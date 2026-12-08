@@ -1,5 +1,5 @@
 {{! La demande refusée : 400 (09-architecture-api-bff, sections 5 et 8 ; 13-exceptions, section 4). }}
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par les skills refresh-bll et refresh-backend-mock :
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}) par les skills refresh-bll et refresh-backend-mock :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetRacine}};
 

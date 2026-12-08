@@ -2,7 +2,7 @@
 {{! I<X>Service réalisé en mémoire, opération par opération, dans l'ordre du contrat. Calculés (09, }}
 {{! section 17) : `composantsRecord` (`creation`, `modification`), `valeurMock` des composants des DTO, }}
 {{! `calculs`, `referencesMock`, `aValidation`, `importsServiceMock`. }}
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-backend-mock :
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}) par le skill refresh-backend-mock :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetMock}};
 

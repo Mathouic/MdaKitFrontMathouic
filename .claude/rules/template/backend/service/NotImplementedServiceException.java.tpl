@@ -1,5 +1,5 @@
 {{! Une opération du contrat que la production ne sait pas encore réaliser : 501. }}
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par les skills refresh-bll et refresh-backend-mock :
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}) par les skills refresh-bll et refresh-backend-mock :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetRacine}};
 

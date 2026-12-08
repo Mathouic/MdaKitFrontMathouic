@@ -1,6 +1,6 @@
 ---
 name: refresh-dal
-description: Crée ou met à jour la Data Access Layer (DAL) du domaine depuis le PIM de la DAL, sans argument — le domaine est l'unique package <<Domain>> du PIM front ; tout le reste vient de generation.conf (répertoire de la DAL, dossier du PIM de la DAL, racines des paquets Java, groupId) : un projet Maven <domaine>-dal (Java 21, Hibernate ORM 7) avec une entité, une interface de repository, son implémentation Hibernate et un mapping orm.xml (Jakarta Persistence) par classe persistante, la transaction, la configuration Hibernate et un test des mappings sur H2, en Generation Gap (fichiers générés réécrits, fichiers écrits à la main préservés). À utiliser quand l'utilisateur demande de générer, régénérer, rafraîchir ou mettre à jour la DAL, la couche d'accès aux données, les entités, les repositories ou le mapping Hibernate, ou après un nouvel export XMI du PIM de la DAL depuis Modelio.
+description: Crée ou met à jour la Data Access Layer (DAL) du domaine depuis le PIM de la DAL, sans argument — le domaine est l'unique package <<Domain>> du PIM front ; tout le reste vient de generation.conf (répertoire de la DAL, modèle Modelio qui porte le PIM de la DAL, racines des paquets Java, groupId) : un projet Maven <domaine>-dal (Java 21, Hibernate ORM 7) avec une entité, une interface de repository, son implémentation Hibernate et un mapping orm.xml (Jakarta Persistence) par classe persistante, la transaction, la configuration Hibernate et un test des mappings sur H2, en Generation Gap (fichiers générés réécrits, fichiers écrits à la main préservés). À utiliser quand l'utilisateur demande de générer, régénérer, rafraîchir ou mettre à jour la DAL, la couche d'accès aux données, les entités, les repositories ou le mapping Hibernate, ou après un nouvel export XMI du PIM de la DAL depuis Modelio.
 ---
 
 # Rafraîchir la DAL depuis le PIM de la DAL
@@ -37,8 +37,7 @@ depuis `<racine>`.
 |---|---|---|
 | `generation.conf` lui-même | Tout ce qui suit | Le signaler et s'arrêter |
 | `generation.dal` | **`<dal>`** : le répertoire où créer `<domaine>-dal` | Demander le répertoire (proposer celui de `generation.front`) et le ranger dans le fichier |
-| `sources.xmiFront` (défaut `XMI/front`) | Le PIM front, **seulement** pour le nom du `<<Domain>>` | `PIM.xmi` absent : demander de l'exporter et s'arrêter |
-| `sources.xmiDal` (défaut `XMI/dal`) | **`<XMI>`** : le PIM de la DAL et son profil (`11-profil-dal.md`, section 4.1) | Aucun PIM, ou plusieurs : D1, s'arrêter |
+| `sources.xmi` (défaut `XMI`) | **`<XMI>`** : le modèle Modelio (l'unique `.xmi` du dossier hors `*.profile.xmi`) et ses profils : le PIM front, **seulement** pour le nom du `<<Domain>>`, et le PIM de la DAL (l'élément `PimModelType`, `11-profil-dal.md`, section 4.1) | Aucun modèle, ou plusieurs : demander de l'exporter de Modelio dans `<XMI>` et s'arrêter ; pas de `PimModelType` : D1 |
 | `code.paquetsDal` (`entity`, `dal`, `dalimpl`) | Les trois racines des paquets Java (`12-architecture-dal.md`, section 4.1) | Proposer `org.mathouic.labs.entity`, `org.mathouic.labs.dal`, `org.mathouic.labs.dalimpl`, et les ranger après accord |
 | `code.groupIdDal` | Le `groupId` du `pom.xml` | Proposer `org.mathouic.labs` et le ranger après accord |
 
@@ -51,11 +50,12 @@ depuis `<racine>`.
 
 ## 2. Lire et valider les PIM
 
-1. Lire le PIM front (`<XMI front>/PIM.xmi`) : son **unique** package `<<Domain>>`
+1. Lire le PIM front dans le modèle : son **unique** package `<<Domain>>`
    (`01-profil.md`, section 3, V1). Rien d'autre n'en est lu ; ses écarts propres sont
    l'affaire de `refresh-front`. Pas de `<<Domain>>` (ou plusieurs) : le signaler et
    s'arrêter.
-2. Lire le PIM de la DAL et son profil (`11-profil-dal.md`, section 4) : résoudre les
+2. Lire le PIM de la DAL (l'élément `PimModelType` du modèle) et son profil
+   (`11-profil-dal.md`, section 4) : résoudre les
    `xmi:id`, les stéréotypes de fin de fichier, les multiplicités, les extrémités opposées.
 3. Dresser l'**inventaire** : par package, chaque classe (`xmi:id`), ses attributs (nom,
    type, multiplicité), ses extrémités navigables (rôle, cible, multiplicité, composition,

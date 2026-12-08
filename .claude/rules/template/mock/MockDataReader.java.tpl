@@ -1,7 +1,7 @@
 {{! La lecture du jeu de données du mock (09-architecture-api-bff, section 10), un par domaine : }}
 {{! le module service-mock ne dépend que du JDK et du contrat ; la configuration Spring (module api) }}
 {{! lit le JSON et donne ses lignes. }}
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-backend-mock :
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}) par le skill refresh-backend-mock :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetMock}};
 

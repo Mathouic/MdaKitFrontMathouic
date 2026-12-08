@@ -2,7 +2,7 @@
 {{! front, sur les DTO seuls, sans base ; partagés par le mock et la production. Une méthode publique }}
 {{! par opération qui a des contrôles ; elle AJOUTE ses erreurs à la Map reçue. Listes calculées : }}
 {{! obligatoiresInput, cartouchesInput, listesInput, criteres, importsValidateur (09, section 17). }}
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par les skills refresh-bll et refresh-backend-mock :
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}) par les skills refresh-bll et refresh-backend-mock :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetRacine}};
 

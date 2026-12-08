@@ -1,5 +1,5 @@
 {{! Gabarit du contrat d'un repository (12-architecture-dal, section 3.4) : un par classe. }}
-// GÉNÉRÉ depuis le PIM de la DAL (XMI/dal/{{fichierPim}}) par le skill refresh-dal :
+// GÉNÉRÉ depuis le PIM de la DAL (XMI/{{fichierModele}}) par le skill refresh-dal :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetDal}};
 

@@ -3,7 +3,7 @@
 {{! et vaut une chaîne (selectedId et les contrats la portent en `string`), quel que soit }}
 {{! son nom UML. Le commentaire de chaque champ rappelle l'attribut UML : nom, type et }}
 {{! multiplicité. }}
-// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/{{fichierModele}}) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 
 // Une ligne de la liste {{Ecran}} : un champ par attribut de la classe <<List>>

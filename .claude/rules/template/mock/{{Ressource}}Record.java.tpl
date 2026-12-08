@@ -1,7 +1,7 @@
 {{! Une occurrence gardée par le mock (refresh-backend-mock, section 3.1) : id, puis les champs que le }}
 {{! mock garde, sans les données calculées. `composantsRecord`, `calculs`, `importsRecord` : calculés }}
 {{! (09-architecture-api-bff, section 17). }}
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-backend-mock :
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}) par le skill refresh-backend-mock :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetMock}};
 

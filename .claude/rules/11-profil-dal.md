@@ -1,6 +1,7 @@
 # Profil du PIM de la DAL (Pim.profile.xmi)
 
-> Statut : 2026-12-01, premier export du PIM de la DAL (`XMI/dal/PimCatalog.xmi`). Cette
+> Statut : 2026-12-01, premier export du PIM de la DAL ; depuis le 2026-12-02, le PIM de la
+> DAL est une partie du modèle unique de `XMI/` (le package `PimModelType`). Cette
 > règle dit comment lire et valider le PIM de la DAL. Ce qu'il fait naître (entités,
 > repositories, implémentation Hibernate, mapping XML) est dans `12-architecture-dal.md` ;
 > la forme des fichiers dans les gabarits `.claude/rules/template/dal/`. Les points encore
@@ -20,8 +21,11 @@ pont entre les deux est le mapper du service (`09-architecture-api-bff.md`, sect
 
 | Profil | PIM | Qui le lit | Règle |
 |---|---|---|---|
-| `PIMFront` | `XMI/front/PIM.xmi` | `refresh-front`, `refresh-backend-mock`, `refresh-bll` | `01-profil.md` |
-| `Pim` (ce fichier) | `XMI/dal/<nom>.xmi` | `refresh-dal`, `refresh-bll` | `11-profil-dal.md` |
+| `PIMFront` | Le package `<<Domain>>` du modèle de `XMI/` | `refresh-front`, `refresh-backend-mock`, `refresh-bll` | `01-profil.md` |
+| `Pim` (ce fichier) | Le package `PimModelType` du même modèle | `refresh-dal`, `refresh-bll` | `11-profil-dal.md` |
+
+Les deux PIM et le PSM du front (package `Frontend`, `14-reverse-xmi.md`) sont dans **un
+seul modèle** Modelio, exporté en un fichier.
 
 Le profil `Pim` est celui du module Modelio MdaKitMathouic (`module.xml`), qui produit
 aujourd'hui la DAL avec JavaDesigner : le simulateur lit le **même** PIM.
@@ -29,8 +33,8 @@ aujourd'hui la DAL avec JavaDesigner : le simulateur lit le **même** PIM.
 ## 2. Le fichier du profil
 
 - Export **Modelio**, XMI 2.1, métamodèle Eclipse UML2 3.0.0, exporteur « Objing ».
-- Racine : `uml:Profile name="Pim"` ; fichier `Pim.profile.xmi`, à côté du PIM, désigné par
-  le `xsi:schemaLocation` du PIM.
+- Racine : `uml:Profile name="Pim"` ; fichier `Pim.profile.xmi`, à côté du modèle, désigné
+  par le `xsi:schemaLocation` du modèle.
 - Paquet Ecore : `nsPrefix="Pim"` ; c'est ce préfixe qui apparaît dans le PIM (`<Pim:…>`).
   Le `nsURI` est attribué par Modelio : Claude ne s'appuie pas sur sa valeur.
 - Les sept stéréotypes étendent tous la métaclasse **`Element`** : ils sont appliqués par
@@ -43,7 +47,7 @@ aujourd'hui la DAL avec JavaDesigner : le simulateur lit le **même** PIM.
 
 | Stéréotype (nom exporté) | Porté par (`base_Element`) | Lecture | Valeur étiquetée |
 |---|---|---|---|
-| `PimModelType` | Le `uml:Model` | Le modèle de persistance ; son nom (`PimCatalog`) n'apparaît pas dans le code | `version` (chaîne, facultative), lue par aucune règle |
+| `PimModelType` | Un `uml:Package` du modèle unique (dans un export séparé, plus ancien : le `uml:Model`) | Le PIM de la DAL ; son nom (`PimCatalog`) n'apparaît pas dans le code | `version` (chaîne, facultative), lue par aucune règle |
 | `PimPackageType` | Un `uml:Package` | Un package de persistance : un paquet Java (section 4.3) | — |
 | `PimClassType` | Une `uml:Class` | Une **classe persistante** : une entité, son repository, son mapping | — |
 | `PimAttributeType` | Un `ownedAttribute` de type primitif | Un **attribut persistant** : une propriété de l'entité, une colonne | — |
@@ -66,9 +70,12 @@ aujourd'hui la DAL avec JavaDesigner : le simulateur lit le **même** PIM.
 
 ### 4.1 Le fichier du PIM
 
-- Le PIM est **le seul** fichier `.xmi` du dossier `sources.xmiDal` de `generation.conf`
-  (`XMI/dal/`) qui ne finit pas par `.profile.xmi` ; son nom est libre (`PimCatalog.xmi`).
+- Le modèle est **le seul** fichier `.xmi` du dossier `sources.xmi` de `generation.conf`
+  (`XMI/`) qui ne finit pas par `.profile.xmi` ; son nom est libre (`ReverseFront.xmi`).
   Plusieurs candidats, ou aucun : signalé, rien n'est généré.
+- Le PIM de la DAL est **l'unique** élément stéréotypé `PimModelType` du modèle (le package
+  `PimCatalog` dans l'export) ; aucun, ou plusieurs : D1. Seul son contenu est lu ici ; le
+  reste du modèle (PIM front, `Frontend`) appartient à d'autres règles.
 - Son profil est le fichier désigné par `xsi:schemaLocation` (`Pim.profile.xmi#…`) ; il doit
   être présent dans le même dossier.
 - Les stéréotypes appliqués sont déclarés **en fin de fichier**, hors du `uml:Model` :
@@ -83,7 +90,7 @@ aujourd'hui la DAL avec JavaDesigner : le simulateur lit le **même** PIM.
 
 | Élément XMI | Lecture |
 |---|---|
-| `uml:Model` (`PimModelType`) | Le modèle ; il contient **un** package racine (section 4.3) |
+| L'élément `PimModelType` (un `uml:Package`) | Le PIM de la DAL ; il contient **un** package racine (section 4.3) |
 | `packagedElement xmi:type="uml:Package"` (`PimPackageType`) | Un package ; imbriqué dans son package parent |
 | `packagedElement xmi:type="uml:Class"` (`PimClassType`) | Une classe persistante, rangée dans le package qui la contient |
 | `ownedAttribute` **sans** `association`, avec un type primitif (`PimAttributeType`) | Un attribut |
@@ -109,8 +116,8 @@ aujourd'hui la DAL avec JavaDesigner : le simulateur lit le **même** PIM.
 - Le domaine vient du **PIM front** : l'unique package `<<Domain>>` (`01-profil.md`,
   section 3) ; `<domaine>` est son nom en minuscules, mots séparés par `-`
   (`02-pim-vers-code.md`, section 2). Le PIM de la DAL ne nomme pas de domaine.
-- Le modèle de la DAL a **un seul** package de premier niveau, le **package racine**, dont le
-  nom est `<domaine>` sans tiret (`catalog`). Ses sous-packages (`gnl`, `variante`, `prix`)
+- Le PIM de la DAL (l'élément `PimModelType`) contient **un seul** package, le **package
+  racine**, dont le nom est `<domaine>` sans tiret (`catalog`). Ses sous-packages (`gnl`, `variante`, `prix`)
   regroupent les classes. Le nom du modèle (`PimCatalog`) n'apparaît pas dans le code.
 - Le **chemin** d'une classe est la suite des noms des packages qui la contiennent, du
   package racine au sien, séparés par `.` (`catalog.gnl`) ; il devient le paquet Java, sous
@@ -152,8 +159,8 @@ D11 à D14.
 
 | # | Règle |
 |---|---|
-| D1 | Le dossier `sources.xmiDal` contient **un** PIM (section 4.1) et le profil qu'il désigne ; le profil est `Pim` (préfixe `Pim:`). |
-| D2 | Le modèle a **exactement un** package de premier niveau, nommé `<domaine>` sans tiret, le domaine du PIM front (section 4.3). |
+| D1 | Le dossier `sources.xmi` contient **un** modèle (section 4.1), qui a **un** élément `PimModelType`, et le profil `Pim` (préfixe `Pim:`) qu'il désigne. |
+| D2 | Le PIM de la DAL contient **exactement un** package, nommé `<domaine>` sans tiret, le domaine du PIM front (section 4.3). |
 | D3 | Toute classe `PimClassType` est rangée dans un package (le package racine ou un sous-package) ; deux classes n'ont pas le même nom dans tout le modèle (le nom de la table et des classes Java en dépend). |
 | D4 | Tout attribut a un type de la section 4.4. |
 | D5 | Tout nom de package, de classe, d'attribut et d'extrémité navigable est un identifiant Java (section 4.5). |

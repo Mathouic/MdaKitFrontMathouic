@@ -1,6 +1,6 @@
 {{! Gabarit du contrat de sortie edit<Entité> d'une fiche <<Detail>> (06-vue-detail, }}
 {{! section 3) : produit seulement si l'entité a un <<Form>> (aForm, 02, section 3.1). }}
-// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/{{fichierModele}}) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 import type { Channel } from '@platform/core/bus/Channel'
 

@@ -719,9 +719,9 @@ module `service-mock` vient des gabarits `template/mock/`. En-têtes :
 
 | Fichier | En-tête |
 |---|---|
-| Généré, modules `service` et `api` | `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par les skills refresh-bll et refresh-backend-mock :` |
-| Généré, module `service-dal` (règles de base, filtre de recherche) | `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-bll :` |
-| Généré, module `service-mock` | `// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-backend-mock :` |
+| Généré, modules `service` et `api` | `// GÉNÉRÉ depuis le PIM (XMI/<modèle>.xmi) par les skills refresh-bll et refresh-backend-mock :` |
+| Généré, module `service-dal` (règles de base, filtre de recherche) | `// GÉNÉRÉ depuis le PIM (XMI/<modèle>.xmi) par le skill refresh-bll :` |
+| Généré, module `service-mock` | `// GÉNÉRÉ depuis le PIM (XMI/<modèle>.xmi) par le skill refresh-backend-mock :` |
 | `<X>Mapper`, `MapperConversions`, `PageSlice` | `10-mapper.md`, section 9.3 ; `// GÉNÉRÉ par le skill refresh-bll (…) :` |
 | Écrit à la main | `// ÉCRIT À LA MAIN. Créé une seule fois par le générateur (skill refresh-bll[ ou refresh-backend-mock]), jamais réécrit :` (`<!-- … -->` en XML, `# …` en propriétés, `-- …` en SQL) |
 
@@ -802,6 +802,7 @@ classe n'y figure que si le fichier produit l'emploie.
 | Variable | Valeur | Ex. |
 |---|---|---|
 | `Domaine`, `domaine`, `paquetDomaine` | Nom du `<<Domain>>` ; en minuscules, mots séparés par `-` ; sans tiret | `Catalog`, `catalog` |
+| `fichierModele` | Nom du fichier du modèle (`sources.xmi`, en-têtes) | `ReverseFront.xmi` |
 | `paquetRacine`, `dossierRacine` | `<paquetBackend>.<paquetDomaine>` (section 3) ; en dossiers | `org.mathouic.labs.serv.catalog` |
 | `paquetDto`, `paquetMapper`, `paquetService`, `paquetApi`, `paquetMock` et les `dossier…` | `<racine>.dto`, `.mapper`, `.service`, `.api`, `.mock` | |
 | `groupIdBackend`, `groupIdDal` | `code.groupIdBackend`, `code.groupIdDal` | `org.mathouic.labs` |

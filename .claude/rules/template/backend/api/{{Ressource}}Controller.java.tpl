@@ -1,7 +1,7 @@
 {{! L'API exposée d'une ressource (09-architecture-api-bff, section 6) : une route de 02-pim-vers-code, }}
 {{! section 8, appelle UNE opération de I<X>Service. Un seul @PostMapping (création, modification), }}
 {{! un seul @GetMapping sur la racine (liste, options, ou les deux). `importsControleur` : calculé. }}
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par les skills refresh-bll et refresh-backend-mock :
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}) par les skills refresh-bll et refresh-backend-mock :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetApi}};
 

@@ -1,7 +1,7 @@
 {{! Gabarit du test des mappings (12-architecture-dal, section 7) : commun au domaine. }}
 {{! `importsTest` : SessionFactory, Configuration, AfterAll, BeforeAll, Test, ITransactionRepository, }}
 {{! chaque <C>Entity et <C>RepositoryHibernateImpl d'un autre paquet, triés (section 9). }}
-// GÉNÉRÉ depuis le PIM de la DAL (XMI/dal/{{fichierPim}}) par le skill refresh-dal :
+// GÉNÉRÉ depuis le PIM de la DAL (XMI/{{fichierModele}}) par le skill refresh-dal :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{racineDalimpl}};
 

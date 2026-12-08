@@ -2,7 +2,7 @@
 {{! `proprietes` : id, puis les attributs, puis les extrémités navigables, dans l'ordre du XMI. }}
 {{! `aImportsEntity` : la liste des imports n'est pas vide (une entité sans date ni collection, }}
 {{! dont les cibles sont dans son paquet, n'en a aucun). }}
-// GÉNÉRÉ depuis le PIM de la DAL (XMI/dal/{{fichierPim}}) par le skill refresh-dal :
+// GÉNÉRÉ depuis le PIM de la DAL (XMI/{{fichierModele}}) par le skill refresh-dal :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetEntity}};
 

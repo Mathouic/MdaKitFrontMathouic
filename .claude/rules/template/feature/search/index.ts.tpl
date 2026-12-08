@@ -1,4 +1,4 @@
-// GÉNÉRÉ depuis la classe <<Search>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<Search>> {{Ecran}} du domaine {{Domaine}} (XMI/{{fichierModele}}) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 // Contrat publié de la fonctionnalité {{Ecran}} : ce qu'elle promet aux AUTRES (les
 // bindings des applications). Ni vue, ni modèle, ni contrôleur : ceux-là passent par

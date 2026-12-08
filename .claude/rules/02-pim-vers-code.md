@@ -412,6 +412,7 @@ Une syntaxe à la Mustache, appliquée par le générateur (Claude), sans outil 
 | Variable | Valeur | Exemple |
 |---|---|---|
 | `Domaine`, `domaine` | Nom du `<<Domain>>` ; en minuscules, mots séparés par `-` | `Catalog`, `catalog` |
+| `fichierModele` | Nom du fichier du modèle (`sources.xmi` de `generation.conf`), cité par les en-têtes | `ReverseFront.xmi` |
 | `Ecran`, `ecran` | Nom de la classe d'écran ; première lettre en minuscule | `ProductList`, `productList` |
 | `Stereotype` | `List`, `Detail`, `Form` ou `Search` | `List` |
 | `Entite`, `entite` | Nom de la `<<Feature>>` (section 2) ; première lettre en minuscule | `Product`, `product` |

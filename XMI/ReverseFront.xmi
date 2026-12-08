@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:LocalProfile="http:///schemas/LocalProfile/_FEc_gO4_EfGnnLOl10znSw/0" xmlns:PIMFront="http:///schemas/PIMFront/_FEZVIO4_EfGnnLOl10znSw/0" xmlns:PSMFeatureFront="http:///schemas/PSMFeatureFront/_FEbKUO4_EfGnnLOl10znSw/0" xmlns:Pim="http:///schemas/Pim/_FEajQO4_EfGnnLOl10znSw/0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/3.0.0/UML" xsi:schemaLocation="http:///schemas/LocalProfile/_FEc_gO4_EfGnnLOl10znSw/0 LocalProfile.profile.xmi#_FI6Bt-4_EfGnnLOl10znSw http:///schemas/PIMFront/_FEZVIO4_EfGnnLOl10znSw/0 PIMFront.profile.xmi#_FFgIZ-4_EfGnnLOl10znSw http:///schemas/PSMFeatureFront/_FEbKUO4_EfGnnLOl10znSw/0 PSMFeatureFront.profile.xmi#_FHtu5-4_EfGnnLOl10znSw http:///schemas/Pim/_FEajQO4_EfGnnLOl10znSw/0 Pim.profile.xmi#_FGjRR-4_EfGnnLOl10znSw">
+  <uml:Model xmi:id="_FEXf8O4_EfGnnLOl10znSw" name="ReverseFront">
+    <eAnnotations xmi:id="_FEXf8e4_EfGnnLOl10znSw" source="Objing">
+      <contents xmi:type="uml:Property" xmi:id="_FEXf8u4_EfGnnLOl10znSw" name="exporterVersion">
+        <defaultValue xmi:type="uml:LiteralString" xmi:id="_FEXf8-4_EfGnnLOl10znSw" value="3.0.0"/>
+      </contents>
+    </eAnnotations>
+    <packagedElement xmi:type="uml:Package" xmi:id="_FEXf9O4_EfGnnLOl10znSw" name="PIM">
+      <packagedElement xmi:type="uml:Package" xmi:id="_FEXf9e4_EfGnnLOl10znSw" name="PIMFront">
+        <packagedElement xmi:type="uml:Package" xmi:id="_FEXf9u4_EfGnnLOl10znSw" name="Catalog">
+          <packagedElement xmi:type="uml:Package" xmi:id="_FEXf9-4_EfGnnLOl10znSw" name="Product">
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXf-O4_EfGnnLOl10znSw" name="ProductList">
+              <ownedAttribute xmi:id="_FEXf-e4_EfGnnLOl10znSw" name="id" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXf-u4_EfGnnLOl10znSw" name="name" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXf--4_EfGnnLOl10znSw" name="category" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXf_O4_EfGnnLOl10znSw" name="categoryId" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXf_e4_EfGnnLOl10znSw" name="ProductDetail">
+              <ownedAttribute xmi:id="_FEXf_u4_EfGnnLOl10znSw" name="id" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXf_-4_EfGnnLOl10znSw" name="name" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgAO4_EfGnnLOl10znSw" name="categoryId" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgAe4_EfGnnLOl10znSw" name="category" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXgAu4_EfGnnLOl10znSw" name="ProductForm">
+              <ownedAttribute xmi:id="_FEXgA-4_EfGnnLOl10znSw" name="category" visibility="public" type="_FEXgC-4_EfGnnLOl10znSw" isUnique="false" aggregation="shared" association="_FEXgB-4_EfGnnLOl10znSw">
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgBO4_EfGnnLOl10znSw"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgBe4_EfGnnLOl10znSw" name="id" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgBu4_EfGnnLOl10znSw" name="name" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_FEXgB-4_EfGnnLOl10znSw" memberEnd="_FEXgA-4_EfGnnLOl10znSw _FEXgCO4_EfGnnLOl10znSw">
+              <ownedEnd xmi:id="_FEXgCO4_EfGnnLOl10znSw" visibility="public" type="_FEXgAu4_EfGnnLOl10znSw" isUnique="false" association="_FEXgB-4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgCe4_EfGnnLOl10znSw" value="*"/>
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgCu4_EfGnnLOl10znSw"/>
+              </ownedEnd>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXgC-4_EfGnnLOl10znSw" name="Category">
+              <ownedAttribute xmi:id="_FEXgDO4_EfGnnLOl10znSw" name="id" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgDe4_EfGnnLOl10znSw" name="name" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+            </packagedElement>
+          </packagedElement>
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="_FEXgDu4_EfGnnLOl10znSw" name="PimCatalog">
+        <packagedElement xmi:type="uml:Package" xmi:id="_FEXgD-4_EfGnnLOl10znSw" name="catalog">
+          <packagedElement xmi:type="uml:Package" xmi:id="_FEXgEO4_EfGnnLOl10znSw" name="gnl">
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXgEe4_EfGnnLOl10znSw" name="Catalogue">
+              <ownedAttribute xmi:id="_FEXgEu4_EfGnnLOl10znSw" name="organise" visibility="public" type="_FEXgJO4_EfGnnLOl10znSw" isUnique="false" aggregation="shared" association="_FEXgHu4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgE-4_EfGnnLOl10znSw" value="*"/>
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgFO4_EfGnnLOl10znSw"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgFe4_EfGnnLOl10znSw" name="reference" visibility="public" type="_FEXgOO4_EfGnnLOl10znSw" isUnique="false" aggregation="shared" association="_FEXgIO4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgFu4_EfGnnLOl10znSw" value="*"/>
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgF-4_EfGnnLOl10znSw"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgGO4_EfGnnLOl10znSw" name="code" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgGe4_EfGnnLOl10znSw" name="libelle" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgGu4_EfGnnLOl10znSw" name="devise" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgG-4_EfGnnLOl10znSw" name="dateDebutValidite" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/EcorePrimitiveTypes.library.uml#EDate"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgHO4_EfGnnLOl10znSw" name="dateFinValidite" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/EcorePrimitiveTypes.library.uml#EDate"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgHe4_EfGnnLOl10znSw" name="actif" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+              </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_FEXgHu4_EfGnnLOl10znSw" memberEnd="_FEXgEu4_EfGnnLOl10znSw _FEXgH-4_EfGnnLOl10znSw">
+              <ownedEnd xmi:id="_FEXgH-4_EfGnnLOl10znSw" visibility="public" type="_FEXgEe4_EfGnnLOl10znSw" isUnique="false" association="_FEXgHu4_EfGnnLOl10znSw"/>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_FEXgIO4_EfGnnLOl10znSw" memberEnd="_FEXgFe4_EfGnnLOl10znSw _FEXgIe4_EfGnnLOl10znSw">
+              <ownedEnd xmi:id="_FEXgIe4_EfGnnLOl10znSw" name="category" visibility="public" type="_FEXgEe4_EfGnnLOl10znSw" isUnique="false" association="_FEXgIO4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgIu4_EfGnnLOl10znSw" value="*"/>
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgI-4_EfGnnLOl10znSw"/>
+              </ownedEnd>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXgJO4_EfGnnLOl10znSw" name="Categorie">
+              <ownedAttribute xmi:id="_FEXgJe4_EfGnnLOl10znSw" name="parent" visibility="public" type="_FEXgJO4_EfGnnLOl10znSw" isUnique="false" association="_FEXgLu4_EfGnnLOl10znSw">
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgJu4_EfGnnLOl10znSw"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgJ-4_EfGnnLOl10znSw" name="produits" visibility="public" type="_FEXgOO4_EfGnnLOl10znSw" isUnique="false" association="_FEXgMu4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgKO4_EfGnnLOl10znSw" value="*"/>
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgKe4_EfGnnLOl10znSw"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgKu4_EfGnnLOl10znSw" name="code" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgK-4_EfGnnLOl10znSw" name="libelle" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgLO4_EfGnnLOl10znSw" name="slug" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgLe4_EfGnnLOl10znSw" name="ordreAffichage" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+              </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_FEXgLu4_EfGnnLOl10znSw" memberEnd="_FEXgJe4_EfGnnLOl10znSw _FEXgL-4_EfGnnLOl10znSw">
+              <ownedEnd xmi:id="_FEXgL-4_EfGnnLOl10znSw" visibility="public" type="_FEXgJO4_EfGnnLOl10znSw" isUnique="false" association="_FEXgLu4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgMO4_EfGnnLOl10znSw" value="*"/>
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgMe4_EfGnnLOl10znSw"/>
+              </ownedEnd>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_FEXgMu4_EfGnnLOl10znSw" memberEnd="_FEXgJ-4_EfGnnLOl10znSw _FEXgM-4_EfGnnLOl10znSw">
+              <ownedEnd xmi:id="_FEXgM-4_EfGnnLOl10znSw" visibility="public" type="_FEXgJO4_EfGnnLOl10znSw" isUnique="false" association="_FEXgMu4_EfGnnLOl10znSw">
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgNO4_EfGnnLOl10znSw"/>
+              </ownedEnd>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXgNe4_EfGnnLOl10znSw" name="Marque">
+              <ownedAttribute xmi:id="_FEXgNu4_EfGnnLOl10znSw" name="nom" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgN-4_EfGnnLOl10znSw" name="logoUrl" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXgOO4_EfGnnLOl10znSw" name="Produit">
+              <ownedAttribute xmi:id="_FEXgOe4_EfGnnLOl10znSw" name="fabrique" visibility="public" type="_FEXgNe4_EfGnnLOl10znSw" isUnique="false" association="_FEXgRe4_EfGnnLOl10znSw">
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgOu4_EfGnnLOl10znSw"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgO-4_EfGnnLOl10znSw" name="décline" visibility="public" type="_FEXgTu4_EfGnnLOl10znSw" isUnique="false" aggregation="composite" association="_FEXgSe4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgPO4_EfGnnLOl10znSw" value="*"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgPe4_EfGnnLOl10znSw" name="caractérise" visibility="public" type="_FEXgXe4_EfGnnLOl10znSw" isUnique="false" aggregation="composite" association="_FEXgS-4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgPu4_EfGnnLOl10znSw" value="*"/>
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgP-4_EfGnnLOl10znSw"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgQO4_EfGnnLOl10znSw" name="reference" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgQe4_EfGnnLOl10znSw" name="nom" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgQu4_EfGnnLOl10znSw" name="description" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgQ-4_EfGnnLOl10znSw" name="dateCreation" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/EcorePrimitiveTypes.library.uml#EDate"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgRO4_EfGnnLOl10znSw" name="dateModification" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/EcorePrimitiveTypes.library.uml#EDate"/>
+              </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_FEXgRe4_EfGnnLOl10znSw" memberEnd="_FEXgOe4_EfGnnLOl10znSw _FEXgRu4_EfGnnLOl10znSw">
+              <ownedEnd xmi:id="_FEXgRu4_EfGnnLOl10znSw" visibility="public" type="_FEXgOO4_EfGnnLOl10znSw" isUnique="false" association="_FEXgRe4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgR-4_EfGnnLOl10znSw" value="*"/>
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgSO4_EfGnnLOl10znSw"/>
+              </ownedEnd>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_FEXgSe4_EfGnnLOl10znSw" memberEnd="_FEXgO-4_EfGnnLOl10znSw _FEXgSu4_EfGnnLOl10znSw">
+              <ownedEnd xmi:id="_FEXgSu4_EfGnnLOl10znSw" visibility="public" type="_FEXgOO4_EfGnnLOl10znSw" isUnique="false" association="_FEXgSe4_EfGnnLOl10znSw"/>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_FEXgS-4_EfGnnLOl10znSw" memberEnd="_FEXgPe4_EfGnnLOl10znSw _FEXgTO4_EfGnnLOl10znSw">
+              <ownedEnd xmi:id="_FEXgTO4_EfGnnLOl10znSw" visibility="public" type="_FEXgOO4_EfGnnLOl10znSw" isUnique="false" association="_FEXgS-4_EfGnnLOl10znSw"/>
+            </packagedElement>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Package" xmi:id="_FEXgTe4_EfGnnLOl10znSw" name="variante">
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXgTu4_EfGnnLOl10znSw" name="Variante">
+              <ownedAttribute xmi:id="_FEXgT-4_EfGnnLOl10znSw" name="différencie" visibility="public" type="_FEXgXe4_EfGnnLOl10znSw" isUnique="false" aggregation="composite" association="_FEXgVu4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgUO4_EfGnnLOl10znSw" value="*"/>
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgUe4_EfGnnLOl10znSw"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgUu4_EfGnnLOl10znSw" name="sku" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgU-4_EfGnnLOl10znSw" name="ean" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgVO4_EfGnnLOl10znSw" name="libelle" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgVe4_EfGnnLOl10znSw" name="actif" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+              </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_FEXgVu4_EfGnnLOl10znSw" memberEnd="_FEXgT-4_EfGnnLOl10znSw _FEXgV-4_EfGnnLOl10znSw">
+              <ownedEnd xmi:id="_FEXgV-4_EfGnnLOl10znSw" visibility="public" type="_FEXgTu4_EfGnnLOl10znSw" isUnique="false" association="_FEXgVu4_EfGnnLOl10znSw"/>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXgWO4_EfGnnLOl10znSw" name="DefinitionAttribut">
+              <ownedAttribute xmi:id="_FEXgWe4_EfGnnLOl10znSw" name="code" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgWu4_EfGnnLOl10znSw" name="libelle" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgW-4_EfGnnLOl10znSw" name="filtrable" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgXO4_EfGnnLOl10znSw" name="declinant" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Boolean"/>
+              </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXgXe4_EfGnnLOl10znSw" name="ValeurAttribut">
+              <ownedAttribute xmi:id="_FEXgXu4_EfGnnLOl10znSw" name="instancie" visibility="public" type="_FEXgWO4_EfGnnLOl10znSw" isUnique="false" association="_FEXgYe4_EfGnnLOl10znSw"/>
+              <ownedAttribute xmi:id="_FEXgX-4_EfGnnLOl10znSw" name="valeur" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgYO4_EfGnnLOl10znSw" name="unite" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_FEXgYe4_EfGnnLOl10znSw" memberEnd="_FEXgXu4_EfGnnLOl10znSw _FEXgYu4_EfGnnLOl10znSw">
+              <ownedEnd xmi:id="_FEXgYu4_EfGnnLOl10znSw" visibility="public" type="_FEXgXe4_EfGnnLOl10znSw" isUnique="false" association="_FEXgYe4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgY-4_EfGnnLOl10znSw" value="*"/>
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgZO4_EfGnnLOl10znSw"/>
+              </ownedEnd>
+            </packagedElement>
+          </packagedElement>
+          <packagedElement xmi:type="uml:Package" xmi:id="_FEXgZe4_EfGnnLOl10znSw" name="prix">
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXgZu4_EfGnnLOl10znSw" name="ListePrix">
+              <ownedAttribute xmi:id="_FEXgZ-4_EfGnnLOl10znSw" name="contient" visibility="public" type="_FEXgcO4_EfGnnLOl10znSw" isUnique="false" aggregation="composite" association="_FEXgbu4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgaO4_EfGnnLOl10znSw" value="*"/>
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgae4_EfGnnLOl10znSw"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgau4_EfGnnLOl10znSw" name="code" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXga-4_EfGnnLOl10znSw" name="libelle" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgbO4_EfGnnLOl10znSw" name="devise" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgbe4_EfGnnLOl10znSw" name="priorite" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+              </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_FEXgbu4_EfGnnLOl10znSw" memberEnd="_FEXgZ-4_EfGnnLOl10znSw _FEXgb-4_EfGnnLOl10znSw">
+              <ownedEnd xmi:id="_FEXgb-4_EfGnnLOl10znSw" visibility="public" type="_FEXgZu4_EfGnnLOl10znSw" isUnique="false" association="_FEXgbu4_EfGnnLOl10znSw"/>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Class" xmi:id="_FEXgcO4_EfGnnLOl10znSw" name="Prix">
+              <ownedAttribute xmi:id="_FEXgce4_EfGnnLOl10znSw" name="tarife" visibility="public" type="_FEXgTu4_EfGnnLOl10znSw" isUnique="false" association="_FEXgd-4_EfGnnLOl10znSw"/>
+              <ownedAttribute xmi:id="_FEXgcu4_EfGnnLOl10znSw" name="montantHT" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/EcorePrimitiveTypes.library.uml#EFloat"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgc-4_EfGnnLOl10znSw" name="tauxTVA" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/EcorePrimitiveTypes.library.uml#EFloat"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgdO4_EfGnnLOl10znSw" name="quantiteMinimum" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgde4_EfGnnLOl10znSw" name="dateDebut" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/EcorePrimitiveTypes.library.uml#EDate"/>
+              </ownedAttribute>
+              <ownedAttribute xmi:id="_FEXgdu4_EfGnnLOl10znSw" name="dateFin" visibility="public" isUnique="false">
+                <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/EcorePrimitiveTypes.library.uml#EDate"/>
+              </ownedAttribute>
+            </packagedElement>
+            <packagedElement xmi:type="uml:Association" xmi:id="_FEXgd-4_EfGnnLOl10znSw" memberEnd="_FEXgce4_EfGnnLOl10znSw _FEXgeO4_EfGnnLOl10znSw">
+              <ownedEnd xmi:id="_FEXgeO4_EfGnnLOl10znSw" visibility="public" type="_FEXgcO4_EfGnnLOl10znSw" isUnique="false" association="_FEXgd-4_EfGnnLOl10znSw">
+                <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgee4_EfGnnLOl10znSw" value="*"/>
+                <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgeu4_EfGnnLOl10znSw"/>
+              </ownedEnd>
+            </packagedElement>
+          </packagedElement>
+        </packagedElement>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Package" xmi:id="_FEXge-4_EfGnnLOl10znSw" name="Frontend">
+      <packagedElement xmi:type="uml:Component" xmi:id="_FEXgfO4_EfGnnLOl10znSw" name="ProductDetail" clientDependency="_FEXgfu4_EfGnnLOl10znSw _FEXgf-4_EfGnnLOl10znSw _FEXggO4_EfGnnLOl10znSw">
+        <ownedAttribute xmi:id="_FEXgfe4_EfGnnLOl10znSw" name="model" visibility="public" type="_FEXf_e4_EfGnnLOl10znSw" isUnique="false" association="_FEXgne4_EfGnnLOl10znSw"/>
+        <interfaceRealization xmi:id="_FEXgfu4_EfGnnLOl10znSw" name="InterfaceRealization" supplier="_FEXgge4_EfGnnLOl10znSw" client="_FEXgfO4_EfGnnLOl10znSw" contract="_FEXgge4_EfGnnLOl10znSw"/>
+        <interfaceRealization xmi:id="_FEXgf-4_EfGnnLOl10znSw" name="InterfaceRealization" supplier="_FEXgjO4_EfGnnLOl10znSw" client="_FEXgfO4_EfGnnLOl10znSw" contract="_FEXgjO4_EfGnnLOl10znSw"/>
+        <interfaceRealization xmi:id="_FEXggO4_EfGnnLOl10znSw" name="InterfaceRealization" supplier="_FEXgm-4_EfGnnLOl10znSw" client="_FEXgfO4_EfGnnLOl10znSw" contract="_FEXgm-4_EfGnnLOl10znSw"/>
+        <packagedElement xmi:type="uml:Interface" xmi:id="_FEXgge4_EfGnnLOl10znSw" name="ProductDetialContract" isAbstract="true">
+          <ownedOperation xmi:id="_FEXggu4_EfGnnLOl10znSw" name="setProductId" visibility="public">
+            <ownedParameter xmi:id="_FEXgg-4_EfGnnLOl10znSw" name="id" isUnique="false">
+              <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXghO4_EfGnnLOl10znSw" value="1"/>
+              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXghe4_EfGnnLOl10znSw" value="1"/>
+              <defaultValue xmi:type="uml:LiteralString" xmi:id="_FEXghu4_EfGnnLOl10znSw" value=""/>
+            </ownedParameter>
+          </ownedOperation>
+          <ownedOperation xmi:id="_FEXgh-4_EfGnnLOl10znSw" name="deleteProduct" visibility="public">
+            <ownedParameter xmi:id="_FEXgiO4_EfGnnLOl10znSw" name="id" isUnique="false">
+              <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgie4_EfGnnLOl10znSw" value="1"/>
+              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgiu4_EfGnnLOl10znSw" value="1"/>
+              <defaultValue xmi:type="uml:LiteralString" xmi:id="_FEXgi-4_EfGnnLOl10znSw" value=""/>
+            </ownedParameter>
+          </ownedOperation>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interface" xmi:id="_FEXgjO4_EfGnnLOl10znSw" name="ProductDetailProxy" isAbstract="true">
+          <ownedOperation xmi:id="_FEXgje4_EfGnnLOl10znSw" name="getProduct" visibility="public">
+            <ownedParameter xmi:id="_FEXgju4_EfGnnLOl10znSw" name="id" isUnique="false">
+              <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgj-4_EfGnnLOl10znSw" value="1"/>
+              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgkO4_EfGnnLOl10znSw" value="1"/>
+              <defaultValue xmi:type="uml:LiteralString" xmi:id="_FEXgke4_EfGnnLOl10znSw" value=""/>
+            </ownedParameter>
+            <ownedParameter xmi:id="_FEXgku4_EfGnnLOl10znSw" type="_FEXf_e4_EfGnnLOl10znSw" isUnique="false" direction="return">
+              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgk-4_EfGnnLOl10znSw" value="1"/>
+              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXglO4_EfGnnLOl10znSw" value="1"/>
+              <defaultValue xmi:type="uml:LiteralString" xmi:id="_FEXgle4_EfGnnLOl10znSw" value=""/>
+            </ownedParameter>
+          </ownedOperation>
+          <ownedOperation xmi:id="_FEXglu4_EfGnnLOl10znSw" name="deleteProduct" visibility="public">
+            <ownedParameter xmi:id="_FEXgl-4_EfGnnLOl10znSw" name="id" isUnique="false">
+              <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgmO4_EfGnnLOl10znSw" value="1"/>
+              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgme4_EfGnnLOl10znSw" value="1"/>
+              <defaultValue xmi:type="uml:LiteralString" xmi:id="_FEXgmu4_EfGnnLOl10znSw" value=""/>
+            </ownedParameter>
+          </ownedOperation>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Interface" xmi:id="_FEXgm-4_EfGnnLOl10znSw" name="ProductDetailLocal" isAbstract="true">
+          <ownedOperation xmi:id="_FEXgnO4_EfGnnLOl10znSw" name="getColorBackground" visibility="public"/>
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="_FEXgne4_EfGnnLOl10znSw" memberEnd="_FEXgfe4_EfGnnLOl10znSw _FEXgnu4_EfGnnLOl10znSw">
+        <ownedEnd xmi:id="_FEXgnu4_EfGnnLOl10znSw" visibility="public" type="_FEXgfO4_EfGnnLOl10znSw" isUnique="false" association="_FEXgne4_EfGnnLOl10znSw"/>
+      </packagedElement>
+    </packagedElement>
+    <profileApplication xmi:id="_FI-TIO4_EfGnnLOl10znSw">
+      <eAnnotations xmi:id="_FI-TIe4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="PIMFront.profile.xmi#_FFgIZ-4_EfGnnLOl10znSw"/>
+      </eAnnotations>
+      <appliedProfile href="PIMFront.profile.xmi#_FFgIYO4_EfGnnLOl10znSw"/>
+    </profileApplication>
+    <profileApplication xmi:id="_FI_hQO4_EfGnnLOl10znSw">
+      <eAnnotations xmi:id="_FJAIUO4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="Pim.profile.xmi#_FGjRR-4_EfGnnLOl10znSw"/>
+      </eAnnotations>
+      <appliedProfile href="Pim.profile.xmi#_FGjRQO4_EfGnnLOl10znSw"/>
+    </profileApplication>
+    <profileApplication xmi:id="_FJAvYO4_EfGnnLOl10znSw">
+      <eAnnotations xmi:id="_FJAvYe4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="PSMFeatureFront.profile.xmi#_FHtu5-4_EfGnnLOl10znSw"/>
+      </eAnnotations>
+      <appliedProfile href="PSMFeatureFront.profile.xmi#_FHtu4O4_EfGnnLOl10znSw"/>
+    </profileApplication>
+    <profileApplication xmi:id="_FJB9gO4_EfGnnLOl10znSw">
+      <eAnnotations xmi:id="_FJB9ge4_EfGnnLOl10znSw" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="LocalProfile.profile.xmi#_FI6Bt-4_EfGnnLOl10znSw"/>
+      </eAnnotations>
+      <appliedProfile href="LocalProfile.profile.xmi#_FI6BsO4_EfGnnLOl10znSw"/>
+    </profileApplication>
+  </uml:Model>
+  <PIMFront:pimfrontDomain xmi:id="_FJCkkO4_EfGnnLOl10znSw" base_Package="_FEXf9u4_EfGnnLOl10znSw"/>
+  <PIMFront:pimfrontFeature xmi:id="_FJCkke4_EfGnnLOl10znSw" base_Package="_FEXf9-4_EfGnnLOl10znSw"/>
+  <PIMFront:pimfrontList xmi:id="_FJCkku4_EfGnnLOl10znSw" base_Class="_FEXf-O4_EfGnnLOl10znSw"/>
+  <PIMFront:pimfrontIdentity xmi:id="_FJDLoO4_EfGnnLOl10znSw" base_Property="_FEXf-e4_EfGnnLOl10znSw"/>
+  <PIMFront:pimfrontDetail xmi:id="_FJDLoe4_EfGnnLOl10znSw" base_Class="_FEXf_e4_EfGnnLOl10znSw"/>
+  <PIMFront:pimfrontIdentity xmi:id="_FJDLou4_EfGnnLOl10znSw" base_Property="_FEXf_u4_EfGnnLOl10znSw"/>
+  <PIMFront:pimfrontForm xmi:id="_FJDLo-4_EfGnnLOl10znSw" base_Class="_FEXgAu4_EfGnnLOl10znSw"/>
+  <PIMFront:pimfrontIdentity xmi:id="_FJDLpO4_EfGnnLOl10znSw" base_Property="_FEXgBe4_EfGnnLOl10znSw"/>
+  <PIMFront:pimfrontIdentity xmi:id="_FJDLpe4_EfGnnLOl10znSw" base_Property="_FEXgDO4_EfGnnLOl10znSw"/>
+  <Pim:PimModelType xmi:id="_FJDLpu4_EfGnnLOl10znSw" base_Element="_FEXgDu4_EfGnnLOl10znSw"/>
+  <Pim:PimPackageType xmi:id="_FJDLp-4_EfGnnLOl10znSw" base_Element="_FEXgD-4_EfGnnLOl10znSw"/>
+  <Pim:PimPackageType xmi:id="_FJDLqO4_EfGnnLOl10znSw" base_Element="_FEXgEO4_EfGnnLOl10znSw"/>
+  <Pim:PimClassType xmi:id="_FJDLqe4_EfGnnLOl10znSw" base_Element="_FEXgEe4_EfGnnLOl10znSw"/>
+  <Pim:PimAssociationType xmi:id="_FJDLqu4_EfGnnLOl10znSw" base_Element="_FEXgEu4_EfGnnLOl10znSw"/>
+  <Pim:PimAssociationType xmi:id="_FJDLq-4_EfGnnLOl10znSw" base_Element="_FEXgFe4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJDysO4_EfGnnLOl10znSw" base_Element="_FEXgGO4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJDyse4_EfGnnLOl10znSw" base_Element="_FEXgGe4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJDysu4_EfGnnLOl10znSw" base_Element="_FEXgGu4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJDys-4_EfGnnLOl10znSw" base_Element="_FEXgG-4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJDytO4_EfGnnLOl10znSw" base_Element="_FEXgHO4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJDyte4_EfGnnLOl10znSw" base_Element="_FEXgHe4_EfGnnLOl10znSw"/>
+  <Pim:PimClassType xmi:id="_FJDytu4_EfGnnLOl10znSw" base_Element="_FEXgJO4_EfGnnLOl10znSw"/>
+  <Pim:PimAssociationType xmi:id="_FJDyt-4_EfGnnLOl10znSw" base_Element="_FEXgJe4_EfGnnLOl10znSw"/>
+  <Pim:PimAssociationType xmi:id="_FJDyuO4_EfGnnLOl10znSw" base_Element="_FEXgJ-4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJDyue4_EfGnnLOl10znSw" base_Element="_FEXgKu4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJDyuu4_EfGnnLOl10znSw" base_Element="_FEXgK-4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJDyu-4_EfGnnLOl10znSw" base_Element="_FEXgLO4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJDyvO4_EfGnnLOl10znSw" base_Element="_FEXgLe4_EfGnnLOl10znSw"/>
+  <Pim:PimClassType xmi:id="_FJDyve4_EfGnnLOl10znSw" base_Element="_FEXgNe4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJDyvu4_EfGnnLOl10znSw" base_Element="_FEXgNu4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJEZwO4_EfGnnLOl10znSw" base_Element="_FEXgN-4_EfGnnLOl10znSw"/>
+  <Pim:PimClassType xmi:id="_FJEZwe4_EfGnnLOl10znSw" base_Element="_FEXgOO4_EfGnnLOl10znSw"/>
+  <Pim:PimAssociationType xmi:id="_FJEZwu4_EfGnnLOl10znSw" base_Element="_FEXgOe4_EfGnnLOl10znSw"/>
+  <Pim:PimAssociationType xmi:id="_FJEZw-4_EfGnnLOl10znSw" base_Element="_FEXgO-4_EfGnnLOl10znSw"/>
+  <Pim:PimAssociationType xmi:id="_FJEZxO4_EfGnnLOl10znSw" base_Element="_FEXgPe4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJEZxe4_EfGnnLOl10znSw" base_Element="_FEXgQO4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJEZxu4_EfGnnLOl10znSw" base_Element="_FEXgQe4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJEZx-4_EfGnnLOl10znSw" base_Element="_FEXgQu4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJEZyO4_EfGnnLOl10znSw" base_Element="_FEXgQ-4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJEZye4_EfGnnLOl10znSw" base_Element="_FEXgRO4_EfGnnLOl10znSw"/>
+  <Pim:PimPackageType xmi:id="_FJEZyu4_EfGnnLOl10znSw" base_Element="_FEXgTe4_EfGnnLOl10znSw"/>
+  <Pim:PimClassType xmi:id="_FJEZy-4_EfGnnLOl10znSw" base_Element="_FEXgTu4_EfGnnLOl10znSw"/>
+  <Pim:PimAssociationType xmi:id="_FJEZzO4_EfGnnLOl10znSw" base_Element="_FEXgT-4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJEZze4_EfGnnLOl10znSw" base_Element="_FEXgUu4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJEZzu4_EfGnnLOl10znSw" base_Element="_FEXgU-4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJFA0O4_EfGnnLOl10znSw" base_Element="_FEXgVO4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJFA0e4_EfGnnLOl10znSw" base_Element="_FEXgVe4_EfGnnLOl10znSw"/>
+  <Pim:PimClassType xmi:id="_FJFA0u4_EfGnnLOl10znSw" base_Element="_FEXgWO4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJFA0-4_EfGnnLOl10znSw" base_Element="_FEXgWe4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJFA1O4_EfGnnLOl10znSw" base_Element="_FEXgWu4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJFA1e4_EfGnnLOl10znSw" base_Element="_FEXgW-4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJFA1u4_EfGnnLOl10znSw" base_Element="_FEXgXO4_EfGnnLOl10znSw"/>
+  <Pim:PimClassType xmi:id="_FJFA1-4_EfGnnLOl10znSw" base_Element="_FEXgXe4_EfGnnLOl10znSw"/>
+  <Pim:PimAssociationType xmi:id="_FJFA2O4_EfGnnLOl10znSw" base_Element="_FEXgXu4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJFn4O4_EfGnnLOl10znSw" base_Element="_FEXgX-4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJFn4e4_EfGnnLOl10znSw" base_Element="_FEXgYO4_EfGnnLOl10znSw"/>
+  <Pim:PimPackageType xmi:id="_FJFn4u4_EfGnnLOl10znSw" base_Element="_FEXgZe4_EfGnnLOl10znSw"/>
+  <Pim:PimClassType xmi:id="_FJFn4-4_EfGnnLOl10znSw" base_Element="_FEXgZu4_EfGnnLOl10znSw"/>
+  <Pim:PimAssociationType xmi:id="_FJFn5O4_EfGnnLOl10znSw" base_Element="_FEXgZ-4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJFn5e4_EfGnnLOl10znSw" base_Element="_FEXgau4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJFn5u4_EfGnnLOl10znSw" base_Element="_FEXga-4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJFn5-4_EfGnnLOl10znSw" base_Element="_FEXgbO4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJFn6O4_EfGnnLOl10znSw" base_Element="_FEXgbe4_EfGnnLOl10znSw"/>
+  <Pim:PimClassType xmi:id="_FJGO8O4_EfGnnLOl10znSw" base_Element="_FEXgcO4_EfGnnLOl10znSw"/>
+  <Pim:PimAssociationType xmi:id="_FJGO8e4_EfGnnLOl10znSw" base_Element="_FEXgce4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJGO8u4_EfGnnLOl10znSw" base_Element="_FEXgcu4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJGO8-4_EfGnnLOl10znSw" base_Element="_FEXgc-4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJGO9O4_EfGnnLOl10znSw" base_Element="_FEXgdO4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJGO9e4_EfGnnLOl10znSw" base_Element="_FEXgde4_EfGnnLOl10znSw"/>
+  <Pim:PimAttributeType xmi:id="_FJGO9u4_EfGnnLOl10znSw" base_Element="_FEXgdu4_EfGnnLOl10znSw"/>
+  <PSMFeatureFront:psmfeatureDetail xmi:id="_FJGO9-4_EfGnnLOl10znSw" base_Component="_FEXgfO4_EfGnnLOl10znSw"/>
+  <PSMFeatureFront:psmfeatureContract xmi:id="_FJGO-O4_EfGnnLOl10znSw" base_Interface="_FEXgge4_EfGnnLOl10znSw"/>
+  <LocalProfile:In xmi:id="_FJGO-e4_EfGnnLOl10znSw" base_Operation="_FEXggu4_EfGnnLOl10znSw"/>
+  <PSMFeatureFront:psmfeatureOut xmi:id="_FJGO-u4_EfGnnLOl10znSw" base_Operation="_FEXgh-4_EfGnnLOl10znSw"/>
+  <PSMFeatureFront:psmfeatureProxy xmi:id="_FJG2AO4_EfGnnLOl10znSw" base_Interface="_FEXgjO4_EfGnnLOl10znSw"/>
+  <PSMFeatureFront:psmfeatureLocalstorage xmi:id="_FJG2Ae4_EfGnnLOl10znSw" base_Interface="_FEXgm-4_EfGnnLOl10znSw"/>
+</xmi:XMI>

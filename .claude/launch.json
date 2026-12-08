@@ -20,6 +20,18 @@
       "port": 8080
     },
     {
+      "name": "lab-mock-api",
+      "runtimeExecutable": "mvn",
+      "runtimeArgs": ["-f", "C:/TrainingOrchestra/00-Architecture/CatalogFrontMda_Lab/mock-api/pom.xml", "spring-boot:run"],
+      "port": 8080
+    },
+    {
+      "name": "lab-catalog-demo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:/TrainingOrchestra/00-Architecture/CatalogFrontMda_Lab/streams/catalog", "run", "dev"],
+      "port": 5176
+    },
+    {
       "name": "catalog-demo",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "C:/TrainingOrchestra/00-Architecture/CatalogFrontMda_Lab-2/streams/catalog", "run", "dev"],

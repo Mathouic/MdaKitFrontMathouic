@@ -58,8 +58,7 @@ generation:
   backend: <répertoire>                    # lu par refresh-bll et refresh-backend-mock
 sources:
   module: <racine du module MDA>           # src/platform ; par défaut <racine>
-  xmiFront: XMI/front                      # dossier du PIM front ; par défaut <racine>/XMI/front
-  xmiDal: XMI/dal                          # lu par refresh-dal seulement
+  xmi: XMI                                 # le modèle Modelio (PIM front, PIM de la DAL, Frontend) ; par défaut <racine>/XMI
   correspondances: XMI/correspondances     # lu par refresh-bll seulement
 code:                                      # paramètres du domaine du PIM
   portDemo: 5176                           # port de la démonstration ; par défaut 5176
@@ -74,9 +73,11 @@ code:                                      # paramètres du domaine du PIM
   est `<front>`.
 - **`<module>`** = `sources.module`, sinon `<racine>`. Il doit contenir
   `src/platform/core` et `src/platform/ui` ; sinon, le signaler et s'arrêter.
-- **`<XMI>`** = `sources.xmiFront`, sinon `<racine>/XMI/front`. Une ancienne clé
-  `sources.xmi` : le signaler ; proposer de la renommer `xmiFront` (et de déplacer le PIM
-  front dans un sous-dossier `front/` s'il est à la racine de `XMI/`), et attendre.
+- **`<XMI>`** = `sources.xmi`, sinon `<racine>/XMI` : le dossier du **modèle unique**
+  (`01-profil.md`, section 6.2). Les anciennes clés `sources.xmiFront`, `sources.xmiDal`
+  (un fichier par PIM, avant le 2026-12-02) : les signaler ; proposer d'exporter le modèle
+  complet de Modelio dans `XMI/`, de remplacer ces clés par `xmi: XMI` et de retirer
+  `XMI/front/` et `XMI/dal/`, et attendre.
 - **`code`** : les paramètres du code du domaine, **à plat** : aucune clé ne porte le nom
   d'un domaine. Les noms des paquets npm ne s'y règlent pas : ils sont fixés
   (`02-pim-vers-code.md`, section 2). Une ancienne clé `portee` est signalée et ignorée.
@@ -106,8 +107,11 @@ l'écrit (`02-pim-vers-code.md`, section 2).
 
 | Fichier | Absent |
 |---|---|
-| `<XMI>/PIM.xmi` | Demander de l'exporter de Modelio dans `<XMI>` et s'arrêter |
-| Le profil désigné par `xsi:schemaLocation` du PIM, dans `<XMI>` (`PIMFront.profile.xmi`) | Signaler et s'arrêter |
+| Le modèle : l'unique `.xmi` de `<XMI>` qui n'est pas un `*.profile.xmi` | Aucun : demander de l'exporter de Modelio dans `<XMI>` et s'arrêter ; plusieurs : les nommer et s'arrêter |
+| Le profil `PIMFront` désigné par `xsi:schemaLocation` du modèle, dans `<XMI>` (`PIMFront.profile.xmi`) | Signaler et s'arrêter |
+
+Seul le PIM front est lu ici : le package `<<Domain>>` et son contenu, hors du package
+`Frontend` et du PIM de la DAL (`01-profil.md`, section 6.2).
 
 Lecture : `01-profil.md`, section 6 (stéréotypes en fin de fichier, résolus par
 `base_Package` / `base_Class` / `base_Property` ; multiplicités ; agrégation et

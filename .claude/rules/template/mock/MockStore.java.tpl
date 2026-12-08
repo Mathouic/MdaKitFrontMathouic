@@ -1,7 +1,7 @@
 {{! Les données du mock (09-architecture-api-bff, section 10 ; refresh-backend-mock, section 4.2), une }}
 {{! classe par domaine : une collection par ressource et par entité qui a une recherche, chargées depuis }}
 {{! le jeu de données. `lecture` (l'expression qui lit un champ d'une ligne), `importsStore` : calculés. }}
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-backend-mock :
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}) par le skill refresh-backend-mock :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetMock}};
 

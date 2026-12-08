@@ -2,7 +2,7 @@
 {{! section 3.2 ; 08-vue-search, section 2) : la copie, propre au mock, de <X>SearchFilter de la }}
 {{! production (le mock ne dépend que du contrat). `criteresFiltrables` : les critères qui sont un }}
 {{! champ de <X>ItemDto ; `importsFiltreMock` : calculé (09, section 17). }}
-// GÉNÉRÉ depuis le PIM (XMI/front/PIM.xmi) par le skill refresh-backend-mock :
+// GÉNÉRÉ depuis le PIM (XMI/{{fichierModele}}) par le skill refresh-backend-mock :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération.
 package {{paquetMock}};
 

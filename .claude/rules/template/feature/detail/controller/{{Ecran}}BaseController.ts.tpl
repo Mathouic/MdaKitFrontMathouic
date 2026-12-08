@@ -3,7 +3,7 @@
 {{! delete<Entité> (écriture : jamais ignorée) et load (lecture : réponse périmée ignorée), }}
 {{! et markLoadNotStarted. Une accolade ouvrante d'expression collée à une balise en est }}
 {{! séparée par une espace : trois accolades de suite seraient lues comme une balise. }}
-// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/{{fichierModele}}) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération ; le code écrit à la main
 // va dans {{Ecran}}Controller.ts, qui en hérite (Generation Gap, skill refresh-front).
 import { eventBus } from '@platform/core/bus/EventBus'

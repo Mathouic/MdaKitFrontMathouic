@@ -1,6 +1,6 @@
 {{! Gabarit du contrat d'échec de load d'une fiche <<Detail>> (06-vue-detail, section 3) : }}
 {{! toujours produit. }}
-// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/front/PIM.xmi) :
+// GÉNÉRÉ depuis la classe <<{{Stereotype}}>> {{Ecran}} du domaine {{Domaine}} (XMI/{{fichierModele}}) :
 // NE PAS MODIFIER. Ce fichier est réécrit à chaque génération (skill refresh-front).
 import type { Channel } from '@platform/core/bus/Channel'
 import type { FailureKind } from '../../model/FailureKind'

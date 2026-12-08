@@ -15,6 +15,10 @@
 | `XMI/correspondances/` | `ProductMapper.map`, `CategoryMapper.map` |
 | `generation.conf` | Les trois répertoires de `generation` sur `CatalogFrontMda_Lab-2` |
 
+Depuis le 2026-12-02 (après cet exemple), les deux PIM ne sont plus deux fichiers : ils sont
+dans le **modèle unique** `XMI/<modèle>.xmi`, exporté de Modelio avec le PSM du front
+(`Frontend`), et désigné par `sources.xmi` (`14-reverse-xmi.md`). Leur contenu est le même.
+
 Avertissements rappelés à chaque génération : V12 (`categoryId` dans `ProductList` et
 `ProductDetail` : il est affiché, colonne `CategoryId` ; à retirer du PIM, `01-profil.md`,
 section 8), D11 (`ValeurAttribut` composée par `Produit` et `Variante`), D14 (noms

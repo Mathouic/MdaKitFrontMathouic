@@ -403,7 +403,7 @@ Mêmes régimes que le front (`04-architecture-front.md`, section 4.4) :
 |---|---|
 | `<C>Entity`, `RepositoryException`, `ITransactionRepository`, `I<C>Repository`, `TransactionRepositoryHibernateImpl`, `<C>RepositoryHibernateImpl`, `<C>Entity.orm.xml`, `hibernate.cfg.xml`, `MappingTest` | `pom.xml`, `hibernate.properties`, `README.md` |
 
-- En-tête d'un fichier généré : `// GÉNÉRÉ depuis le PIM de la DAL (XMI/dal/<fichier>) par le
+- En-tête d'un fichier généré : `// GÉNÉRÉ depuis le PIM de la DAL (XMI/<modèle>.xmi) par le
   skill refresh-dal :` puis `// NE PAS MODIFIER. Ce fichier est réécrit à chaque
   génération.` (`<!-- … -->` en XML, placé après la déclaration `<?xml … ?>`). Écrit à la
   main : `ÉCRIT À LA MAIN. Créé une seule fois par le générateur (skill refresh-dal), jamais
@@ -505,7 +505,7 @@ est un défaut du gabarit.
 | Variable | Valeur | Ex. |
 |---|---|---|
 | `domaine`, `paquetDomaine` | `<domaine>` ; sans tiret | `catalog` |
-| `fichierPim` | Nom du fichier du PIM de la DAL | `PimCatalog.xmi` |
+| `fichierModele` | Nom du fichier du modèle (`sources.xmi`), qui porte le PIM de la DAL | `ReverseFront.xmi` |
 | `racineEntity`, `racineDal`, `racineDalimpl` | Les racines de `code.paquetsDal` | `org.mathouic.labs.entity` |
 | `dossierEntity`, `dossierDal`, `dossierDalimpl` | Les mêmes, en dossiers | `org/mathouic/labs/entity` |
 | `classes` | Une par classe `PimClassType`, dans l'ordre du XMI (packages, puis classes) | |
