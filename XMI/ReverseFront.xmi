@@ -289,58 +289,246 @@
       </packagedElement>
     </packagedElement>
     <packagedElement xmi:type="uml:Package" xmi:id="_FEXge-4_EfGnnLOl10znSw" name="Frontend">
-      <packagedElement xmi:type="uml:Component" xmi:id="_FEXgfO4_EfGnnLOl10znSw" name="ProductDetail" clientDependency="_FEXgfu4_EfGnnLOl10znSw _FEXgf-4_EfGnnLOl10znSw _FEXggO4_EfGnnLOl10znSw">
-        <ownedAttribute xmi:id="_FEXgfe4_EfGnnLOl10znSw" name="model" visibility="public" type="_FEXf_e4_EfGnnLOl10znSw" isUnique="false" association="_FEXgne4_EfGnnLOl10znSw"/>
-        <interfaceRealization xmi:id="_FEXgfu4_EfGnnLOl10znSw" name="InterfaceRealization" supplier="_FEXgge4_EfGnnLOl10znSw" client="_FEXgfO4_EfGnnLOl10znSw" contract="_FEXgge4_EfGnnLOl10znSw"/>
-        <interfaceRealization xmi:id="_FEXgf-4_EfGnnLOl10znSw" name="InterfaceRealization" supplier="_FEXgjO4_EfGnnLOl10znSw" client="_FEXgfO4_EfGnnLOl10znSw" contract="_FEXgjO4_EfGnnLOl10znSw"/>
-        <interfaceRealization xmi:id="_FEXggO4_EfGnnLOl10znSw" name="InterfaceRealization" supplier="_FEXgm-4_EfGnnLOl10znSw" client="_FEXgfO4_EfGnnLOl10znSw" contract="_FEXgm-4_EfGnnLOl10znSw"/>
-        <packagedElement xmi:type="uml:Interface" xmi:id="_FEXgge4_EfGnnLOl10znSw" name="ProductDetialContract" isAbstract="true">
-          <ownedOperation xmi:id="_FEXggu4_EfGnnLOl10znSw" name="setProductId" visibility="public">
-            <ownedParameter xmi:id="_FEXgg-4_EfGnnLOl10znSw" name="id" isUnique="false">
-              <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
-              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXghO4_EfGnnLOl10znSw" value="1"/>
-              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXghe4_EfGnnLOl10znSw" value="1"/>
-              <defaultValue xmi:type="uml:LiteralString" xmi:id="_FEXghu4_EfGnnLOl10znSw" value=""/>
-            </ownedParameter>
-          </ownedOperation>
-          <ownedOperation xmi:id="_FEXgh-4_EfGnnLOl10znSw" name="deleteProduct" visibility="public">
-            <ownedParameter xmi:id="_FEXgiO4_EfGnnLOl10znSw" name="id" isUnique="false">
-              <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
-              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgie4_EfGnnLOl10znSw" value="1"/>
-              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgiu4_EfGnnLOl10znSw" value="1"/>
-              <defaultValue xmi:type="uml:LiteralString" xmi:id="_FEXgi-4_EfGnnLOl10znSw" value=""/>
-            </ownedParameter>
-          </ownedOperation>
+      <packagedElement xmi:type="uml:Package" xmi:id="_rev_Frontend_streams" name="streams">
+        <packagedElement xmi:type="uml:Package" xmi:id="_rev_Frontend_streams_catalog" name="catalog">
+          <packagedElement xmi:type="uml:Package" xmi:id="_rev_Frontend_streams_catalog_src" name="src">
+            <packagedElement xmi:type="uml:Package" xmi:id="_rev_Frontend_streams_catalog_src_features" name="features">
+              <packagedElement xmi:type="uml:Package" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail" name="ProductDetail">
+                <packagedElement xmi:type="uml:Component" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail" name="ProductDetail" clientDependency="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_realProductDetailContract _rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_realProductDetailProxy _rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_realProductDetailLocal">
+                  <ownedAttribute xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_model" name="model" visibility="public" type="_FEXf_e4_EfGnnLOl10znSw" isUnique="false" association="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_model_association"/>
+                  <interfaceRealization xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_realProductDetailContract" name="InterfaceRealization" supplier="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract" client="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail" contract="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract"/>
+                  <interfaceRealization xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_realProductDetailProxy" name="InterfaceRealization" supplier="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy" client="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail" contract="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy"/>
+                  <interfaceRealization xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_realProductDetailLocal" name="InterfaceRealization" supplier="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailLocal" client="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail" contract="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailLocal"/>
+                  <packagedElement xmi:type="uml:Interface" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract" name="ProductDetailContract" isAbstract="true">
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_setProductId" name="setProductId" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_setProductId_productId" name="productId" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_setProductId_productId_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_setProductId_productId_lower"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_setProductId_productId_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_editProduct" name="editProduct" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_editProduct_productId" name="productId" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_editProduct_productId_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_editProduct_productId_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_editProduct_productId_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_deleteProduct" name="deleteProduct" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_deleteProduct_productId" name="productId" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_deleteProduct_productId_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_deleteProduct_productId_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_deleteProduct_productId_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                  </packagedElement>
+                  <packagedElement xmi:type="uml:Interface" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy" name="ProductDetailProxy" isAbstract="true">
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_getProduct" name="getProduct" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_getProduct_productId" name="productId" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_getProduct_productId_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_getProduct_productId_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_getProduct_productId_default" value=""/>
+                      </ownedParameter>
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_getProduct_return" type="_FEXf_e4_EfGnnLOl10znSw" isUnique="false" direction="return">
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_getProduct_return_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_getProduct_return_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_getProduct_return_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_deleteProduct" name="deleteProduct" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_deleteProduct_productId" name="productId" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_deleteProduct_productId_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_deleteProduct_productId_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_deleteProduct_productId_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                  </packagedElement>
+                  <packagedElement xmi:type="uml:Interface" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailLocal" name="ProductDetailLocal" isAbstract="true"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Association" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_model_association" memberEnd="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_model _rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_model_end">
+                  <ownedEnd xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_model_end" visibility="public" type="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail" isUnique="false" association="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_model_association"/>
+                </packagedElement>
+              </packagedElement>
+              <packagedElement xmi:type="uml:Package" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm" name="ProductForm">
+                <packagedElement xmi:type="uml:Component" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm" name="ProductForm" clientDependency="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_realProductFormContract _rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_realProductFormProxy _rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_realProductFormLocal">
+                  <ownedAttribute xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_model" name="model" visibility="public" type="_FEXgAu4_EfGnnLOl10znSw" isUnique="false" association="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_model_association"/>
+                  <interfaceRealization xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_realProductFormContract" name="InterfaceRealization" supplier="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract" client="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm" contract="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract"/>
+                  <interfaceRealization xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_realProductFormProxy" name="InterfaceRealization" supplier="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy" client="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm" contract="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy"/>
+                  <interfaceRealization xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_realProductFormLocal" name="InterfaceRealization" supplier="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormLocal" client="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm" contract="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormLocal"/>
+                  <packagedElement xmi:type="uml:Interface" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract" name="ProductFormContract" isAbstract="true">
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_setProductId" name="setProductId" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_setProductId_productId" name="productId" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_setProductId_productId_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_setProductId_productId_lower"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_setProductId_productId_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_save" name="save" visibility="public"/>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_cancel" name="cancel" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_cancel_productId" name="productId" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_cancel_productId_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_cancel_productId_lower"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_cancel_productId_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                  </packagedElement>
+                  <packagedElement xmi:type="uml:Interface" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy" name="ProductFormProxy" isAbstract="true">
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getProduct" name="getProduct" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getProduct_productId" name="productId" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getProduct_productId_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getProduct_productId_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getProduct_productId_default" value=""/>
+                      </ownedParameter>
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getProduct_return" type="_FEXgAu4_EfGnnLOl10znSw" isUnique="false" direction="return">
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getProduct_return_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getProduct_return_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getProduct_return_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct" name="saveProduct" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_productId" name="productId" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_productId_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_productId_lower"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_productId_default" value=""/>
+                      </ownedParameter>
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_name" name="name" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_name_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_name_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_name_default" value=""/>
+                      </ownedParameter>
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_categoryId" name="categoryId" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_categoryId_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_categoryId_lower"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_categoryId_default" value=""/>
+                      </ownedParameter>
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_return" type="_FEXgAu4_EfGnnLOl10znSw" isUnique="false" direction="return">
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_return_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_return_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_saveProduct_return_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getCategoryOptions" name="getCategoryOptions" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getCategoryOptions_return" type="_FEXgC-4_EfGnnLOl10znSw" isUnique="false" direction="return">
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getCategoryOptions_return_upper" value="*"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getCategoryOptions_return_lower"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_getCategoryOptions_return_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                  </packagedElement>
+                  <packagedElement xmi:type="uml:Interface" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormLocal" name="ProductFormLocal" isAbstract="true"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Association" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_model_association" memberEnd="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_model _rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_model_end">
+                  <ownedEnd xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_model_end" visibility="public" type="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm" isUnique="false" association="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_model_association"/>
+                </packagedElement>
+              </packagedElement>
+              <packagedElement xmi:type="uml:Package" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList" name="ProductList">
+                <packagedElement xmi:type="uml:Component" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList" name="ProductList" clientDependency="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_realProductListContract _rev_Frontend_streams_catalog_src_features_ProductList_ProductList_realProductListProxy _rev_Frontend_streams_catalog_src_features_ProductList_ProductList_realProductListLocal">
+                  <ownedAttribute xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_model" name="model" visibility="public" type="_FEXf-O4_EfGnnLOl10znSw" isUnique="false" association="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_model_association"/>
+                  <interfaceRealization xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_realProductListContract" name="InterfaceRealization" supplier="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract" client="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList" contract="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract"/>
+                  <interfaceRealization xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_realProductListProxy" name="InterfaceRealization" supplier="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy" client="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList" contract="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy"/>
+                  <interfaceRealization xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_realProductListLocal" name="InterfaceRealization" supplier="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal" client="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList" contract="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal"/>
+                  <packagedElement xmi:type="uml:Interface" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract" name="ProductListContract" isAbstract="true">
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_openProduct" name="openProduct" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_openProduct_productId" name="productId" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_openProduct_productId_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_openProduct_productId_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_openProduct_productId_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_newProduct" name="newProduct" visibility="public"/>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_goToPage" name="goToPage" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_goToPage_page" name="page" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_goToPage_page_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_goToPage_page_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_goToPage_page_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_changePageSize" name="changePageSize" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_changePageSize_pageSize" name="pageSize" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_changePageSize_pageSize_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_changePageSize_pageSize_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_changePageSize_pageSize_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_selectProduct" name="selectProduct" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_selectProduct_productId" name="productId" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_selectProduct_productId_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_selectProduct_productId_lower"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_selectProduct_productId_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_setPage" name="setPage" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_setPage_page" name="page" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_setPage_page_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_setPage_page_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_setPage_page_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_refresh" name="refresh" visibility="public"/>
+                  </packagedElement>
+                  <packagedElement xmi:type="uml:Interface" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy" name="ProductListProxy" isAbstract="true">
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage" name="getProductPage" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage_page" name="page" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage_page_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage_page_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage_page_default" value=""/>
+                      </ownedParameter>
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage_pageSize" name="pageSize" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage_pageSize_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage_pageSize_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage_pageSize_default" value=""/>
+                      </ownedParameter>
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage_return" type="_FEXf-O4_EfGnnLOl10znSw" isUnique="false" direction="return">
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage_return_upper" value="*"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage_return_lower"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_getProductPage_return_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                  </packagedElement>
+                  <packagedElement xmi:type="uml:Interface" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal" name="ProductListLocal" isAbstract="true">
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal_getPageSize" name="getPageSize" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal_getPageSize_return" isUnique="false" direction="return">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal_getPageSize_return_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal_getPageSize_return_lower"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal_getPageSize_return_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                    <ownedOperation xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal_savePageSize" name="savePageSize" visibility="public">
+                      <ownedParameter xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal_savePageSize_pageSize" name="pageSize" isUnique="false">
+                        <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#Integer"/>
+                        <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal_savePageSize_pageSize_upper" value="1"/>
+                        <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal_savePageSize_pageSize_lower" value="1"/>
+                        <defaultValue xmi:type="uml:LiteralString" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal_savePageSize_pageSize_default" value=""/>
+                      </ownedParameter>
+                    </ownedOperation>
+                  </packagedElement>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Association" xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_model_association" memberEnd="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_model _rev_Frontend_streams_catalog_src_features_ProductList_ProductList_model_end">
+                  <ownedEnd xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_model_end" visibility="public" type="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList" isUnique="false" association="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_model_association"/>
+                </packagedElement>
+              </packagedElement>
+            </packagedElement>
+          </packagedElement>
         </packagedElement>
-        <packagedElement xmi:type="uml:Interface" xmi:id="_FEXgjO4_EfGnnLOl10znSw" name="ProductDetailProxy" isAbstract="true">
-          <ownedOperation xmi:id="_FEXgje4_EfGnnLOl10znSw" name="getProduct" visibility="public">
-            <ownedParameter xmi:id="_FEXgju4_EfGnnLOl10znSw" name="id" isUnique="false">
-              <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
-              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgj-4_EfGnnLOl10znSw" value="1"/>
-              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgkO4_EfGnnLOl10znSw" value="1"/>
-              <defaultValue xmi:type="uml:LiteralString" xmi:id="_FEXgke4_EfGnnLOl10znSw" value=""/>
-            </ownedParameter>
-            <ownedParameter xmi:id="_FEXgku4_EfGnnLOl10znSw" type="_FEXf_e4_EfGnnLOl10znSw" isUnique="false" direction="return">
-              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgk-4_EfGnnLOl10znSw" value="1"/>
-              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXglO4_EfGnnLOl10znSw" value="1"/>
-              <defaultValue xmi:type="uml:LiteralString" xmi:id="_FEXgle4_EfGnnLOl10znSw" value=""/>
-            </ownedParameter>
-          </ownedOperation>
-          <ownedOperation xmi:id="_FEXglu4_EfGnnLOl10znSw" name="deleteProduct" visibility="public">
-            <ownedParameter xmi:id="_FEXgl-4_EfGnnLOl10znSw" name="id" isUnique="false">
-              <type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/>
-              <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_FEXgmO4_EfGnnLOl10znSw" value="1"/>
-              <lowerValue xmi:type="uml:LiteralInteger" xmi:id="_FEXgme4_EfGnnLOl10znSw" value="1"/>
-              <defaultValue xmi:type="uml:LiteralString" xmi:id="_FEXgmu4_EfGnnLOl10znSw" value=""/>
-            </ownedParameter>
-          </ownedOperation>
-        </packagedElement>
-        <packagedElement xmi:type="uml:Interface" xmi:id="_FEXgm-4_EfGnnLOl10znSw" name="ProductDetailLocal" isAbstract="true">
-          <ownedOperation xmi:id="_FEXgnO4_EfGnnLOl10znSw" name="getColorBackground" visibility="public"/>
-        </packagedElement>
-      </packagedElement>
-      <packagedElement xmi:type="uml:Association" xmi:id="_FEXgne4_EfGnnLOl10znSw" memberEnd="_FEXgfe4_EfGnnLOl10znSw _FEXgnu4_EfGnnLOl10znSw">
-        <ownedEnd xmi:id="_FEXgnu4_EfGnnLOl10znSw" visibility="public" type="_FEXgfO4_EfGnnLOl10znSw" isUnique="false" association="_FEXgne4_EfGnnLOl10znSw"/>
       </packagedElement>
     </packagedElement>
     <profileApplication xmi:id="_FI-TIO4_EfGnnLOl10znSw">
@@ -438,10 +626,29 @@
   <Pim:PimAttributeType xmi:id="_FJGO9O4_EfGnnLOl10znSw" base_Element="_FEXgdO4_EfGnnLOl10znSw"/>
   <Pim:PimAttributeType xmi:id="_FJGO9e4_EfGnnLOl10znSw" base_Element="_FEXgde4_EfGnnLOl10znSw"/>
   <Pim:PimAttributeType xmi:id="_FJGO9u4_EfGnnLOl10znSw" base_Element="_FEXgdu4_EfGnnLOl10znSw"/>
-  <PSMFeatureFront:psmfeatureDetail xmi:id="_FJGO9-4_EfGnnLOl10znSw" base_Component="_FEXgfO4_EfGnnLOl10znSw"/>
-  <PSMFeatureFront:psmfeatureContract xmi:id="_FJGO-O4_EfGnnLOl10znSw" base_Interface="_FEXgge4_EfGnnLOl10znSw"/>
-  <LocalProfile:In xmi:id="_FJGO-e4_EfGnnLOl10znSw" base_Operation="_FEXggu4_EfGnnLOl10znSw"/>
-  <PSMFeatureFront:psmfeatureOut xmi:id="_FJGO-u4_EfGnnLOl10znSw" base_Operation="_FEXgh-4_EfGnnLOl10znSw"/>
-  <PSMFeatureFront:psmfeatureProxy xmi:id="_FJG2AO4_EfGnnLOl10znSw" base_Interface="_FEXgjO4_EfGnnLOl10znSw"/>
-  <PSMFeatureFront:psmfeatureLocalstorage xmi:id="_FJG2Ae4_EfGnnLOl10znSw" base_Interface="_FEXgm-4_EfGnnLOl10znSw"/>
+  <PSMFeatureFront:psmfeatureDetail xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_st" base_Component="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail"/>
+  <PSMFeatureFront:psmfeatureContract xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_st" base_Interface="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract"/>
+  <PSMFeatureFront:psmfeatureIn xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_setProductId_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_setProductId"/>
+  <PSMFeatureFront:psmfeatureOut xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_editProduct_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_editProduct"/>
+  <PSMFeatureFront:psmfeatureOut xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_deleteProduct_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailContract_deleteProduct"/>
+  <PSMFeatureFront:psmfeatureProxy xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy_st" base_Interface="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailProxy"/>
+  <PSMFeatureFront:psmfeatureLocalstorage xmi:id="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailLocal_st" base_Interface="_rev_Frontend_streams_catalog_src_features_ProductDetail_ProductDetail_ProductDetailLocal"/>
+  <PSMFeatureFront:psmfeatureForm xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_st" base_Component="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm"/>
+  <PSMFeatureFront:psmfeatureContract xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_st" base_Interface="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract"/>
+  <PSMFeatureFront:psmfeatureIn xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_setProductId_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_setProductId"/>
+  <PSMFeatureFront:psmfeatureOut xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_save_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_save"/>
+  <PSMFeatureFront:psmfeatureOut xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_cancel_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormContract_cancel"/>
+  <PSMFeatureFront:psmfeatureProxy xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy_st" base_Interface="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormProxy"/>
+  <PSMFeatureFront:psmfeatureLocalstorage xmi:id="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormLocal_st" base_Interface="_rev_Frontend_streams_catalog_src_features_ProductForm_ProductForm_ProductFormLocal"/>
+  <PSMFeatureFront:psmfeatureList xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_st" base_Component="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList"/>
+  <PSMFeatureFront:psmfeatureContract xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_st" base_Interface="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract"/>
+  <PSMFeatureFront:psmfeatureOut xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_openProduct_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_openProduct"/>
+  <PSMFeatureFront:psmfeatureOut xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_newProduct_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_newProduct"/>
+  <PSMFeatureFront:psmfeatureOut xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_goToPage_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_goToPage"/>
+  <PSMFeatureFront:psmfeatureOut xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_changePageSize_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_changePageSize"/>
+  <PSMFeatureFront:psmfeatureIn xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_selectProduct_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_selectProduct"/>
+  <PSMFeatureFront:psmfeatureIn xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_setPage_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_setPage"/>
+  <PSMFeatureFront:psmfeatureIn xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_refresh_st" base_Operation="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListContract_refresh"/>
+  <PSMFeatureFront:psmfeatureProxy xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy_st" base_Interface="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListProxy"/>
+  <PSMFeatureFront:psmfeatureLocalstorage xmi:id="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal_st" base_Interface="_rev_Frontend_streams_catalog_src_features_ProductList_ProductList_ProductListLocal"/>
 </xmi:XMI>
